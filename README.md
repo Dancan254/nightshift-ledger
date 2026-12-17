@@ -1,5 +1,9 @@
 # 🌙 NightShift Ledger
 
+[![Tests](https://github.com/Dancan254/nightshift-ledger/actions/workflows/test.yml/badge.svg)](https://github.com/Dancan254/nightshift-ledger/actions/workflows/test.yml)
+[![SonarQube quality gate](https://sonarcloud.io/api/project_badges/measure?project=Dancan254_nightshift-ledger&metric=alert_status)](https://sonarcloud.io/project/overview?id=Dancan254_nightshift-ledger)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+
 Autonomous overnight maintenance agent for JavaScript codebases.
 Four Omega model-backed agents (Scout, Repair Lead, Verifier, Reporter) reason over
 SonarQube findings, hand repair work to Tirion in isolated Git worktrees, verify
@@ -8,6 +12,13 @@ report. No auto-merge, ever.
 
 **Repository:** https://github.com/Dancan254/nightshift-ledger  
 **SonarCloud:** https://sonarcloud.io/project/overview?id=Dancan254_nightshift-ledger
+
+## Verified evidence
+
+- [Three real Tirion repairs](runs/ns-1797486068892-1/report.md): three allowlisted fixture findings, three minimal edits, bounded diffs, and root plus target tests passing. Publication was disabled.
+- [Real stop-and-resume run](runs/ns-1797475165853-1/checkpoints.jsonl): the process stopped after `verify`; the same run resumed at `verifier_agent` and completed without repeating finished phases.
+- [Live SonarQube gate](https://sonarcloud.io/project/overview?id=Dancan254_nightshift-ledger): **OK** on the real project, with zero open issues.
+- [CI history](https://github.com/Dancan254/nightshift-ledger/actions): unit, crash/recovery, and demo-target tests.
 
 ---
 
@@ -49,7 +60,7 @@ report. No auto-merge, ever.
 | **Scout agent** | agent | Narrates findings; note passed to Repair Lead as context |
 | **repair_step** | tool | For each issue: creates isolated git worktree (branch includes runId), writes work order, runs `tirion` via `CommandSubagentRunner`, journals for idempotency |
 | **Repair Lead agent** | agent | Narrates repair attempts; note passed to Verifier |
-| **verify_step** | tool | Derives changed files from `git status --porcelain`, reads bounded diff, runs tests, polls SonarQube quality gate (OK only passes; ERROR/WARN/NONE all block). Rejects no-change repairs. |
+| **verify_step** | tool | Derives changed files from `git status --porcelain`, reads bounded diff, runs root and changed nested-package tests, polls SonarQube quality gate (OK only passes; ERROR/WARN/NONE all block). Rejects no-change repairs. |
 | **Verifier agent** | agent | Assesses verification results; note passed to Reporter |
 | **Reporter agent** | agent | Drafts morning handover message for day-shift team |
 | **report_step** | tool | Generates HTML + Markdown morning report with all agent notes; writes to `runs/<runId>/` |

@@ -95,7 +95,7 @@ worktrees/      Isolated git worktrees (created at runtime — do not commit)
 npm test              # All unit tests (scripted model, no live network)
 npm run test:crash    # Crash/resume test (SIGKILL + resume, saved-input regression)
 npm run demo          # Demo run (fixture SonarQube, no publish)
-npm run shift         # Production: indefinite cycles
+npm run shift         # Production: one maintenance cycle
 npm run shift -- --duration 6h  # Run for 6 real hours
 npm run shift -- --resume <runId>  # Resume a crashed/interrupted run
 npm run report        # Regenerate reports from latest run evidence

@@ -12,7 +12,7 @@
 import { tool } from "@future-agi/omega-core";
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, rmSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { tmpdir } from "node:os";
 import { loadConfig } from "../config.mjs";
 import { getSonarProvider } from "../sonar/provider.mjs";
@@ -48,9 +48,10 @@ export function checkChangedFiles(changedFiles, targetPath) {
 /**
  * Run tests in a worktree directory. Returns test result summary.
  * @param {string} cwd - path to run tests in
+ * @param {string[]} [changedFiles] - changed paths used to find nested package test suites
  * @returns {{ passed: boolean, output: string, exitCode: number }}
  */
-export function runTestsInWorktree(cwd) {
+export function runTestsInWorktree(cwd, changedFiles = []) {
   // Isolate test artifacts: runs/ and worktrees/ are written to temp dirs outside the worktree
   let tempBase = null;
   try { tempBase = mkdtempSync(join(tmpdir(), "ns-verify-")); } catch { /* non-fatal */ }
@@ -79,18 +80,34 @@ export function runTestsInWorktree(cwd) {
       }
     }
 
-    const r = spawnSync(resolveExecutable("npm"), ["test"], {
-      cwd,
-      encoding: "utf8",
-      timeout: 120_000,
-      env: testEnv,
-    });
-    const output = `${r.stdout ?? ""}${r.stderr ?? ""}`.slice(0, 8192);
-    return {
-      passed: r.status === 0,
-      output,
-      exitCode: r.status ?? -1,
-    };
+    const testCommands = [["test"]];
+    const nestedPackages = new Set();
+    for (const file of changedFiles) {
+      let dir = dirname(file);
+      while (dir !== "." && dir !== "/") {
+        if (existsSync(join(cwd, dir, "package.json"))) {
+          nestedPackages.add(dir);
+          break;
+        }
+        dir = dirname(dir);
+      }
+    }
+    for (const dir of nestedPackages) testCommands.push(["--prefix", dir, "test"]);
+
+    let output = "";
+    for (const args of testCommands) {
+      const r = spawnSync(resolveExecutable("npm"), args, {
+        cwd,
+        encoding: "utf8",
+        timeout: 120_000,
+        env: testEnv,
+      });
+      output += `${r.stdout ?? ""}${r.stderr ?? ""}`;
+      if (r.status !== 0) {
+        return { passed: false, output: output.slice(-8192), exitCode: r.status ?? -1 };
+      }
+    }
+    return { passed: true, output: output.slice(-8192), exitCode: 0 };
   } finally {
     if (tempBase) {
       try { rmSync(tempBase, { recursive: true, force: true }); } catch { /* non-fatal cleanup */ }
@@ -196,7 +213,7 @@ export const verifyTool = tool({
       }
 
       const diffResult = readWorktreeDiff(receipt.worktreePath);
-      const testResult = runTestsInWorktree(receipt.worktreePath);
+      const testResult = runTestsInWorktree(receipt.worktreePath, receipt.changedFiles);
 
       const passed = diffResult.bounded && testResult.passed;
       if (!testResult.passed) allTestsPassed = false;
@@ -207,7 +224,7 @@ export const verifyTool = tool({
         diffLines:    diffResult.lines,
         diffBounded:  diffResult.bounded,
         testsPassed:  testResult.passed,
-        testOutput:   testResult.output.slice(0, 2048),
+        testOutput:   testResult.output.slice(-2048),
         diffStat:     diffResult.stat,
         reason:       passed ? "ok" : (!diffResult.bounded ? "diff_too_large" : "tests_failed"),
       });

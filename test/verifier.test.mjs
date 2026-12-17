@@ -2,10 +2,13 @@
  * test/verifier.test.mjs — Verifier agent unit tests.
  * Uses pre-baked diff + test results. Tests gate pass/fail logic.
  * Also tests no-change rejection.
- * No live SonarQube, no live tests.
+ * No live SonarQube or external services.
  */
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { readWorktreeDiff, runTestsInWorktree, checkChangedFiles } from "../src/agents/verifier.mjs";
 
 // ── Gate logic unit tests (no fs/process needed) ─────────────────────────────
@@ -97,6 +100,46 @@ describe("checkChangedFiles path guard", () => {
   it("returns empty when changedFiles is empty", () => {
     const bad = checkChangedFiles([], "demo-target/src/app.mjs");
     assert.deepEqual(bad, []);
+  });
+});
+
+describe("worktree test selection", () => {
+  it("runs the root suite and the changed file's nested package suite", () => {
+    const cwd = mkdtempSync(join(tmpdir(), "ns-tests-"));
+    try {
+      writeFileSync(join(cwd, "package.json"), JSON.stringify({
+        scripts: { test: `node -e "console.log('root-suite')"` },
+      }));
+      mkdirSync(join(cwd, "demo-target", "src"), { recursive: true });
+      writeFileSync(join(cwd, "demo-target", "package.json"), JSON.stringify({
+        scripts: { test: `node -e "console.log('target-suite')"` },
+      }));
+      const result = runTestsInWorktree(cwd, ["demo-target/src/app.mjs"]);
+      assert.equal(result.passed, true);
+      assert.match(result.output, /root-suite/);
+      assert.match(result.output, /target-suite/);
+    } finally {
+      rmSync(cwd, { recursive: true, force: true });
+    }
+  });
+
+  it("fails verification when the changed file's nested package suite fails", () => {
+    const cwd = mkdtempSync(join(tmpdir(), "ns-tests-"));
+    try {
+      writeFileSync(join(cwd, "package.json"), JSON.stringify({
+        scripts: { test: `node -e "console.log('root-suite')"` },
+      }));
+      mkdirSync(join(cwd, "demo-target", "src"), { recursive: true });
+      writeFileSync(join(cwd, "demo-target", "package.json"), JSON.stringify({
+        scripts: { test: `node -e "process.exit(9)"` },
+      }));
+      const result = runTestsInWorktree(cwd, ["demo-target/src/app.mjs"]);
+      assert.equal(result.passed, false);
+      assert.equal(result.exitCode, 9);
+      assert.match(result.output, /root-suite/);
+    } finally {
+      rmSync(cwd, { recursive: true, force: true });
+    }
   });
 });
 
