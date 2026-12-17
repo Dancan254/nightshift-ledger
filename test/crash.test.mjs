@@ -35,6 +35,7 @@ async function runAndKill(dir, killAfterMs = 2000) {
     env: {
       ...process.env,
       NIGHTSHIFT_RUNS_DIR: dir,
+      NIGHTSHIFT_TEST_ROOT: dir,
       NIGHTSHIFT_WORKTREES: join(dir, "worktrees"),
       SONAR_FIXTURE_PATH: join(HERE, "fixtures/sonar-issues.json"),
       NIGHTSHIFT_PUBLISH: "",

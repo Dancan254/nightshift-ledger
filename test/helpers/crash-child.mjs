@@ -5,7 +5,8 @@
  *
  * This is a TEST DOUBLE ONLY. Never used in production.
  */
-import { mkdirSync } from "node:fs";
+import { mkdirSync, realpathSync } from "node:fs";
+import { resolve } from "node:path";
 import {
   OmegaRuntime,
   ProviderRegistry,
@@ -18,9 +19,14 @@ import { reportTool } from "../../src/agents/reporter.mjs";
 import { publishTool } from "../../src/pr/publish.mjs";
 import { createRunner, runOrResume } from "../../src/runner.mjs";
 import { buildWorkflow } from "../../src/workflow.mjs";
-import { resolveRunDirectory, resolveTestDirectory } from "../../src/run-paths.mjs";
+import { resolveRunDirectory } from "../../src/run-paths.mjs";
 
-const dir = resolveTestDirectory(process.argv[2]);
+const dirArg = process.argv[2];
+const expectedRoot = process.env.NIGHTSHIFT_TEST_ROOT;
+if (!dirArg || !expectedRoot || realpathSync(resolve(dirArg)) !== realpathSync(resolve(expectedRoot))) {
+  throw new Error("Crash test directory does not match the parent-assigned test root");
+}
+const dir = realpathSync(resolve(dirArg));
 
 // Create a run dir
 const runId = `ns-${Date.now()}-crash`;
