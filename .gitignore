@@ -11,6 +11,7 @@ worktrees/
 
 # Transient run state
 runs/tmp/
+runs/**/report.html
 *.checkpoint.json.tmp
 
 # Deliberately retained run evidence is NOT ignored:

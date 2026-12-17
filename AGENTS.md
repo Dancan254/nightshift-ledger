@@ -84,7 +84,8 @@ Any other rule → Tirion should refuse and return `{"status":"skipped","reason"
 src/            Main agent code (Scout, Repair, Verifier, Reporter)
 demo-target/    Small sample app with intentional safe maintenance findings
 test/           Unit and crash/resume tests (node:test, no external frameworks)
-runs/           Evidence, reports, journals (retained — do not delete)
+runs/           Evidence, Markdown reports, journals (retained — do not delete; per-run HTML is untracked)
+dashboard.html  Canonical committed dashboard for the latest evidenced run
 worktrees/      Isolated git worktrees (created at runtime — do not commit)
 ```
 

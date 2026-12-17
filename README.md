@@ -192,7 +192,8 @@ npm run test:crash    # Exercises SIGKILL + resume; asserts no duplicate side ef
 Reports are written to `runs/<runId>/` (one directory per cycle, never overwritten):
 
 - `report.md` — Markdown morning report with agent notes and handover
-- `report.html` — Self-contained HTML dashboard (night-operations design, no CDN)
+- `report.html` — Self-contained HTML dashboard generated locally (not committed per run)
+- `dashboard.html` — Canonical HTML dashboard for the latest evidenced run (committed)
 - `evidence.json` — Full run evidence (tokens/secrets redacted; issueKey preserved)
 - `journal.jsonl` — Durable side-effect log with idempotency keys
 - `checkpoint.json` — Latest workflow checkpoint (for crash resume)
