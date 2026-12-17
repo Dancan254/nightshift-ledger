@@ -17,7 +17,7 @@ report. No auto-merge, ever.
 
 ## Verified evidence
 
-- [Three real Tirion repairs](runs/ns-1797486068892-1/report.md): three allowlisted fixture findings, three minimal edits, bounded diffs, and root plus target tests passing. Publication was disabled.
+- [Three real Java repairs](runs/ns-1797532718017-1/report.md): Tirion removed an unused local, simplified a useless assignment, and removed an unused import in `LedgerService.java`. Each bounded diff passed all 11 JUnit tests and the orchestrator suite. Publication was disabled.
 - [Real stop-and-resume run](runs/ns-1797475165853-1/checkpoints.jsonl): the process stopped after `verify`; the same run resumed at `verifier_agent` and completed without repeating finished phases.
 - [Live SonarQube gate](https://sonarcloud.io/project/overview?id=Dancan254_nightshift-ledger): **OK** on the real project, with zero open issues.
 - [CI history](https://github.com/Dancan254/nightshift-ledger/actions): unit, crash/recovery, and demo-target tests.

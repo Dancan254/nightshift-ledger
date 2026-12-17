@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>NightShift Ledger — ns-1797486068892-1</title>
+<title>NightShift Ledger — ns-1797532718017-1</title>
 <style>
 :root {
   --bg: #080b12;
@@ -129,6 +129,7 @@ td > code { color: var(--accent-strong); }
 .repair-heading, .verification-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .repair-heading > div { display: flex; flex-wrap: wrap; gap: 12px; }
 .issue-key { color: var(--accent-strong); font-size: 11px; font-weight: 700; }
+.issue-id { white-space: nowrap; }
 .repair-heading code:not(.issue-key) { color: var(--muted); }
 .file-list { margin: 12px 0 14px; color: var(--muted); }
 .file-list code { display: block; width: fit-content; padding: 3px 7px; border-radius: 4px; background: var(--code-bg); }
@@ -238,7 +239,7 @@ footer { display: flex; justify-content: space-between; gap: 20px; margin-top: 2
       <div class="hero-status"><span class="live-dot"></span>All verification gates passed</div>
       <p class="eyebrow">MORNING REPORT / SINGLE RUN</p>
       <h1 id="report-title">3 repairs verified while you slept.</h1>
-      <p class="hero-subline">4 findings assessed · 3 verifications passed · 2m 34s total runtime</p>
+      <p class="hero-subline">4 findings assessed · 3 verifications passed · 4m 15s total runtime</p>
     </div>
     <div class="gate-score"><span>SonarQube gate</span><strong>OK</strong><small>Deterministic result</small></div>
   </section>
@@ -247,7 +248,7 @@ footer { display: flex; justify-content: space-between; gap: 20px; margin-top: 2
     <div class="metric"><div class="metric-label">Findings<span>01</span></div><strong class="metric-value">4</strong><span class="metric-detail">3 actionable · 1 skipped</span></div>
     <div class="metric"><div class="metric-label">Repairs<span>02</span></div><strong class="metric-value">3<small> / 3</small></strong><span class="metric-detail">Successful / attempted</span></div>
     <div class="metric"><div class="metric-label">Verified<span>03</span></div><strong class="metric-value">3<small> / 3</small></strong><span class="metric-detail">Tests and bounded diffs</span></div>
-    <div class="metric"><div class="metric-label">Diff size<span>04</span></div><strong class="metric-value">8</strong><span class="metric-detail">Changed lines across repairs</span></div>
+    <div class="metric"><div class="metric-label">Diff size<span>04</span></div><strong class="metric-value">7</strong><span class="metric-detail">Changed lines across repairs</span></div>
   </section>
 
   <div class="layout">
@@ -255,10 +256,10 @@ footer { display: flex; justify-content: space-between; gap: 20px; margin-top: 2
       <section class="panel">
         <h2 class="panel-title">Run Metadata</h2>
         <dl class="meta-list">
-          <div><dt>Run ID</dt><dd class="run-id"><code>ns-1797486068892-1</code></dd></div>
-          <div><dt>Started</dt><dd><time datetime="2026-12-17T05:41:08.891Z">2026-12-17 · 05:41:08 UTC</time></dd></div>
-          <div><dt>Ended</dt><dd><time datetime="2026-12-17T05:43:43.716Z">2026-12-17 · 05:43:43 UTC</time></dd></div>
-          <div><dt>Uptime</dt><dd>2m 34s</dd></div>
+          <div><dt>Run ID</dt><dd class="run-id"><code>ns-1797532718017-1</code></dd></div>
+          <div><dt>Started</dt><dd><time datetime="2026-12-17T18:38:38.016Z">2026-12-17 · 18:38:38 UTC</time></dd></div>
+          <div><dt>Ended</dt><dd><time datetime="2026-12-17T18:42:53.139Z">2026-12-17 · 18:42:53 UTC</time></dd></div>
+          <div><dt>Uptime</dt><dd>4m 15s</dd></div>
           <div><dt>Model</dt><dd><code>kimi-code:default</code></dd></div>
           <div><dt>Publication</dt><dd><span class="badge badge-none">Disabled</span></dd></div>
         </dl>
@@ -290,27 +291,35 @@ footer { display: flex; justify-content: space-between; gap: 20px; margin-top: 2
       <section class="panel" id="findings">
         <div class="section-heading"><div><p class="eyebrow">SONARQUBE SCAN</p><h2>SonarQube Issues</h2></div><span class="section-count">4 total</span></div>
         <div class="table-wrap"><table><thead><tr><th>Issue</th><th>Finding</th><th>Location</th><th>Decision</th></tr></thead><tbody><tr>
-        <td><code>AYzzXXXX001</code><div class="cell-secondary"><span class="severity severity-low">MINOR</span></div></td>
-        <td><strong class="finding-message">Remove the declaration of the unused &#x27;unusedVar&#x27; variable.</strong><div class="cell-secondary"><code>javascript:S1481</code></div></td>
-        <td><code>demo-target/src/app.mjs</code><div class="cell-secondary">Line 7</div></td>
+        <td><code class="issue-key issue-id">AYzzXXXX001</code><div class="cell-secondary"><span class="severity severity-low">MINOR</span></div></td>
+        <td><strong class="finding-message">Remove the declaration of the unused &#x27;unusedVar&#x27; local variable.</strong><div class="cell-secondary"><code>java:S1481</code></div></td>
+        <td><code title="demo-target/src/main/java/dev/nightshift/demo/LedgerService.java">LedgerService.java</code>
+    <div class="cell-secondary">demo-target/src/main/java/dev/nightshift/demo/</div>
+    <div class="cell-secondary">Line 14</div></td>
         <td><span class="badge badge-ok">Actionable</span></td>
       </tr>
 <tr>
-        <td><code>AYzzXXXX002</code><div class="cell-secondary"><span class="severity severity-low">MINOR</span></div></td>
-        <td><strong class="finding-message">Remove this useless assignment to variable &#x27;result&#x27;.</strong><div class="cell-secondary"><code>javascript:S1854</code></div></td>
-        <td><code>demo-target/src/app.mjs</code><div class="cell-secondary">Line 26</div></td>
+        <td><code class="issue-key issue-id">AYzzXXXX002</code><div class="cell-secondary"><span class="severity severity-low">MINOR</span></div></td>
+        <td><strong class="finding-message">Remove this useless assignment to local variable &#x27;result&#x27;.</strong><div class="cell-secondary"><code>java:S1854</code></div></td>
+        <td><code title="demo-target/src/main/java/dev/nightshift/demo/LedgerService.java">LedgerService.java</code>
+    <div class="cell-secondary">demo-target/src/main/java/dev/nightshift/demo/</div>
+    <div class="cell-secondary">Line 17</div></td>
         <td><span class="badge badge-ok">Actionable</span></td>
       </tr>
 <tr>
-        <td><code>AYzzXXXX003</code><div class="cell-secondary"><span class="severity severity-low">MINOR</span></div></td>
-        <td><strong class="finding-message">Make &#x27;legacyVar&#x27; a &#x27;let&#x27; or &#x27;const&#x27; variable.</strong><div class="cell-secondary"><code>javascript:S3504</code></div></td>
-        <td><code>demo-target/src/utils.mjs</code><div class="cell-secondary">Line 5</div></td>
+        <td><code class="issue-key issue-id">AYzzXXXX003</code><div class="cell-secondary"><span class="severity severity-low">MINOR</span></div></td>
+        <td><strong class="finding-message">Remove this unused import &#x27;java.util.ArrayList&#x27;.</strong><div class="cell-secondary"><code>java:S1128</code></div></td>
+        <td><code title="demo-target/src/main/java/dev/nightshift/demo/LedgerService.java">LedgerService.java</code>
+    <div class="cell-secondary">demo-target/src/main/java/dev/nightshift/demo/</div>
+    <div class="cell-secondary">Line 3</div></td>
         <td><span class="badge badge-ok">Actionable</span></td>
       </tr>
 <tr>
-        <td><code>AYzzXXXX004</code><div class="cell-secondary"><span class="severity severity-high">MAJOR</span></div></td>
-        <td><strong class="finding-message">Return value of &#x27;map&#x27; must be used.</strong><div class="cell-secondary"><code>javascript:S2201</code></div></td>
-        <td><code>demo-target/src/app.mjs</code><div class="cell-secondary">Line 20</div></td>
+        <td><code class="issue-key issue-id">AYzzXXXX004</code><div class="cell-secondary"><span class="severity severity-high">MAJOR</span></div></td>
+        <td><strong class="finding-message">Replace this use of System.out by a logger.</strong><div class="cell-secondary"><code>java:S106</code></div></td>
+        <td><code title="demo-target/src/main/java/dev/nightshift/demo/LedgerService.java">LedgerService.java</code>
+    <div class="cell-secondary">demo-target/src/main/java/dev/nightshift/demo/</div>
+    <div class="cell-secondary">Line 39</div></td>
         <td><span class="badge badge-none">Skipped · outside allowlist</span></td>
       </tr></tbody></table></div>
       </section>
@@ -321,16 +330,16 @@ footer { display: flex; justify-content: space-between; gap: 20px; margin-top: 2
         <div class="repair-index">01</div>
         <div class="repair-body">
           <div class="repair-heading">
-            <div><code class="issue-key">AYzzXXXX001</code><code>javascript:S1481</code></div>
+            <div><code class="issue-key">AYzzXXXX001</code><code>java:S1481</code></div>
             <span class="badge badge-ok"><span class="status-dot" aria-hidden="true"></span>Success</span>
           </div>
-          <div class="file-list"><code>demo-target/src/app.mjs</code></div>
+          <div class="file-list"><code>demo-target/src/main/java/dev/nightshift/demo/LedgerService.java</code></div>
           <details class="record-details">
-            <summary>Repair record <span>31s</span></summary>
+            <summary>Repair record <span>39s</span></summary>
             <dl class="compact-meta">
-              <div><dt>Session</dt><dd><code>ns-ns-1797486068892-1-AYzzXXXX001</code></dd></div>
-              <div><dt>Branch</dt><dd><code>nightshift/repair-ns-1797486068892-1-AYzzXXXX001</code></dd></div>
-              <div><dt>Completed</dt><dd>2026-12-17 · 05:41:52 UTC</dd></div>
+              <div><dt>Session</dt><dd><code>ns-ns-1797532718017-1-AYzzXXXX001</code></dd></div>
+              <div><dt>Branch</dt><dd><code>nightshift/repair-ns-1797532718017-1-AYzzXXXX001</code></dd></div>
+              <div><dt>Completed</dt><dd>2026-12-17 · 18:39:29 UTC</dd></div>
             </dl>
           </details>
         </div>
@@ -339,16 +348,16 @@ footer { display: flex; justify-content: space-between; gap: 20px; margin-top: 2
         <div class="repair-index">02</div>
         <div class="repair-body">
           <div class="repair-heading">
-            <div><code class="issue-key">AYzzXXXX002</code><code>javascript:S1854</code></div>
+            <div><code class="issue-key">AYzzXXXX002</code><code>java:S1854</code></div>
             <span class="badge badge-ok"><span class="status-dot" aria-hidden="true"></span>Success</span>
           </div>
-          <div class="file-list"><code>demo-target/src/app.mjs</code></div>
+          <div class="file-list"><code>demo-target/src/main/java/dev/nightshift/demo/LedgerService.java</code></div>
           <details class="record-details">
-            <summary>Repair record <span>24s</span></summary>
+            <summary>Repair record <span>1m 38s</span></summary>
             <dl class="compact-meta">
-              <div><dt>Session</dt><dd><code>ns-ns-1797486068892-1-AYzzXXXX002</code></dd></div>
-              <div><dt>Branch</dt><dd><code>nightshift/repair-ns-1797486068892-1-AYzzXXXX002</code></dd></div>
-              <div><dt>Completed</dt><dd>2026-12-17 · 05:42:17 UTC</dd></div>
+              <div><dt>Session</dt><dd><code>ns-ns-1797532718017-1-AYzzXXXX002</code></dd></div>
+              <div><dt>Branch</dt><dd><code>nightshift/repair-ns-1797532718017-1-AYzzXXXX002</code></dd></div>
+              <div><dt>Completed</dt><dd>2026-12-17 · 18:41:08 UTC</dd></div>
             </dl>
           </details>
         </div>
@@ -357,16 +366,16 @@ footer { display: flex; justify-content: space-between; gap: 20px; margin-top: 2
         <div class="repair-index">03</div>
         <div class="repair-body">
           <div class="repair-heading">
-            <div><code class="issue-key">AYzzXXXX003</code><code>javascript:S3504</code></div>
+            <div><code class="issue-key">AYzzXXXX003</code><code>java:S1128</code></div>
             <span class="badge badge-ok"><span class="status-dot" aria-hidden="true"></span>Success</span>
           </div>
-          <div class="file-list"><code>demo-target/src/utils.mjs</code></div>
+          <div class="file-list"><code>demo-target/src/main/java/dev/nightshift/demo/LedgerService.java</code></div>
           <details class="record-details">
-            <summary>Repair record <span>21s</span></summary>
+            <summary>Repair record <span>27s</span></summary>
             <dl class="compact-meta">
-              <div><dt>Session</dt><dd><code>ns-ns-1797486068892-1-AYzzXXXX003</code></dd></div>
-              <div><dt>Branch</dt><dd><code>nightshift/repair-ns-1797486068892-1-AYzzXXXX003</code></dd></div>
-              <div><dt>Completed</dt><dd>2026-12-17 · 05:42:38 UTC</dd></div>
+              <div><dt>Session</dt><dd><code>ns-ns-1797532718017-1-AYzzXXXX003</code></dd></div>
+              <div><dt>Branch</dt><dd><code>nightshift/repair-ns-1797532718017-1-AYzzXXXX003</code></dd></div>
+              <div><dt>Completed</dt><dd>2026-12-17 · 18:41:35 UTC</dd></div>
             </dl>
           </details>
         </div>
@@ -386,123 +395,42 @@ footer { display: flex; justify-content: space-between; gap: 20px; margin-top: 2
           <span class="badge badge-ok"><span class="status-dot" aria-hidden="true"></span>Passed</span>
         </div>
         <div class="verification-stats">
-          <div><span>Tests</span><strong>11 passed · 0 failed</strong></div>
+          <div><span>Tests</span><strong>11 tests · 0 failures</strong></div>
           <div><span>Diff size</span><strong>3 lines</strong></div>
           <div><span>Bounds</span><strong>Within limit</strong></div>
         </div>
-        <pre class="diff-stat">demo-target/src/app.mjs | 3 ---
+        <pre class="diff-stat">demo-target/src/main/java/dev/nightshift/demo/LedgerService.java | 3 ---
  1 file changed, 3 deletions(-)</pre>
         <details class="record-details">
           <summary>Test evidence <span>ok</span></summary>
-          <pre class="test-output">ty list
-      ---
-      duration_ms: 0.164206
-      type: &#x27;test&#x27;
-      ...
-    # Subtest: handles no argument (default)
-    ok 3 - handles no argument (default)
-      ---
-      duration_ms: 0.108233
-      type: &#x27;test&#x27;
-      ...
-    1..3
-ok 1 - processList
-  ---
-  duration_ms: 2.754631
-  type: &#x27;suite&#x27;
-  ...
-# Subtest: sumAll
-    # Subtest: sums a list of numbers
-    ok 1 - sums a list of numbers
-      ---
-      duration_ms: 0.277167
-      type: &#x27;test&#x27;
-      ...
-    # Subtest: returns 0 for empty list
-    ok 2 - returns 0 for empty list
-      ---
-      duration_ms: 0.104923
-      type: &#x27;test&#x27;
-      ...
-    # Subtest: handles negatives
-    ok 3 - handles negatives
-      ---
-      duration_ms: 0.111686
-      type: &#x27;test&#x27;
-      ...
-    1..3
-ok 2 - sumAll
-  ---
-  duration_ms: 0.675905
-  type: &#x27;suite&#x27;
-  ...
-# Subtest: isPalindrome
-    # Subtest: detects palindromes (case-insensitive)
-    ok 1 - detects palindromes (case-insensitive)
-      ---
-      duration_ms: 0.332892
-      type: &#x27;test&#x27;
-      ...
-    # Subtest: rejects non-palindromes
-    ok 2 - rejects non-palindromes
-      ---
-      duration_ms: 0.206508
-      type: &#x27;test&#x27;
-      ...
-    1..2
-ok 3 - isPalindrome
-  ---
-  duration_ms: 0.833813
-  type: &#x27;suite&#x27;
-  ...
-# Subtest: greet
-    # Subtest: returns a greeting with the name
-    ok 1 - returns a greeting with the name
-      ---
-      duration_ms: 0.21393
-      type: &#x27;test&#x27;
-      ...
-    1..1
-ok 4 - greet
-  ---
-  duration_ms: 0.391042
-  type: &#x27;suite&#x27;
-  ...
-# Subtest: add
-    # Subtest: adds two numbers
-    ok 1 - adds two numbers
-      ---
-      duration_ms: 0.230951
-      type: &#x27;test&#x27;
-      ...
-    1..1
-ok 5 - add
-  ---
-  duration_ms: 0.305159
-  type: &#x27;suite&#x27;
-  ...
-# Subtest: formatCurrency
-    # Subtest: formats USD by default
-    ok 1 - formats USD by default
-      ---
-      duration_ms: 12.656448
-      type: &#x27;test&#x27;
-      ...
-    1..1
-ok 6 - formatCurrency
-  ---
-  duration_ms: 12.759408
-  type: &#x27;suite&#x27;
-  ...
-1..6
-# tests 11
-# suites 6
-# pass 11
-# fail 0
-# cancelled 0
-# skipped 0
-# todo 0
-# duration_ms 167.670374
+          <pre class="test-output">O] --- surefire:3.5.2:test (default-test) @ nightshift-demo-target ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running dev.nightshift.demo.TextUtilsTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.126 s -- in dev.nightshift.demo.TextUtilsTest
+[INFO] Running dev.nightshift.demo.LedgerServiceTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in dev.nightshift.demo.LedgerServiceTest
+[INFO]
+[INFO] Results:
+[INFO]
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
+[INFO]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.538 s
+[INFO] Finished at: 2026-12-17T21:41:57+03:00
+[INFO] ------------------------------------------------------------------------
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/champez/.sdkman/candidates/maven/current/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+WARNING: Final field _cipher in class org.sonatype.plexus.components.sec.dispatcher.DefaultSecDispatcher has been mutated reflectively by class org.eclipse.sisu.bean.BeanPropertyField in unnamed module @3967e60c (file:/home/champez/.sdkman/candidates/maven/current/lib/org.eclipse.sisu.inject-0.9.0.M4.jar)
+WARNING: Use --enable-final-field-mutation=ALL-UNNAMED to avoid a warning
+WARNING: Mutating final fields will be blocked in a future release unless final field mutation is enabled
 </pre>
         </details>
       </article>
@@ -512,123 +440,42 @@ ok 6 - formatCurrency
           <span class="badge badge-ok"><span class="status-dot" aria-hidden="true"></span>Passed</span>
         </div>
         <div class="verification-stats">
-          <div><span>Tests</span><strong>11 passed · 0 failed</strong></div>
+          <div><span>Tests</span><strong>11 tests · 0 failures</strong></div>
           <div><span>Diff size</span><strong>3 lines</strong></div>
           <div><span>Bounds</span><strong>Within limit</strong></div>
         </div>
-        <pre class="diff-stat">demo-target/src/app.mjs | 3 +--
+        <pre class="diff-stat">demo-target/src/main/java/dev/nightshift/demo/LedgerService.java | 3 +--
  1 file changed, 1 insertion(+), 2 deletions(-)</pre>
         <details class="record-details">
           <summary>Test evidence <span>ok</span></summary>
-          <pre class="test-output">y list
-      ---
-      duration_ms: 0.133332
-      type: &#x27;test&#x27;
-      ...
-    # Subtest: handles no argument (default)
-    ok 3 - handles no argument (default)
-      ---
-      duration_ms: 0.112318
-      type: &#x27;test&#x27;
-      ...
-    1..3
-ok 1 - processList
-  ---
-  duration_ms: 2.554662
-  type: &#x27;suite&#x27;
-  ...
-# Subtest: sumAll
-    # Subtest: sums a list of numbers
-    ok 1 - sums a list of numbers
-      ---
-      duration_ms: 0.255381
-      type: &#x27;test&#x27;
-      ...
-    # Subtest: returns 0 for empty list
-    ok 2 - returns 0 for empty list
-      ---
-      duration_ms: 0.094697
-      type: &#x27;test&#x27;
-      ...
-    # Subtest: handles negatives
-    ok 3 - handles negatives
-      ---
-      duration_ms: 0.085662
-      type: &#x27;test&#x27;
-      ...
-    1..3
-ok 2 - sumAll
-  ---
-  duration_ms: 0.605523
-  type: &#x27;suite&#x27;
-  ...
-# Subtest: isPalindrome
-    # Subtest: detects palindromes (case-insensitive)
-    ok 1 - detects palindromes (case-insensitive)
-      ---
-      duration_ms: 0.582904
-      type: &#x27;test&#x27;
-      ...
-    # Subtest: rejects non-palindromes
-    ok 2 - rejects non-palindromes
-      ---
-      duration_ms: 0.188883
-      type: &#x27;test&#x27;
-      ...
-    1..2
-ok 3 - isPalindrome
-  ---
-  duration_ms: 1.057309
-  type: &#x27;suite&#x27;
-  ...
-# Subtest: greet
-    # Subtest: returns a greeting with the name
-    ok 1 - returns a greeting with the name
-      ---
-      duration_ms: 0.194431
-      type: &#x27;test&#x27;
-      ...
-    1..1
-ok 4 - greet
-  ---
-  duration_ms: 0.355259
-  type: &#x27;suite&#x27;
-  ...
-# Subtest: add
-    # Subtest: adds two numbers
-    ok 1 - adds two numbers
-      ---
-      duration_ms: 0.210391
-      type: &#x27;test&#x27;
-      ...
-    1..1
-ok 5 - add
-  ---
-  duration_ms: 0.272993
-  type: &#x27;suite&#x27;
-  ...
-# Subtest: formatCurrency
-    # Subtest: formats USD by default
-    ok 1 - formats USD by default
-      ---
-      duration_ms: 13.377194
-      type: &#x27;test&#x27;
-      ...
-    1..1
-ok 6 - formatCurrency
-  ---
-  duration_ms: 13.460292
-  type: &#x27;suite&#x27;
-  ...
-1..6
-# tests 11
-# suites 6
-# pass 11
-# fail 0
-# cancelled 0
-# skipped 0
-# todo 0
-# duration_ms 160.896211
+          <pre class="test-output">O] --- surefire:3.5.2:test (default-test) @ nightshift-demo-target ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running dev.nightshift.demo.TextUtilsTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.151 s -- in dev.nightshift.demo.TextUtilsTest
+[INFO] Running dev.nightshift.demo.LedgerServiceTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in dev.nightshift.demo.LedgerServiceTest
+[INFO]
+[INFO] Results:
+[INFO]
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
+[INFO]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.724 s
+[INFO] Finished at: 2026-12-17T21:42:11+03:00
+[INFO] ------------------------------------------------------------------------
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/champez/.sdkman/candidates/maven/current/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+WARNING: Final field _cipher in class org.sonatype.plexus.components.sec.dispatcher.DefaultSecDispatcher has been mutated reflectively by class org.eclipse.sisu.bean.BeanPropertyField in unnamed module @7adda9cc (file:/home/champez/.sdkman/candidates/maven/current/lib/org.eclipse.sisu.inject-0.9.0.M4.jar)
+WARNING: Use --enable-final-field-mutation=ALL-UNNAMED to avoid a warning
+WARNING: Mutating final fields will be blocked in a future release unless final field mutation is enabled
 </pre>
         </details>
       </article>
@@ -638,123 +485,42 @@ ok 6 - formatCurrency
           <span class="badge badge-ok"><span class="status-dot" aria-hidden="true"></span>Passed</span>
         </div>
         <div class="verification-stats">
-          <div><span>Tests</span><strong>11 passed · 0 failed</strong></div>
-          <div><span>Diff size</span><strong>2 lines</strong></div>
+          <div><span>Tests</span><strong>11 tests · 0 failures</strong></div>
+          <div><span>Diff size</span><strong>1 lines</strong></div>
           <div><span>Bounds</span><strong>Within limit</strong></div>
         </div>
-        <pre class="diff-stat">demo-target/src/utils.mjs | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)</pre>
+        <pre class="diff-stat">demo-target/src/main/java/dev/nightshift/demo/LedgerService.java | 1 -
+ 1 file changed, 1 deletion(-)</pre>
         <details class="record-details">
           <summary>Test evidence <span>ok</span></summary>
-          <pre class="test-output">ty list
-      ---
-      duration_ms: 0.134031
-      type: &#x27;test&#x27;
-      ...
-    # Subtest: handles no argument (default)
-    ok 3 - handles no argument (default)
-      ---
-      duration_ms: 0.097066
-      type: &#x27;test&#x27;
-      ...
-    1..3
-ok 1 - processList
-  ---
-  duration_ms: 2.569061
-  type: &#x27;suite&#x27;
-  ...
-# Subtest: sumAll
-    # Subtest: sums a list of numbers
-    ok 1 - sums a list of numbers
-      ---
-      duration_ms: 0.256505
-      type: &#x27;test&#x27;
-      ...
-    # Subtest: returns 0 for empty list
-    ok 2 - returns 0 for empty list
-      ---
-      duration_ms: 0.09432
-      type: &#x27;test&#x27;
-      ...
-    # Subtest: handles negatives
-    ok 3 - handles negatives
-      ---
-      duration_ms: 0.095891
-      type: &#x27;test&#x27;
-      ...
-    1..3
-ok 2 - sumAll
-  ---
-  duration_ms: 0.609826
-  type: &#x27;suite&#x27;
-  ...
-# Subtest: isPalindrome
-    # Subtest: detects palindromes (case-insensitive)
-    ok 1 - detects palindromes (case-insensitive)
-      ---
-      duration_ms: 0.308744
-      type: &#x27;test&#x27;
-      ...
-    # Subtest: rejects non-palindromes
-    ok 2 - rejects non-palindromes
-      ---
-      duration_ms: 0.180003
-      type: &#x27;test&#x27;
-      ...
-    1..2
-ok 3 - isPalindrome
-  ---
-  duration_ms: 0.772396
-  type: &#x27;suite&#x27;
-  ...
-# Subtest: greet
-    # Subtest: returns a greeting with the name
-    ok 1 - returns a greeting with the name
-      ---
-      duration_ms: 0.199147
-      type: &#x27;test&#x27;
-      ...
-    1..1
-ok 4 - greet
-  ---
-  duration_ms: 0.357733
-  type: &#x27;suite&#x27;
-  ...
-# Subtest: add
-    # Subtest: adds two numbers
-    ok 1 - adds two numbers
-      ---
-      duration_ms: 0.204188
-      type: &#x27;test&#x27;
-      ...
-    1..1
-ok 5 - add
-  ---
-  duration_ms: 0.271879
-  type: &#x27;suite&#x27;
-  ...
-# Subtest: formatCurrency
-    # Subtest: formats USD by default
-    ok 1 - formats USD by default
-      ---
-      duration_ms: 11.980136
-      type: &#x27;test&#x27;
-      ...
-    1..1
-ok 6 - formatCurrency
-  ---
-  duration_ms: 12.059007
-  type: &#x27;suite&#x27;
-  ...
-1..6
-# tests 11
-# suites 6
-# pass 11
-# fail 0
-# cancelled 0
-# skipped 0
-# todo 0
-# duration_ms 161.298088
+          <pre class="test-output">O] --- surefire:3.5.2:test (default-test) @ nightshift-demo-target ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running dev.nightshift.demo.TextUtilsTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.137 s -- in dev.nightshift.demo.TextUtilsTest
+[INFO] Running dev.nightshift.demo.LedgerServiceTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s -- in dev.nightshift.demo.LedgerServiceTest
+[INFO]
+[INFO] Results:
+[INFO]
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
+[INFO]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.510 s
+[INFO] Finished at: 2026-12-17T21:42:24+03:00
+[INFO] ------------------------------------------------------------------------
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/champez/.sdkman/candidates/maven/current/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+WARNING: Final field _cipher in class org.sonatype.plexus.components.sec.dispatcher.DefaultSecDispatcher has been mutated reflectively by class org.eclipse.sisu.bean.BeanPropertyField in unnamed module @4b5a5ed1 (file:/home/champez/.sdkman/candidates/maven/current/lib/org.eclipse.sisu.inject-0.9.0.M4.jar)
+WARNING: Use --enable-final-field-mutation=ALL-UNNAMED to avoid a warning
+WARNING: Mutating final fields will be blocked in a future release unless final field mutation is enabled
 </pre>
         </details>
       </article></div>
@@ -776,17 +542,17 @@ ok 6 - formatCurrency
       <section class="panel" id="agent-notes">
         <div class="section-heading"><div><p class="eyebrow">OMEGA AGENT NARRATION</p><h2>Agent Notes</h2></div><span class="section-count">Advisory only</span></div>
         <div class="advisory"><strong>Model-generated notes.</strong> Counts, statuses, and file names above come from deterministic tool output and remain authoritative.</div>
-        <div class="notes-grid"><article class="note-card"><span>01</span><h3>Scout</h3><p>3 actionable issues were fetched at 2026-12-17T05:41:08.909Z. `demo-target/src/app.mjs` has 2 actionable MINOR issues: `javascript:S1481` at line 7 for unused `unusedVar`, and `javascript:S1854` at line 26 for a useless assignment to `result`; `demo-target/src/utils.mjs` has 1 actionable MINOR issue: `javascript:S3504` at line 5 for `legacyVar`. 1 issue was skipped: `javascript:S2201` in `demo-target/src/app.mjs` at line 20.</p></article><article class="note-card"><span>02</span><h3>Repair Lead</h3><p>3 repairs were attempted: 3 succeeded and 0 failed/skipped. AYzzXXXX001 final status: success. AYzzXXXX002 final status: success. AYzzXXXX003 final status: success.</p></article><article class="note-card"><span>03</span><h3>Verifier</h3><p>gateStatus is OK and overallPassed is true. AYzzXXXX001 passed with a bounded 3-line diff and tests passing: 11 passed, 0 failed. AYzzXXXX002 passed with a bounded 3-line diff and tests passing: 11 passed, 0 failed. AYzzXXXX003 passed with a bounded 2-line diff and tests passing: 11 passed, 0 failed.</p></article></div>
+        <div class="notes-grid"><article class="note-card"><span>01</span><h3>Scout</h3><p>3 actionable issues were fetched at 2026-12-17T18:38:38.035Z, all in `demo-target/src/main/java/dev/nightshift/demo/LedgerService.java`. The issues are `java:S1481` at line 14 for unused local variable `unusedVar`, `java:S1854` at line 17 for a useless assignment to `result`, and `java:S1128` at line 3 for unused import `java.util.ArrayList`. 1 issue was skipped: `java:S106` at line 39 of the same file, concerning replacement of `System.out` with a logger.</p></article><article class="note-card"><span>02</span><h3>Repair Lead</h3><p>Three repairs were attempted: 3 succeeded and 0 failed or were skipped. AYzzXXXX001 finished with status `success`. AYzzXXXX002 finished with status `success`. AYzzXXXX003 finished with status `success`.</p></article><article class="note-card"><span>03</span><h3>Verifier</h3><p>Gate status is OK and overallPassed is true. AYzzXXXX001 passed: the bounded diff contains 3 lines (1 file changed, 3 deletions), and all 11 tests passed with 0 failures, 0 errors, and BUILD SUCCESS. AYzzXXXX002 passed: the bounded diff contains 3 lines (1 insertion, 2 deletions), and all 11 tests passed with 0 failures, 0 errors, and BUILD SUCCESS. AYzzXXXX003 passed: the bounded diff contains 1 line (1 deletion), and all 11 tests passed with 0 failures, 0 errors, and BUILD SUCCESS.</p></article></div>
       </section>
 
       <section class="panel handover" id="handover">
-        <div class="section-heading"><div><p class="eyebrow">READY FOR DAY SHIFT</p><h2>Night-Shift Handover</h2></div><span class="section-count">2026-12-17 · 05:43:43 UTC</span></div>
-        <blockquote>Gate status is OK and overallPassed is true. AYzzXXXX001 passed with a bounded 3-line diff and tests passing: 11 passed, 0 failed; AYzzXXXX002 passed with a bounded 3-line diff and tests passing: 11 passed, 0 failed. AYzzXXXX003 passed with a bounded 2-line diff and tests passing: 11 passed, 0 failed. Day-shift, the codebase is yours. 🤝</blockquote>
+        <div class="section-heading"><div><p class="eyebrow">READY FOR DAY SHIFT</p><h2>Night-Shift Handover</h2></div><span class="section-count">2026-12-17 · 18:42:53 UTC</span></div>
+        <blockquote>Gate status is OK and overallPassed is true. AYzzXXXX001 passed: the bounded diff contains 3 lines (1 file changed, 3 deletions), and all 11 tests passed with 0 failures, 0 errors, and BUILD SUCCESS. AYzzXXXX002 passed: the bounded diff contains 3 lines (1 insertion, 2 deletions), and all 11 tests passed with 0 failures, 0 errors, and BUILD SUCCESS. AYzzXXXX003 passed: the bounded diff contains 1 line (1 deletion), and all 11 tests passed with 0 failures, 0 errors, and BUILD SUCCESS. Day-shift, the codebase is yours. 🤝</blockquote>
       </section>
     </div>
   </div>
 
-  <footer><span>GENERATED FROM ACTUAL RUN EVIDENCE</span><code>ns-1797486068892-1</code></footer>
+  <footer><span>GENERATED FROM ACTUAL RUN EVIDENCE</span><code>ns-1797532718017-1</code></footer>
 </main>
 </body>
 </html>

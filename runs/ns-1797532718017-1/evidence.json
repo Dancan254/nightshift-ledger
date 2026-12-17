@@ -1,0 +1,157 @@
+{
+  "runId": "ns-1797532718017-1",
+  "startedAt": "2026-12-17T18:38:38.016Z",
+  "issues": [
+    {
+      "key": "AYzzXXXX001",
+      "rule": "java:S1481",
+      "severity": "MINOR",
+      "component": "Dancan254_nightshift-ledger:demo-target/src/main/java/dev/nightshift/demo/LedgerService.java",
+      "line": 14,
+      "message": "Remove the declaration of the unused 'unusedVar' local variable.",
+      "status": "OPEN",
+      "_fixture": true,
+      "disposition": "ACTIONABLE"
+    },
+    {
+      "key": "AYzzXXXX002",
+      "rule": "java:S1854",
+      "severity": "MINOR",
+      "component": "Dancan254_nightshift-ledger:demo-target/src/main/java/dev/nightshift/demo/LedgerService.java",
+      "line": 17,
+      "message": "Remove this useless assignment to local variable 'result'.",
+      "status": "OPEN",
+      "_fixture": true,
+      "disposition": "ACTIONABLE"
+    },
+    {
+      "key": "AYzzXXXX003",
+      "rule": "java:S1128",
+      "severity": "MINOR",
+      "component": "Dancan254_nightshift-ledger:demo-target/src/main/java/dev/nightshift/demo/LedgerService.java",
+      "line": 3,
+      "message": "Remove this unused import 'java.util.ArrayList'.",
+      "status": "OPEN",
+      "_fixture": true,
+      "disposition": "ACTIONABLE"
+    }
+  ],
+  "skipped": [
+    {
+      "key": "AYzzXXXX004",
+      "rule": "java:S106",
+      "severity": "MAJOR",
+      "component": "Dancan254_nightshift-ledger:demo-target/src/main/java/dev/nightshift/demo/LedgerService.java",
+      "line": 39,
+      "message": "Replace this use of System.out by a logger.",
+      "status": "OPEN",
+      "_fixture": true,
+      "disposition": "SKIPPED"
+    }
+  ],
+  "receipts": [
+    {
+      "issueKey": "AYzzXXXX001",
+      "rule": "java:S1481",
+      "sessionId": "ns-ns-1797532718017-1-AYzzXXXX001",
+      "branchName": "nightshift/repair-ns-1797532718017-1-AYzzXXXX001",
+      "worktreePath": "/home/champez/hobby_projects/kuna-hack/worktrees/nightshift-repair-ns-1797532718017-1-AYzzXXXX001",
+      "targetPath": "demo-target/src/main/java/dev/nightshift/demo/LedgerService.java",
+      "status": "success",
+      "changedFiles": [
+        "demo-target/src/main/java/dev/nightshift/demo/LedgerService.java"
+      ],
+      "durationMs": 39832,
+      "outcome": {
+        "status": "completed"
+      },
+      "error": null,
+      "completedAt": "2026-12-17T18:39:29.796Z"
+    },
+    {
+      "issueKey": "AYzzXXXX002",
+      "rule": "java:S1854",
+      "sessionId": "ns-ns-1797532718017-1-AYzzXXXX002",
+      "branchName": "nightshift/repair-ns-1797532718017-1-AYzzXXXX002",
+      "worktreePath": "/home/champez/hobby_projects/kuna-hack/worktrees/nightshift-repair-ns-1797532718017-1-AYzzXXXX002",
+      "targetPath": "demo-target/src/main/java/dev/nightshift/demo/LedgerService.java",
+      "status": "success",
+      "changedFiles": [
+        "demo-target/src/main/java/dev/nightshift/demo/LedgerService.java"
+      ],
+      "durationMs": 98735,
+      "outcome": {
+        "status": "completed"
+      },
+      "error": null,
+      "completedAt": "2026-12-17T18:41:08.570Z"
+    },
+    {
+      "issueKey": "AYzzXXXX003",
+      "rule": "java:S1128",
+      "sessionId": "ns-ns-1797532718017-1-AYzzXXXX003",
+      "branchName": "nightshift/repair-ns-1797532718017-1-AYzzXXXX003",
+      "worktreePath": "/home/champez/hobby_projects/kuna-hack/worktrees/nightshift-repair-ns-1797532718017-1-AYzzXXXX003",
+      "targetPath": "demo-target/src/main/java/dev/nightshift/demo/LedgerService.java",
+      "status": "success",
+      "changedFiles": [
+        "demo-target/src/main/java/dev/nightshift/demo/LedgerService.java"
+      ],
+      "durationMs": 27081,
+      "outcome": {
+        "status": "completed"
+      },
+      "error": null,
+      "completedAt": "2026-12-17T18:41:35.680Z"
+    }
+  ],
+  "verifierResult": {
+    "runId": "ns-1797532718017-1",
+    "verifications": [
+      {
+        "issueKey": "AYzzXXXX001",
+        "passed": true,
+        "diffLines": 3,
+        "diffBounded": true,
+        "testsPassed": true,
+        "testOutput": "O] --- surefire:3.5.2:test (default-test) @ nightshift-demo-target ---\n[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider\n[INFO] \n[INFO] -------------------------------------------------------\n[INFO]  T E S T S\n[INFO] -------------------------------------------------------\n[INFO] Running dev.nightshift.demo.TextUtilsTest\n[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.126 s -- in dev.nightshift.demo.TextUtilsTest\n[INFO] Running dev.nightshift.demo.LedgerServiceTest\n[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in dev.nightshift.demo.LedgerServiceTest\n[INFO] \n[INFO] Results:\n[INFO] \n[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0\n[INFO] \n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  1.538 s\n[INFO] Finished at: 2026-12-17T21:41:57+03:00\n[INFO] ------------------------------------------------------------------------\nWARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/champez/.sdkman/candidates/maven/current/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release\nWARNING: Final field _cipher in class org.sonatype.plexus.components.sec.dispatcher.DefaultSecDispatcher has been mutated reflectively by class org.eclipse.sisu.bean.BeanPropertyField in unnamed module @3967e60c (file:/home/champez/.sdkman/candidates/maven/current/lib/org.eclipse.sisu.inject-0.9.0.M4.jar)\nWARNING: Use --enable-final-field-mutation=ALL-UNNAMED to avoid a warning\nWARNING: Mutating final fields will be blocked in a future release unless final field mutation is enabled\n",
+        "diffStat": "demo-target/src/main/java/dev/nightshift/demo/LedgerService.java | 3 ---\n 1 file changed, 3 deletions(-)",
+        "reason": "ok"
+      },
+      {
+        "issueKey": "AYzzXXXX002",
+        "passed": true,
+        "diffLines": 3,
+        "diffBounded": true,
+        "testsPassed": true,
+        "testOutput": "O] --- surefire:3.5.2:test (default-test) @ nightshift-demo-target ---\n[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider\n[INFO] \n[INFO] -------------------------------------------------------\n[INFO]  T E S T S\n[INFO] -------------------------------------------------------\n[INFO] Running dev.nightshift.demo.TextUtilsTest\n[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.151 s -- in dev.nightshift.demo.TextUtilsTest\n[INFO] Running dev.nightshift.demo.LedgerServiceTest\n[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in dev.nightshift.demo.LedgerServiceTest\n[INFO] \n[INFO] Results:\n[INFO] \n[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0\n[INFO] \n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  1.724 s\n[INFO] Finished at: 2026-12-17T21:42:11+03:00\n[INFO] ------------------------------------------------------------------------\nWARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/champez/.sdkman/candidates/maven/current/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release\nWARNING: Final field _cipher in class org.sonatype.plexus.components.sec.dispatcher.DefaultSecDispatcher has been mutated reflectively by class org.eclipse.sisu.bean.BeanPropertyField in unnamed module @7adda9cc (file:/home/champez/.sdkman/candidates/maven/current/lib/org.eclipse.sisu.inject-0.9.0.M4.jar)\nWARNING: Use --enable-final-field-mutation=ALL-UNNAMED to avoid a warning\nWARNING: Mutating final fields will be blocked in a future release unless final field mutation is enabled\n",
+        "diffStat": "demo-target/src/main/java/dev/nightshift/demo/LedgerService.java | 3 +--\n 1 file changed, 1 insertion(+), 2 deletions(-)",
+        "reason": "ok"
+      },
+      {
+        "issueKey": "AYzzXXXX003",
+        "passed": true,
+        "diffLines": 1,
+        "diffBounded": true,
+        "testsPassed": true,
+        "testOutput": "O] --- surefire:3.5.2:test (default-test) @ nightshift-demo-target ---\n[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider\n[INFO] \n[INFO] -------------------------------------------------------\n[INFO]  T E S T S\n[INFO] -------------------------------------------------------\n[INFO] Running dev.nightshift.demo.TextUtilsTest\n[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.137 s -- in dev.nightshift.demo.TextUtilsTest\n[INFO] Running dev.nightshift.demo.LedgerServiceTest\n[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s -- in dev.nightshift.demo.LedgerServiceTest\n[INFO] \n[INFO] Results:\n[INFO] \n[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0\n[INFO] \n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  1.510 s\n[INFO] Finished at: 2026-12-17T21:42:24+03:00\n[INFO] ------------------------------------------------------------------------\nWARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/champez/.sdkman/candidates/maven/current/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release\nWARNING: Final field _cipher in class org.sonatype.plexus.components.sec.dispatcher.DefaultSecDispatcher has been mutated reflectively by class org.eclipse.sisu.bean.BeanPropertyField in unnamed module @4b5a5ed1 (file:/home/champez/.sdkman/candidates/maven/current/lib/org.eclipse.sisu.inject-0.9.0.M4.jar)\nWARNING: Use --enable-final-field-mutation=ALL-UNNAMED to avoid a warning\nWARNING: Mutating final fields will be blocked in a future release unless final field mutation is enabled\n",
+        "diffStat": "demo-target/src/main/java/dev/nightshift/demo/LedgerService.java | 1 -\n 1 file changed, 1 deletion(-)",
+        "reason": "ok"
+      }
+    ],
+    "gateStatus": "OK",
+    "gateConditions": [],
+    "gatePass": true,
+    "overallPassed": true,
+    "verifiedAt": "2026-12-17T18:42:24.744Z"
+  },
+  "crashEvents": [],
+  "scoutNote": "3 actionable issues were fetched at 2026-12-17T18:38:38.035Z, all in `demo-target/src/main/java/dev/nightshift/demo/LedgerService.java`. The issues are `java:S1481` at line 14 for unused local variable `unusedVar`, `java:S1854` at line 17 for a useless assignment to `result`, and `java:S1128` at line 3 for unused import `java.util.ArrayList`. 1 issue was skipped: `java:S106` at line 39 of the same file, concerning replacement of `System.out` with a logger.",
+  "repairNote": "Three repairs were attempted: 3 succeeded and 0 failed or were skipped. AYzzXXXX001 finished with status `success`. AYzzXXXX002 finished with status `success`. AYzzXXXX003 finished with status `success`.",
+  "verifierNote": "Gate status is OK and overallPassed is true. AYzzXXXX001 passed: the bounded diff contains 3 lines (1 file changed, 3 deletions), and all 11 tests passed with 0 failures, 0 errors, and BUILD SUCCESS. AYzzXXXX002 passed: the bounded diff contains 3 lines (1 insertion, 2 deletions), and all 11 tests passed with 0 failures, 0 errors, and BUILD SUCCESS. AYzzXXXX003 passed: the bounded diff contains 1 line (1 deletion), and all 11 tests passed with 0 failures, 0 errors, and BUILD SUCCESS.",
+  "reporterHandover": "Gate status is OK and overallPassed is true. AYzzXXXX001 passed: the bounded diff contains 3 lines (1 file changed, 3 deletions), and all 11 tests passed with 0 failures, 0 errors, and BUILD SUCCESS. AYzzXXXX002 passed: the bounded diff contains 3 lines (1 insertion, 2 deletions), and all 11 tests passed with 0 failures, 0 errors, and BUILD SUCCESS. AYzzXXXX003 passed: the bounded diff contains 1 line (1 deletion), and all 11 tests passed with 0 failures, 0 errors, and BUILD SUCCESS. Day-shift, the codebase is yours. 🤝",
+  "callId": "tool_call_598f2a8f-ef83-4f7f-8431-b8a4880ed5b7",
+  "endedAt": "2026-12-17T18:42:53.139Z",
+  "model": "kimi-code:default",
+  "publishEnabled": false
+}

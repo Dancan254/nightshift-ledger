@@ -62,6 +62,15 @@ function shortComponent(component) {
   return value.includes(":") ? value.slice(value.lastIndexOf(":") + 1) : value;
 }
 
+function findingLocation(issue) {
+  const path = shortComponent(issue.component);
+  const fileName = path.split("/").at(-1);
+  const directory = path.includes("/") ? path.slice(0, -fileName.length) : "";
+  return `<code title="${esc(path)}">${esc(fileName)}</code>
+    ${directory ? `<div class="cell-secondary">${esc(directory)}</div>` : ""}
+    <div class="cell-secondary">Line ${esc(issue.line ?? "—")}</div>`;
+}
+
 function testSummary(output, testsPassed) {
   const passed = String(output ?? "").match(/^# pass (\d+)$/m)?.[1];
   const failed = String(output ?? "").match(/^# fail (\d+)$/m)?.[1];
@@ -133,9 +142,9 @@ export function renderHtml(evidence) {
   const findingRows = [...issues, ...skipped].length === 0
     ? '<tr><td colspan="4" class="empty">No findings returned by SonarQube.</td></tr>'
     : [...issues, ...skipped].map((issue) => `<tr>
-        <td><code>${esc(issue.key)}</code><div class="cell-secondary">${severityBadge(issue.severity)}</div></td>
+        <td><code class="issue-key issue-id">${esc(issue.key)}</code><div class="cell-secondary">${severityBadge(issue.severity)}</div></td>
         <td><strong class="finding-message">${esc(issue.message)}</strong><div class="cell-secondary"><code>${esc(issue.rule)}</code></div></td>
-        <td><code>${esc(shortComponent(issue.component))}</code><div class="cell-secondary">Line ${esc(issue.line ?? "—")}</div></td>
+        <td>${findingLocation(issue)}</td>
         <td>${issue.disposition === "ACTIONABLE"
           ? '<span class="badge badge-ok">Actionable</span>'
           : '<span class="badge badge-none">Skipped · outside allowlist</span>'}</td>
@@ -177,7 +186,7 @@ export function renderHtml(evidence) {
         <pre class="diff-stat">${esc(verification.diffStat || "No diff summary recorded.")}</pre>
         <details class="record-details">
           <summary>Test evidence <span>${esc(verification.reason ?? "—")}</span></summary>
-          <pre class="test-output">${esc(verification.testOutput || "No test output recorded.")}</pre>
+          <pre class="test-output">${esc(String(verification.testOutput || "No test output recorded.").replace(/[ \t]+$/gm, ""))}</pre>
         </details>
       </article>`).join("\n");
 
@@ -349,6 +358,7 @@ td > code { color: var(--accent-strong); }
 .repair-heading, .verification-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .repair-heading > div { display: flex; flex-wrap: wrap; gap: 12px; }
 .issue-key { color: var(--accent-strong); font-size: 11px; font-weight: 700; }
+.issue-id { white-space: nowrap; }
 .repair-heading code:not(.issue-key) { color: var(--muted); }
 .file-list { margin: 12px 0 14px; color: var(--muted); }
 .file-list code { display: block; width: fit-content; padding: 3px 7px; border-radius: 4px; background: var(--code-bg); }
