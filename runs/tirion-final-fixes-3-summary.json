@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "session_id": "sess_6b359a4910a401be",
+  "outcome": {
+    "status": "completed"
+  },
+  "exit_code": 0,
+  "exit_classification": "success",
+  "final_text": "All tests pass. Here's a summary of what was changed and why:\n\n---\n\n**1. Single-cycle mode (`src/index.mjs`)**  \nAdded `if (durationMs === 0) break;` immediately after a cycle completes, so no-`--duration` runs exit after exactly one cycle with no idle heartbeat. The `--duration` path is unchanged. Updated the log message to say \"exactly one cycle.\"\n\n**2. `LocalSandbox` explicit `inheritEnv: false` (`src/tirion/subagent.mjs`)**  \nReplaced `new LocalSandbox(worktreePath)` with `new LocalSandbox({ root: worktreePath, inheritEnv: false })`. Corrected the header comment that claimed the string-root form defaults to `inheritEnv` off.\n\n**3. `validateResumeTarget` recognizes `\"finished\"` phase (`src/runner.mjs`)**  \nAdded `|| phase === \"finished\"` to the completed-phase check. Removed `allowGraphChange: true` from `runner.resume()` so graph identity is validated on resume. Added a new test `\"throws for Omega 'finished' checkpoint phase\"` in `test/crash.test.mjs`. Fixed the resume helper's model ID (`\"crash-child-model\"` to match the crash-child script) so graph identity actually validates correctly — that also fixed the one pre-existing test failure.\n\n**4. `.gitignore` exception for shift logs (`.gitignore`)**  \nAdded `!runs/shift-*.log` after the `*.log` rule so retained shift log evidence isn't ignored while ordinary npm/root logs still are.\n\n**5. Remove stale `\"parent\"` model comment (`src/config.mjs`)**  \nReplaced the `// \"parent\" = Tirion's own model` comment with a plain `// Override with NIGHTSHIFT_MODEL env var.`\n\n**6. Preserve sanitized error in receipt (`src/tirion/subagent.mjs`)**  \n`parseTirionResult` now sets `error` to the first non-null of `resultJson.outcome.error`, `resultJson.error`, or bounded stderr (512 chars) on failure; `null` on success. Added `@property {string|null} error` to the `TirionResult` typedef.\n\n**Test results:**  \n- `npm test`: 63/63 pass (up from 62/63 — the graph-identity crash/resume fix resolved the pre-existing failure)  \n- `npm run test:crash`: 7/7 pass  \n- `demo-target node --test`: 11/11 pass",
+  "tools": {
+    "calls": 28,
+    "successes": 27,
+    "errors": 0,
+    "denials": 1
+  },
+  "permissions": {
+    "mode": "allow-and-record",
+    "auto_approved": 0,
+    "denied": 0
+  },
+  "usage": {
+    "provider": null,
+    "configured_model": null,
+    "model_steps": null,
+    "session": {
+      "input_tokens": 1098482,
+      "output_tokens": 8598,
+      "reasoning_output_tokens": 2952,
+      "estimated_usd_micros": 900665,
+      "subscription_covered_usd_micros": 900665
+    }
+  }
+}

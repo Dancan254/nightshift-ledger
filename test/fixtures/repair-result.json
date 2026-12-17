@@ -1,0 +1,24 @@
+{
+  "_note": "FIXTURE DATA — canned Tirion repair result for tests.",
+  "sessionId": "ns-test-run-AYzzXXXX001",
+  "status": "success",
+  "exitCode": 0,
+  "timedOut": false,
+  "cancelled": false,
+  "durationMs": 4321,
+  "outcome": {
+    "status": "completed",
+    "summary": "Removed unused variable 'unusedVar' from demo-target/src/app.mjs line 7."
+  },
+  "changedFiles": ["demo-target/src/app.mjs"],
+  "rawOutput": "{\"outcome\":{\"status\":\"completed\"},\"changed_files\":[\"demo-target/src/app.mjs\"]}",
+  "stderrPreview": "",
+  "evidence": {
+    "commandLine": ["tirion", "--prompt", "-", "--format", "result-json"],
+    "sandboxMode": "best_effort",
+    "taskPreview": "Remove the declaration of the unused 'unusedVar' variable.",
+    "stdoutPreview": "{\"outcome\":{\"status\":\"completed\"}}",
+    "stderrPreview": ""
+  },
+  "runId": "subagent-test-001"
+}

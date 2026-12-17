@@ -1,0 +1,40 @@
+name: Tests
+
+on:
+  push:
+    branches: ["main", "nightshift/**"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  test:
+    name: Unit tests + crash test
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.18"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run unit tests
+        run: npm test
+        env:
+          # No live credentials needed for unit tests (scripted model + fixture provider)
+          SONAR_FIXTURE_PATH: test/fixtures/sonar-issues.json
+          NIGHTSHIFT_PUBLISH: ""
+
+      - name: Run crash/resume test
+        run: npm run test:crash
+        env:
+          SONAR_FIXTURE_PATH: test/fixtures/sonar-issues.json
+          NIGHTSHIFT_PUBLISH: ""
+
+      - name: Run demo-target tests
+        run: node --test 'demo-target/test/**/*.test.mjs'

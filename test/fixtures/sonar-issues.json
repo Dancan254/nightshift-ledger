@@ -1,0 +1,50 @@
+{
+  "_note": "FIXTURE DATA — for demos and tests only. Not real SonarQube data.",
+  "issues": [
+    {
+      "key": "AYzzXXXX001",
+      "rule": "javascript:S1481",
+      "severity": "MINOR",
+      "component": "Dancan254_nightshift-ledger:demo-target/src/app.mjs",
+      "line": 7,
+      "message": "Remove the declaration of the unused 'unusedVar' variable.",
+      "status": "OPEN",
+      "type": "CODE_SMELL"
+    },
+    {
+      "key": "AYzzXXXX002",
+      "rule": "javascript:S1854",
+      "severity": "MINOR",
+      "component": "Dancan254_nightshift-ledger:demo-target/src/utils.mjs",
+      "line": 12,
+      "message": "Remove this useless assignment to variable 'result'.",
+      "status": "OPEN",
+      "type": "CODE_SMELL"
+    },
+    {
+      "key": "AYzzXXXX003",
+      "rule": "javascript:S3504",
+      "severity": "MINOR",
+      "component": "Dancan254_nightshift-ledger:demo-target/src/utils.mjs",
+      "line": 5,
+      "message": "Make 'legacyVar' a 'let' or 'const' variable.",
+      "status": "OPEN",
+      "type": "CODE_SMELL"
+    },
+    {
+      "key": "AYzzXXXX004",
+      "rule": "javascript:S2201",
+      "severity": "MAJOR",
+      "component": "Dancan254_nightshift-ledger:demo-target/src/app.mjs",
+      "line": 20,
+      "message": "Return value of 'map' must be used.",
+      "status": "OPEN",
+      "type": "BUG",
+      "_note": "This rule is NOT in the allowlist — should be SKIPPED"
+    }
+  ],
+  "qualityGate": {
+    "status": "OK",
+    "_note": "Fixture quality gate — overrides to OK for demo/test"
+  }
+}

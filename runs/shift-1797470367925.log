@@ -1,0 +1,5 @@
+2026-12-17T01:19:27.925Z [INFO] NightShift Ledger starting — model: claude-code:sonnet, publish: false
+2026-12-17T01:19:27.926Z [INFO] Single-cycle mode (no --duration): will run exactly one cycle.
+2026-12-17T01:19:27.926Z [INFO] Cycle 1 — run ns-1797470367926-1
+2026-12-17T01:19:57.695Z [INFO] Cycle 1 done: NightShift run ns-1797470367926-1: 0 issues found, 0 repairs attempted, 0 succeeded. SonarQube gate: NONE.
+2026-12-17T01:19:57.696Z [INFO] NightShift shift ended after 1 cycle(s). Duration: 29s

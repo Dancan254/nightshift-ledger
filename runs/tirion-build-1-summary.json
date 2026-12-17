@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "session_id": "sess_c9939b0f2458f670",
+  "outcome": {
+    "status": "completed"
+  },
+  "exit_code": 0,
+  "exit_classification": "success",
+  "final_text": "All tests green. Here is a complete summary:\n\n---\n\n## NightShift Ledger — Implementation Complete\n\n### Files created\n\n| Path | Purpose |\n|---|---|\n| `package.json` | ESM, Node 22, pinned deps 1.4.2, all scripts |\n| `package-lock.json` | Minimal lockfile from installed packages |\n| `src/config.mjs` | Env-based config (no tokens in output) |\n| `src/checkpoint.mjs` | Atomic temp+rename checkpoint read/write |\n| `src/journal.mjs` | Append-only JSONL journal with idempotency keys |\n| `src/workflow.mjs` | `defineWorkflow` graph: Scout→Repair→Verify→Report→Publish |\n| `src/runner.mjs` | `AgentWorkflowRunner` factory + `runOrResume` with checkpoint resume |\n| `src/agents/scout.mjs` | SonarQube fetch, 5-rule allowlist filter — `scoutTool` |\n| `src/agents/repair.mjs` | Real `CommandSubagentRunner` → Tirion; worktree lifecycle; journal idempotency |\n| `src/agents/verifier.mjs` | Diff bounds, test run, SQ gate (OK only passes) |\n| `src/agents/reporter.mjs` | Aggregates evidence → Markdown + HTML report |\n| `src/tirion/subagent.mjs` | `createShellSubagentProfile` + `CommandSubagentRunner.run()` for `tirion --prompt -` |\n| `src/sonar/{provider,http,fixture}.mjs` | Real HTTP + file-fixture providers |\n| `src/pr/publish.mjs` | `gh pr view` lookup + `gh pr create`, idempotent |\n| `src/report/{markdown,html,cli}.mjs` | HTML dashboard (night-ops design, no CDN) + Markdown + CLI |\n| `src/index.mjs` | `npm run shift` duration loop with honest heartbeats |\n| `demo-target/src/{app,utils}.mjs` | Real sample app with 3 labelled safe findings (S1481, S1854, S3504) |\n| `demo-target/test/app.test.mjs` | 11 passing tests |\n| `test/{scout,repair,verifier,reporter,workflow}.test.mjs` | 40 unit tests (scripted model, fixture SQ) |\n| `test/crash.test.mjs` | SIGKILL crash test + resume + idempotency assertion |\n| `test/helpers/crash-child.mjs` | Test-only hanging subagent double |\n| `test/fixtures/{sonar-issues.json,repair-result.json}` | Labelled fixture data |\n| `.env.example` | Placeholders only |\n| `.gitignore` | Excludes secrets, worktrees, transient state; retains run evidence |\n| `AGENTS.md` | Work-order conventions for Tirion |\n| `sonar-project.properties` | `Dancan254_nightshift-ledger`, org `dancan254` |\n| `.github/workflows/test.yml` | Node 22.18+, unit + crash tests on push/PR |\n| `README.md` | Arch diagram, trust boundaries, setup, all commands, candid Tools Used |\n\n### Test results (all commands run, all green)\n- **`npm test`** (all unit tests): **41 pass, 0 fail**\n- **`npm run test:crash`**: **1 pass, 0 fail** — SIGKILL mid-flight, resume, no duplicate side-effects proven\n- **demo-target tests**: **11 pass, 0 fail**\n\n### Assumptions made\n1. `scriptedModel` requires `turns.length ≥ 1`; since all workflow steps are `toolStep` (no agent text turns), a placeholder turn `[\"(no model calls expected)\"]` is provided — model is never actually called.\n2. `toolStep` output is wrapped by Omega in `{id, name, ok, content: {...}}`; template references use `{{nodes.X.content.field}}` accordingly (confirmed by live debug).\n3. `package-lock.json` was generated from already-installed packages (npm network was unavailable); a full `npm ci` over the network will regenerate it properly.\n4. No real 6-hour run, real Tirion repair, or live SonarQube call was made — those require the live Tirion CLI and a real SONAR_TOKEN.",
+  "tools": {
+    "calls": 109,
+    "successes": 106,
+    "errors": 1,
+    "denials": 2
+  },
+  "permissions": {
+    "mode": "allow-and-record",
+    "auto_approved": 1,
+    "denied": 1
+  },
+  "usage": {
+    "provider": null,
+    "configured_model": null,
+    "model_steps": null,
+    "session": {
+      "input_tokens": 8664073,
+      "output_tokens": 75162,
+      "reasoning_output_tokens": 17957,
+      "estimated_usd_micros": 5024769,
+      "subscription_covered_usd_micros": 5024769
+    }
+  }
+}

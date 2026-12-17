@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "session_id": "sess_e1298588d0109a51",
+  "outcome": {
+    "status": "completed"
+  },
+  "exit_code": 0,
+  "exit_classification": "success",
+  "final_text": "All tests pass. Here's what was delivered:\n\n---\n\n## Summary\n\n### New files\n- **`src/models/claude-code.mjs`** — Claude Code CLI adapter implementing the full Omega `ModelProvider` contract:\n  - `createClaudeCodeProvider({modelSpec, claudeBin, timeoutMs})` — provider for `claude-code:<model>` specs\n  - `serializePrompt(request)` — serializes messages + system instructions; rejects tools and non-text content parts\n  - `parseCLIOutput(stdout)` — parses CLI JSON, maps `input_tokens`/`output_tokens`/cache counts to Omega usage\n  - `createNarrationModel(config)` — factory that routes `claude-code:` to this adapter, everything else to `createProviderFromModel`\n  - Minimal subprocess environment (PATH, HOME, locale only; no API keys)\n  - CLI flags: `--print --model --output-format json --tools '' --permission-mode plan --no-session-persistence --prompt-suggestions false --restricted --strict-mcp-config`\n  - Bounded timeout (90s), 8 MB output buffer, abort-signal passthrough, actionable ENOENT/timeout errors\n- **`test/claude-code.test.mjs`** — 26 unit tests covering model selection, prompt serialization (all cases), CLI JSON parsing, error paths, non-text/tool rejection, and env isolation. No live CLI calls.\n\n### Modified files\n- **`src/config.mjs`** — default `NIGHTSHIFT_MODEL` changed to `claude-code:sonnet`\n- **`src/index.mjs`** — both fresh-run and `--resume` paths now use `await createNarrationModel(config)`\n- **`src/workflow.mjs`** — all four agent instructions strengthened: exact counts required, no invention of modules/hardware/issues, explicit \"no issues found\" rule for zero-finding runs\n- **`src/report/markdown.mjs`** — Section 8 \"Agent Notes\" now has a blockquote labelling notes as model-generated and pointing to Sections 1–7 as authoritative\n- **`src/report/html.mjs`** — same advisory disclaimer in amber styling\n- **`.env.example`** — `NIGHTSHIFT_MODEL=claude-code:sonnet` as default with `CLAUDE_BIN` override and Ollama alternative documented\n- **`AGENTS.md`** — Claude Code CLI requirement, credential model, local alternative\n- **`README.md`** — Claude Code CLI as prerequisite, model setup section rewritten with evidence-quality note\n\n### Test results\n- `npm test`: **89/89 pass** (21 suites, includes new 26 adapter tests)\n- `npm run test:crash`: **7/7 pass**\n- `demo-target npm test`: **11/11 pass**\n\n### Assumptions made\n- `CLAUDE_BIN` env var can override the `claude` binary path (documented in `.env.example`)\n- The `baseUrl` option on `createProviderFromModel` is used for the Ollama fallback; if that option isn't accepted for a given vendor, it's silently ignored — the existing Ollama tests confirm the fallback path works\n- The reporter test fixture's `model: \"ollama:gemma3:latest\"` string is canned evidence, not a config assertion, so it was left unchanged",
+  "tools": {
+    "calls": 56,
+    "successes": 55,
+    "errors": 0,
+    "denials": 1
+  },
+  "permissions": {
+    "mode": "allow-and-record",
+    "auto_approved": 1,
+    "denied": 0
+  },
+  "usage": {
+    "provider": null,
+    "configured_model": null,
+    "model_steps": null,
+    "session": {
+      "input_tokens": 2476818,
+      "output_tokens": 20194,
+      "reasoning_output_tokens": 1188,
+      "estimated_usd_micros": 1744265,
+      "subscription_covered_usd_micros": 1744265
+    }
+  }
+}

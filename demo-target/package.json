@@ -1,0 +1,10 @@
+{
+  "name": "nightshift-demo-target",
+  "version": "0.1.0",
+  "description": "Demo target app for NightShift Ledger with intentional safe maintenance findings.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test 'test/**/*.test.mjs'"
+  }
+}

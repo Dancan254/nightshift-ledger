@@ -1,0 +1,224 @@
+# 🌙 NightShift Ledger
+
+Autonomous overnight maintenance agent for JavaScript codebases.
+Four Omega model-backed agents (Scout, Repair Lead, Verifier, Reporter) reason over
+SonarQube findings, hand repair work to Tirion in isolated Git worktrees, verify
+independently with real tests and quality gates, and generate a polished morning evidence
+report. No auto-merge, ever.
+
+**Repository:** https://github.com/Dancan254/nightshift-ledger  
+**SonarCloud:** https://sonarcloud.io/project/overview?id=Dancan254_nightshift-ledger
+
+---
+
+## Architecture
+
+```
+                    ┌──────────────────────────────────────────────────────┐
+                    │                NightShift Ledger                     │
+                    │                                                      │
+  SonarCloud ──────►│  scout_step ──► Scout agent ──► repair_step         │
+  (REST API)        │    ──► Repair Lead agent ──► verify_step             │
+                    │    ──► Verifier agent ──► Reporter agent             │
+                    │    ──► report_step ──► publish_step                  │
+                    │                                                      │
+                    │  AgentWorkflowRunner (Omega)                         │
+                    │  4 agentSteps (narration) + 5 toolSteps (actions)    │
+                    │  Checkpoint: atomic temp+rename after each superstep │
+                    │  Journal: append-only JSONL for idempotency          │
+                    └─────────────────┬────────────────────────────────────┘
+                                      │ CommandSubagentRunner
+                                      ▼
+                    ┌────────────────────────────────┐
+                    │  Tirion CLI (isolated worktree) │
+                    │  tirion --prompt -              │
+                    │  --format result-json           │
+                    │  --cd <worktree>                │
+                    │  --session-id <id>              │
+                    │  --access workspace             │
+                    │  --no-memory-auto-save          │
+                    │  --resume-existing              │
+                    └────────────────────────────────┘
+```
+
+### Workflow phases
+
+| Phase | Kind | What it does |
+|---|---|---|
+| **scout_step** | tool | Fetches open issues from SonarQube, filters by allowlist (5 safe rule IDs) |
+| **Scout agent** | agent | Narrates findings; note passed to Repair Lead as context |
+| **repair_step** | tool | For each issue: creates isolated git worktree (branch includes runId), writes work order, runs `tirion` via `CommandSubagentRunner`, journals for idempotency |
+| **Repair Lead agent** | agent | Narrates repair attempts; note passed to Verifier |
+| **verify_step** | tool | Derives changed files from `git status --porcelain`, reads bounded diff, runs tests, polls SonarQube quality gate (OK only passes; ERROR/WARN/NONE all block). Rejects no-change repairs. |
+| **Verifier agent** | agent | Assesses verification results; note passed to Reporter |
+| **Reporter agent** | agent | Drafts morning handover message for day-shift team |
+| **report_step** | tool | Generates HTML + Markdown morning report with all agent notes; writes to `runs/<runId>/` |
+| **publish_step** | tool | (opt-in) pushes branch + opens PR via `gh pr create`; looks up existing PR first |
+
+### Scout allowlist (safe rule IDs only)
+
+```
+javascript:S1481   # unused local variable
+javascript:S1854   # useless assignment
+javascript:S3504   # no var (use let/const)
+javascript:S1128   # unused import
+javascript:S6582   # prefer optional chaining
+```
+
+Any other rule → `SKIPPED`. Never acted on.
+
+### Trust boundaries
+
+- SonarQube token (`SONAR_TOKEN`) is never stored in checkpoints, logs, or reports.
+- SONAR_TOKEN is **optional** for public SonarQube Cloud projects. Without it, requests are
+  made without Authorization. Private projects still require a token.
+- Changed files come from `git status --porcelain` after Tirion exits; Tirion's JSON is advisory.
+- A repair that made no changes is rejected by the verifier (`no_changes_made`).
+- Tirion sandbox: `LocalSandbox` rooted at the worktree; only explicit Tirion config vars pass through.
+- Quality gate is enforced by deterministic tool code, not model output.
+- PRs require `NIGHTSHIFT_PUBLISH=true` explicitly. No auto-merge.
+- Failed or missing evidence cannot publish.
+
+---
+
+## Setup
+
+### Prerequisites
+
+- Node.js ≥ 22.18
+- Tirion CLI on PATH (`tirion --version`)
+- **Claude Code CLI ≥ 2.1.349** signed in (run `claude` once to authenticate)
+- `gh` CLI authenticated (`gh auth status`)
+- SonarCloud project `Dancan254_nightshift-ledger` (org `dancan254`)
+- Ollama (optional, local model alternative): `ollama pull gemma3:latest`
+
+### Install
+
+```bash
+git clone https://github.com/Dancan254/nightshift-ledger
+cd nightshift-ledger
+npm ci
+cp .env.example .env
+# edit .env — SONAR_TOKEN optional for this public project
+```
+
+### Model setup
+
+Default model: `claude-code:sonnet` via the machine's signed-in `claude` CLI.
+This model is for **no-tool agent narration only**. It does not make tool calls.
+
+```bash
+# Authenticate Claude Code CLI once (saves credentials locally):
+claude
+# Then run NightShift — no ANTHROPIC_API_KEY needed:
+npm run shift
+```
+
+**Local alternative (Ollama):**
+```bash
+ollama pull gemma3:latest
+```
+Configure in `.env`:
+```bash
+NIGHTSHIFT_MODEL=ollama:gemma3:latest
+OMEGA_LIVE_BASE_URL=http://localhost:11434/v1
+```
+
+> **Evidence quality note:** The Claude Code adapter uses `--tools ''`, `--permission-mode plan`,
+> `--no-session-persistence`, `--restricted`, and `--strict-mcp-config` flags. Each agent call is
+> stateless and receives only the evidence for that step. Agent notes in Section 8 of the report
+> are labelled **model-generated** and are advisory; deterministic tables in Sections 1–7 are authoritative.
+
+---
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm test` | All unit tests — scripted model, fixture SonarQube, no network |
+| `npm run test:crash` | Crash/resume test — SIGKILL mid-flight, saved-input regression, no duplicates |
+| `npm run demo` | Demo run — fixture SonarQube, real Tirion worker, no publish |
+| `npm run shift` | Single cycle, then exit |
+| `npm run shift -- --duration 6h` | Run for 6 real wall-clock hours |
+| `npm run shift -- --resume <runId>` | Resume a crashed/interrupted run |
+| `npm run report` | Regenerate reports from latest run evidence |
+| `npm run report runs/<id>/evidence.json` | Regenerate reports for a specific run |
+
+---
+
+## Running for 6 hours
+
+```bash
+# Start a 6-hour shift (real wall-clock time):
+npm run shift -- --duration 6h
+
+# Or run in background with log:
+npm run shift -- --duration 6h 2>&1 | tee shift-$(date +%Y%m%d).log
+```
+
+NightShift emits honest heartbeats while idle between cycles. It will not claim 6 hours
+have passed early. When the duration ends (or on `SIGTERM`), it completes the current
+cycle and exits. At the end of a multi-cycle shift, an aggregate morning report is generated
+under `runs/shift-<id>/`.
+
+---
+
+## Crash/resume
+
+```bash
+# Resume a crashed/interrupted run:
+npm run shift -- --resume ns-1704067200000-1
+```
+
+On crash:
+- Workflow state is checkpointed atomically after each superstep.
+- Original run input is saved to `runs/<runId>/input.json` on first start.
+
+On resume:
+- Saved `input.json` is used (not a newly generated input) — deterministic replay.
+- A `crash_resume` event is appended to `crashEvents`.
+- Completed steps do not rerun (Omega checkpoint semantics + journal idempotency).
+- Resume is rejected if: run directory missing, input.json missing, no checkpoint, or already completed.
+
+```bash
+npm run test:crash    # Exercises SIGKILL + resume; asserts no duplicate side effects
+```
+
+---
+
+## Morning report
+
+Reports are written to `runs/<runId>/` (one directory per cycle, never overwritten):
+
+- `report.md` — Markdown morning report with agent notes and handover
+- `report.html` — Self-contained HTML dashboard (night-operations design, no CDN)
+- `evidence.json` — Full run evidence (tokens/secrets redacted; issueKey preserved)
+- `journal.jsonl` — Durable side-effect log with idempotency keys
+- `checkpoint.json` — Latest workflow checkpoint (for crash resume)
+- `checkpoints.jsonl` — Checkpoint history
+- `events.jsonl` — Timestamped JSONL event log for every workflow step/checkpoint
+
+Multi-cycle shifts also generate `runs/shift-<id>/` with an aggregate morning report.
+
+---
+
+## Limitations
+
+- Real 6-hour runs require a live Tirion CLI and SonarQube project.
+- SonarQube quality gate polling is real only when SONAR_TOKEN is set or the project is public;
+  demo uses fixture.
+- The crash/resume test uses a deterministic hanging double (never hangs real Tirion).
+- Local model `ollama:gemma3:latest` is for narration only; code-editing quality depends on the model.
+- **Vortex checks are NOT integrated**: the configured free SonarQube organization does not have
+  the Vortex entitlement. Standard SonarQube Cloud issue/quality-gate APIs remain integrated.
+  Do not rely on Vortex gate results from this project.
+
+---
+
+## Tools Used
+
+- **Tirion** — primary implementation tool (wrote all project code, tests, demo target, and configuration)
+- **Kimi Code** — orchestrated initial planning prompts and task decomposition
+- **Omega SDK** (`@future-agi/omega-core` v1.4.2) — agent workflow runner, subagent supervision
+- **SonarCloud** — code quality gate
+- **GitHub Actions** — CI pipeline

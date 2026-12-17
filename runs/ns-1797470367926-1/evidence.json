@@ -1,0 +1,25 @@
+{
+  "runId": "ns-1797470367926-1",
+  "startedAt": "2026-12-17T01:19:27.925Z",
+  "issues": [],
+  "skipped": [],
+  "receipts": [],
+  "verifierResult": {
+    "runId": "ns-1797470367926-1",
+    "verifications": [],
+    "gateStatus": "NONE",
+    "gateConditions": [],
+    "gatePass": false,
+    "overallPassed": false,
+    "verifiedAt": "2026-12-17T01:19:42.943Z"
+  },
+  "crashEvents": [],
+  "scoutNote": "No actionable issues found.",
+  "repairNote": "No repairs were attempted.",
+  "verifierNote": "No verifications were performed. The gateStatus is NONE and overallPassed is false. The gate has no conditions and gatePass is false, so nothing was confirmed as passing for run ns-1797470367926-1.",
+  "reporterHandover": "No verifications were performed during run ns-1797470367926-1, so nothing was confirmed as passing. The gate status is NONE with no conditions defined, gatePass is false, and overallPassed is false. No scout or repair notes were provided for this run, so no findings or repairs can be reported. Please treat the codebase as unverified and re-run verification if you need a confirmed result. Day-shift, the codebase is yours. 🤝",
+  "callId": "tool_call_e699fdbc-b886-470e-af15-5d226055a93c",
+  "endedAt": "2026-12-17T01:19:57.685Z",
+  "model": "claude-code:sonnet",
+  "publishEnabled": false
+}

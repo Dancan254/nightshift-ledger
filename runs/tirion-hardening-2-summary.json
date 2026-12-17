@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "session_id": "sess_6669b50d515de108",
+  "outcome": {
+    "status": "completed"
+  },
+  "exit_code": 0,
+  "exit_classification": "success",
+  "final_text": "All 62 unit tests and 6 crash tests pass. Here's a summary of everything implemented:\n\n---\n\n## Summary\n\n**All tests green: 62 unit tests (16 suites) + 6 crash tests (3 suites), 0 failures.**\n\n### A. Four model-backed agent steps\n- `buildWorkflow()` now includes `agentStep` for Scout, Repair Lead, Verifier, and Reporter agents (each `inline: true`, `tools: []`, narration-only)\n- Agent notes (`scoutNote`, `repairNote`, `verifierNote`, `reporterHandover`) flow between steps and appear in HTML/Markdown reports (Sections 8 & 9)\n- `buildRuntime` registers the model by ID; `buildWorkflow({ modelId })` matches agent specs to the registered provider\n- Tests assert `model.calls >= 4` (model.calls is a number counter on scriptedModel)\n\n### B. --resume CLI + saved input\n- `node src/index.mjs --resume <runId>` reopens checkpoint, restores `input.json`, merges crash event, resumes\n- `runOrResume` saves `input.json` atomically on first start; on resume, reads saved input as base\n- `validateResumeTarget` rejects missing/invalid/completed targets with clear errors\n- Crash test asserts: child reached hanging step, `input.json` exists, resumed output matches saved runId, no duplicate journal entries\n- `runner.resume` uses `allowGraphChange: true` for robust recovery across workflow rebuilds\n\n### C. Correctness + data preservation\n- Report writes are now `writeFileSync` (synchronous, not unawaited import().then())\n- Reports write to `runs/<runId>/` (not timestamp directories) — no cross-cycle collision\n- `sanitizeEvidence` now preserves `issueKey` and `idempotencyKey`; only redacts `token`, `secret`, `password`, `credential`, `authorization`, `api_key`\n- `events.jsonl` per-run timestamped event log; `shift-<id>.log` persistent shift text log\n\n### D. Git and Tirion safety\n- `ensureWorktree` checks spawn exit status and throws on failure (injectable via `_ensureWorktree` for tests)\n- Branch/worktree names include `runId` (up to 24 chars) to prevent cross-cycle contamination\n- `LocalSandbox(worktreePath)` — rooted at worktree\n- Tirion args include `--access workspace --no-memory-auto-save --resume-existing`\n- Only `TIRION_SETTINGS_PATH`, `TIRION_BUILD_PROVIDER_PROFILE`, `TIRION_BUILD_BASE_MODEL` passed through; `inheritEnv` off\n- Changed files from `git status --porcelain` (authoritative); Tirion JSON is advisory\n- Verifier rejects `success` repairs with no changed files (`no_changes_made`)\n\n### E. Model and SonarQube config\n- Default model changed from `parent` to `ollama:gemma3:latest`; `OMEGA_LIVE_BASE_URL` defaults to `http://localhost:11434/v1`\n- `HttpSonarProvider` sends `Authorization` only when token is non-empty; public projects work without token\n- Vortex limitation documented in README and AGENTS.md\n\n### F. Tests and docs\n- 15 new tests: 4 agent roles + model calls, report file presence, unique paths, saved-input resume, `validateResumeTarget` (3 cases), no-change rejection, optional sonar auth (2 cases), sanitize preserving issueKey/idempotencyKey\n- README and AGENTS.md updated with agent graph, --resume workflow, Vortex limitation, accurate model docs",
+  "tools": {
+    "calls": 69,
+    "successes": 68,
+    "errors": 1,
+    "denials": 0
+  },
+  "permissions": {
+    "mode": "allow-and-record",
+    "auto_approved": 0,
+    "denied": 0
+  },
+  "usage": {
+    "provider": null,
+    "configured_model": null,
+    "model_steps": null,
+    "session": {
+      "input_tokens": 5463665,
+      "output_tokens": 79277,
+      "reasoning_output_tokens": 24398,
+      "estimated_usd_micros": 4236453,
+      "subscription_covered_usd_micros": 4236453
+    }
+  }
+}

@@ -1,0 +1,33 @@
+# Secrets — never commit
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+node_modules/
+
+# Isolated git worktrees (created at runtime)
+worktrees/
+
+# Transient run state
+runs/tmp/
+*.checkpoint.json.tmp
+
+# Deliberately retained run evidence is NOT ignored:
+# runs/*/evidence.json, runs/*/report.md, runs/*/report.html, runs/*/journal.jsonl
+# (Those are the morning reports and evidence the team reviews.)
+
+# OS / editor
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/settings.json
+
+# Node.js
+*.log
+# Exception: retained run/shift logs are evidence for morning review
+!runs/shift-*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

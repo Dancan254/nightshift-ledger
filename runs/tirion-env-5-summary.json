@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "session_id": "sess_bdf855a2e523732b",
+  "outcome": {
+    "status": "completed"
+  },
+  "exit_code": 0,
+  "exit_classification": "success",
+  "final_text": "All tests pass. Here's a summary of what was done:\n\n**`package.json`** — Added `--env-file-if-exists=.env` to `shift`, `demo`, and `report` scripts. `test` and `test:crash` are unchanged.\n\n**`.env.example`** — `SONAR_TOKEN=YOUR_SONARCLOUD_TOKEN_HERE` commented out with a note that it's optional for the configured public project, so an unchanged placeholder is never accidentally sent as Bearer auth.\n\n**`test/env-file.test.mjs`** (new) — 5 assertions: `shift`, `demo`, `report` carry the flag; `test` and `test:crash` do not.\n\nResults: 94 unit tests pass, 7 crash/resume tests pass.",
+  "tools": {
+    "calls": 8,
+    "successes": 8,
+    "errors": 0,
+    "denials": 0
+  },
+  "permissions": {
+    "mode": "allow-and-record",
+    "auto_approved": 1,
+    "denied": 0
+  },
+  "usage": {
+    "provider": null,
+    "configured_model": null,
+    "model_steps": null,
+    "session": {
+      "input_tokens": 165893,
+      "output_tokens": 1892,
+      "reasoning_output_tokens": 201,
+      "estimated_usd_micros": 203220,
+      "subscription_covered_usd_micros": 203220
+    }
+  }
+}

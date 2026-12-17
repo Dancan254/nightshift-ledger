@@ -1,0 +1,612 @@
+{
+  "workflowRunId": "workflow_run_7f24dd44-b090-4eb8-a965-321c227fb5dd",
+  "checkpoint": {
+    "id": "workflow_checkpoint_484df431-f95d-4a2c-bf1f-389b09e9aa46",
+    "phase": "finished",
+    "superstep": 10,
+    "createdAt": "2026-12-17T01:19:57.695Z",
+    "completedNodeIds": [
+      "input",
+      "scout",
+      "scout_agent",
+      "repair",
+      "repair_agent",
+      "verify",
+      "verifier_agent",
+      "reporter_agent",
+      "report",
+      "publish",
+      "done"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scout",
+      "scout_agent",
+      "repair",
+      "repair_agent",
+      "verify",
+      "verifier_agent",
+      "reporter_agent",
+      "report",
+      "publish",
+      "done"
+    ],
+    "matchedEdgeIds": [
+      "input-scout",
+      "scout-scout-agent",
+      "scout-agent-repair",
+      "repair-repair-agent",
+      "repair-agent-verify",
+      "verify-verifier-agent",
+      "verifier-agent-reporter-agent",
+      "reporter-agent-report",
+      "report-publish",
+      "publish-done"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "runId": "ns-1797470367926-1",
+        "startedAt": "2026-12-17T01:19:27.925Z",
+        "crashEvents": []
+      },
+      "nodes": {
+        "input": {
+          "runId": "ns-1797470367926-1",
+          "startedAt": "2026-12-17T01:19:27.925Z",
+          "crashEvents": []
+        },
+        "scout": {
+          "id": "tool_call_41bd369c-5a78-4e56-b2e4-22f835b4fcc0",
+          "name": "scout_step",
+          "ok": true,
+          "content": {
+            "runId": "ns-1797470367926-1",
+            "issues": [],
+            "skipped": [],
+            "fetchedAt": "2026-12-17T01:19:29.109Z"
+          },
+          "metadata": {
+            "durationMs": 1168
+          }
+        },
+        "scout_agent": {
+          "id": "run_20ddad29-d6b7-4c3d-9b28-180f0289782b",
+          "agentId": "nightshift-scout-agent",
+          "sessionId": "session_faae1ece-04f7-4f05-b68e-c7692078ba89",
+          "traceId": "trace_8dee6afd-dd97-4e71-a369-b681eadec977",
+          "content": "No actionable issues found.",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "repair": {
+          "id": "tool_call_66bed121-be97-45c0-b557-b60cf25d249a",
+          "name": "repair_step",
+          "ok": true,
+          "content": {
+            "receipts": []
+          },
+          "metadata": {
+            "durationMs": 18
+          }
+        },
+        "repair_agent": {
+          "id": "run_335810ba-7c58-4987-93b2-f09834b2ea7c",
+          "agentId": "nightshift-repair-agent",
+          "sessionId": "session_a8d5c843-5ac2-41bc-94e0-2e05c84813a3",
+          "traceId": "trace_59886f8b-ef69-4924-9240-d06a26d4d2fa",
+          "content": "No repairs were attempted.",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "verify": {
+          "id": "tool_call_d964a870-46be-4420-9435-7bb0331b084f",
+          "name": "verify_step",
+          "ok": true,
+          "content": {
+            "runId": "ns-1797470367926-1",
+            "verifications": [],
+            "gateStatus": "NONE",
+            "gateConditions": [],
+            "gatePass": false,
+            "overallPassed": false,
+            "verifiedAt": "2026-12-17T01:19:42.943Z"
+          },
+          "metadata": {
+            "durationMs": 2100
+          }
+        },
+        "verifier_agent": {
+          "id": "run_035640ba-2c39-419f-9371-a02c70228322",
+          "agentId": "nightshift-verifier-agent",
+          "sessionId": "session_550a2fab-f1c1-4936-abbd-2495b62acce7",
+          "traceId": "trace_bbdf8fe3-ce56-4852-b42a-b6f017894184",
+          "content": "No verifications were performed. The gateStatus is NONE and overallPassed is false. The gate has no conditions and gatePass is false, so nothing was confirmed as passing for run ns-1797470367926-1.",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "reporter_agent": {
+          "id": "run_550aa8fd-f2e5-4a70-a5b3-7b89e96eddc8",
+          "agentId": "nightshift-reporter-agent",
+          "sessionId": "session_08e4445e-7331-48f5-9467-5b1c418de3cd",
+          "traceId": "trace_a7e920c5-93c0-4a28-ac3f-b7f2f72dd08f",
+          "content": "No verifications were performed during run ns-1797470367926-1, so nothing was confirmed as passing. The gate status is NONE with no conditions defined, gatePass is false, and overallPassed is false. No scout or repair notes were provided for this run, so no findings or repairs can be reported. Please treat the codebase as unverified and re-run verification if you need a confirmed result. Day-shift, the codebase is yours. 🤝",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "report": {
+          "id": "tool_call_e699fdbc-b886-470e-af15-5d226055a93c",
+          "name": "report_step",
+          "ok": true,
+          "content": {
+            "runId": "ns-1797470367926-1",
+            "reportPaths": [
+              "runs/ns-1797470367926-1/report.md",
+              "runs/ns-1797470367926-1/report.html",
+              "runs/ns-1797470367926-1/evidence.json"
+            ],
+            "outDir": "runs/ns-1797470367926-1",
+            "summary": "NightShift run ns-1797470367926-1: 0 issues found, 0 repairs attempted, 0 succeeded. SonarQube gate: NONE.",
+            "endedAt": "2026-12-17T01:19:57.685Z"
+          },
+          "metadata": {
+            "durationMs": 3
+          }
+        },
+        "publish": {
+          "id": "tool_call_b6908135-9b59-4cad-98be-317e161e81a8",
+          "name": "publish_step",
+          "ok": true,
+          "content": {
+            "prLinks": [],
+            "skipped": true,
+            "reason": "NIGHTSHIFT_PUBLISH not set"
+          },
+          "metadata": {
+            "durationMs": 0
+          }
+        },
+        "done": {
+          "runId": "ns-1797470367926-1",
+          "reportPaths": [
+            "runs/ns-1797470367926-1/report.md",
+            "runs/ns-1797470367926-1/report.html",
+            "runs/ns-1797470367926-1/evidence.json"
+          ],
+          "outDir": "runs/ns-1797470367926-1",
+          "summary": "NightShift run ns-1797470367926-1: 0 issues found, 0 repairs attempted, 0 succeeded. SonarQube gate: NONE.",
+          "endedAt": "2026-12-17T01:19:57.685Z"
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-17T01:19:27.935Z",
+          "endedAt": "2026-12-17T01:19:27.938Z",
+          "input": {
+            "runId": "ns-1797470367926-1",
+            "startedAt": "2026-12-17T01:19:27.925Z",
+            "crashEvents": []
+          },
+          "output": {
+            "runId": "ns-1797470367926-1",
+            "startedAt": "2026-12-17T01:19:27.925Z",
+            "crashEvents": []
+          }
+        },
+        {
+          "nodeId": "scout",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-17T01:19:27.939Z",
+          "endedAt": "2026-12-17T01:19:29.110Z",
+          "input": {
+            "runId": "ns-1797470367926-1",
+            "startedAt": "2026-12-17T01:19:27.925Z",
+            "crashEvents": []
+          },
+          "output": {
+            "id": "tool_call_41bd369c-5a78-4e56-b2e4-22f835b4fcc0",
+            "name": "scout_step",
+            "ok": true,
+            "content": {
+              "runId": "ns-1797470367926-1",
+              "issues": [],
+              "skipped": [],
+              "fetchedAt": "2026-12-17T01:19:29.109Z"
+            },
+            "metadata": {
+              "durationMs": 1168
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_41bd369c-5a78-4e56-b2e4-22f835b4fcc0",
+            "name": "scout_step",
+            "ok": true,
+            "content": {
+              "runId": "ns-1797470367926-1",
+              "issues": [],
+              "skipped": [],
+              "fetchedAt": "2026-12-17T01:19:29.109Z"
+            },
+            "metadata": {
+              "durationMs": 1168
+            }
+          }
+        },
+        {
+          "nodeId": "scout_agent",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-17T01:19:29.113Z",
+          "endedAt": "2026-12-17T01:19:35.023Z",
+          "input": {
+            "id": "tool_call_41bd369c-5a78-4e56-b2e4-22f835b4fcc0",
+            "name": "scout_step",
+            "ok": true,
+            "content": {
+              "runId": "ns-1797470367926-1",
+              "issues": [],
+              "skipped": [],
+              "fetchedAt": "2026-12-17T01:19:29.109Z"
+            },
+            "metadata": {
+              "durationMs": 1168
+            }
+          },
+          "output": {
+            "id": "run_20ddad29-d6b7-4c3d-9b28-180f0289782b",
+            "agentId": "nightshift-scout-agent",
+            "sessionId": "session_faae1ece-04f7-4f05-b68e-c7692078ba89",
+            "traceId": "trace_8dee6afd-dd97-4e71-a369-b681eadec977",
+            "content": "No actionable issues found.",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_20ddad29-d6b7-4c3d-9b28-180f0289782b",
+          "runtimeTraceId": "trace_8dee6afd-dd97-4e71-a369-b681eadec977"
+        },
+        {
+          "nodeId": "repair",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-17T01:19:35.024Z",
+          "endedAt": "2026-12-17T01:19:35.043Z",
+          "input": {
+            "id": "run_20ddad29-d6b7-4c3d-9b28-180f0289782b",
+            "agentId": "nightshift-scout-agent",
+            "sessionId": "session_faae1ece-04f7-4f05-b68e-c7692078ba89",
+            "traceId": "trace_8dee6afd-dd97-4e71-a369-b681eadec977",
+            "content": "No actionable issues found.",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "output": {
+            "id": "tool_call_66bed121-be97-45c0-b557-b60cf25d249a",
+            "name": "repair_step",
+            "ok": true,
+            "content": {
+              "receipts": []
+            },
+            "metadata": {
+              "durationMs": 18
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_66bed121-be97-45c0-b557-b60cf25d249a",
+            "name": "repair_step",
+            "ok": true,
+            "content": {
+              "receipts": []
+            },
+            "metadata": {
+              "durationMs": 18
+            }
+          }
+        },
+        {
+          "nodeId": "repair_agent",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-17T01:19:35.044Z",
+          "endedAt": "2026-12-17T01:19:40.840Z",
+          "input": {
+            "id": "tool_call_66bed121-be97-45c0-b557-b60cf25d249a",
+            "name": "repair_step",
+            "ok": true,
+            "content": {
+              "receipts": []
+            },
+            "metadata": {
+              "durationMs": 18
+            }
+          },
+          "output": {
+            "id": "run_335810ba-7c58-4987-93b2-f09834b2ea7c",
+            "agentId": "nightshift-repair-agent",
+            "sessionId": "session_a8d5c843-5ac2-41bc-94e0-2e05c84813a3",
+            "traceId": "trace_59886f8b-ef69-4924-9240-d06a26d4d2fa",
+            "content": "No repairs were attempted.",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_335810ba-7c58-4987-93b2-f09834b2ea7c",
+          "runtimeTraceId": "trace_59886f8b-ef69-4924-9240-d06a26d4d2fa"
+        },
+        {
+          "nodeId": "verify",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-17T01:19:40.842Z",
+          "endedAt": "2026-12-17T01:19:42.944Z",
+          "input": {
+            "id": "run_335810ba-7c58-4987-93b2-f09834b2ea7c",
+            "agentId": "nightshift-repair-agent",
+            "sessionId": "session_a8d5c843-5ac2-41bc-94e0-2e05c84813a3",
+            "traceId": "trace_59886f8b-ef69-4924-9240-d06a26d4d2fa",
+            "content": "No repairs were attempted.",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "output": {
+            "id": "tool_call_d964a870-46be-4420-9435-7bb0331b084f",
+            "name": "verify_step",
+            "ok": true,
+            "content": {
+              "runId": "ns-1797470367926-1",
+              "verifications": [],
+              "gateStatus": "NONE",
+              "gateConditions": [],
+              "gatePass": false,
+              "overallPassed": false,
+              "verifiedAt": "2026-12-17T01:19:42.943Z"
+            },
+            "metadata": {
+              "durationMs": 2100
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_d964a870-46be-4420-9435-7bb0331b084f",
+            "name": "verify_step",
+            "ok": true,
+            "content": {
+              "runId": "ns-1797470367926-1",
+              "verifications": [],
+              "gateStatus": "NONE",
+              "gateConditions": [],
+              "gatePass": false,
+              "overallPassed": false,
+              "verifiedAt": "2026-12-17T01:19:42.943Z"
+            },
+            "metadata": {
+              "durationMs": 2100
+            }
+          }
+        },
+        {
+          "nodeId": "verifier_agent",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 6,
+          "startedAt": "2026-12-17T01:19:42.947Z",
+          "endedAt": "2026-12-17T01:19:50.518Z",
+          "input": {
+            "id": "tool_call_d964a870-46be-4420-9435-7bb0331b084f",
+            "name": "verify_step",
+            "ok": true,
+            "content": {
+              "runId": "ns-1797470367926-1",
+              "verifications": [],
+              "gateStatus": "NONE",
+              "gateConditions": [],
+              "gatePass": false,
+              "overallPassed": false,
+              "verifiedAt": "2026-12-17T01:19:42.943Z"
+            },
+            "metadata": {
+              "durationMs": 2100
+            }
+          },
+          "output": {
+            "id": "run_035640ba-2c39-419f-9371-a02c70228322",
+            "agentId": "nightshift-verifier-agent",
+            "sessionId": "session_550a2fab-f1c1-4936-abbd-2495b62acce7",
+            "traceId": "trace_bbdf8fe3-ce56-4852-b42a-b6f017894184",
+            "content": "No verifications were performed. The gateStatus is NONE and overallPassed is false. The gate has no conditions and gatePass is false, so nothing was confirmed as passing for run ns-1797470367926-1.",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_035640ba-2c39-419f-9371-a02c70228322",
+          "runtimeTraceId": "trace_bbdf8fe3-ce56-4852-b42a-b6f017894184"
+        },
+        {
+          "nodeId": "reporter_agent",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 7,
+          "startedAt": "2026-12-17T01:19:50.520Z",
+          "endedAt": "2026-12-17T01:19:57.680Z",
+          "input": {
+            "id": "run_035640ba-2c39-419f-9371-a02c70228322",
+            "agentId": "nightshift-verifier-agent",
+            "sessionId": "session_550a2fab-f1c1-4936-abbd-2495b62acce7",
+            "traceId": "trace_bbdf8fe3-ce56-4852-b42a-b6f017894184",
+            "content": "No verifications were performed. The gateStatus is NONE and overallPassed is false. The gate has no conditions and gatePass is false, so nothing was confirmed as passing for run ns-1797470367926-1.",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "output": {
+            "id": "run_550aa8fd-f2e5-4a70-a5b3-7b89e96eddc8",
+            "agentId": "nightshift-reporter-agent",
+            "sessionId": "session_08e4445e-7331-48f5-9467-5b1c418de3cd",
+            "traceId": "trace_a7e920c5-93c0-4a28-ac3f-b7f2f72dd08f",
+            "content": "No verifications were performed during run ns-1797470367926-1, so nothing was confirmed as passing. The gate status is NONE with no conditions defined, gatePass is false, and overallPassed is false. No scout or repair notes were provided for this run, so no findings or repairs can be reported. Please treat the codebase as unverified and re-run verification if you need a confirmed result. Day-shift, the codebase is yours. 🤝",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_550aa8fd-f2e5-4a70-a5b3-7b89e96eddc8",
+          "runtimeTraceId": "trace_a7e920c5-93c0-4a28-ac3f-b7f2f72dd08f"
+        },
+        {
+          "nodeId": "report",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 8,
+          "startedAt": "2026-12-17T01:19:57.683Z",
+          "endedAt": "2026-12-17T01:19:57.688Z",
+          "input": {
+            "id": "run_550aa8fd-f2e5-4a70-a5b3-7b89e96eddc8",
+            "agentId": "nightshift-reporter-agent",
+            "sessionId": "session_08e4445e-7331-48f5-9467-5b1c418de3cd",
+            "traceId": "trace_a7e920c5-93c0-4a28-ac3f-b7f2f72dd08f",
+            "content": "No verifications were performed during run ns-1797470367926-1, so nothing was confirmed as passing. The gate status is NONE with no conditions defined, gatePass is false, and overallPassed is false. No scout or repair notes were provided for this run, so no findings or repairs can be reported. Please treat the codebase as unverified and re-run verification if you need a confirmed result. Day-shift, the codebase is yours. 🤝",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "output": {
+            "id": "tool_call_e699fdbc-b886-470e-af15-5d226055a93c",
+            "name": "report_step",
+            "ok": true,
+            "content": {
+              "runId": "ns-1797470367926-1",
+              "reportPaths": [
+                "runs/ns-1797470367926-1/report.md",
+                "runs/ns-1797470367926-1/report.html",
+                "runs/ns-1797470367926-1/evidence.json"
+              ],
+              "outDir": "runs/ns-1797470367926-1",
+              "summary": "NightShift run ns-1797470367926-1: 0 issues found, 0 repairs attempted, 0 succeeded. SonarQube gate: NONE.",
+              "endedAt": "2026-12-17T01:19:57.685Z"
+            },
+            "metadata": {
+              "durationMs": 3
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_e699fdbc-b886-470e-af15-5d226055a93c",
+            "name": "report_step",
+            "ok": true,
+            "content": {
+              "runId": "ns-1797470367926-1",
+              "reportPaths": [
+                "runs/ns-1797470367926-1/report.md",
+                "runs/ns-1797470367926-1/report.html",
+                "runs/ns-1797470367926-1/evidence.json"
+              ],
+              "outDir": "runs/ns-1797470367926-1",
+              "summary": "NightShift run ns-1797470367926-1: 0 issues found, 0 repairs attempted, 0 succeeded. SonarQube gate: NONE.",
+              "endedAt": "2026-12-17T01:19:57.685Z"
+            },
+            "metadata": {
+              "durationMs": 3
+            }
+          }
+        },
+        {
+          "nodeId": "publish",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 9,
+          "startedAt": "2026-12-17T01:19:57.691Z",
+          "endedAt": "2026-12-17T01:19:57.692Z",
+          "input": {
+            "id": "tool_call_e699fdbc-b886-470e-af15-5d226055a93c",
+            "name": "report_step",
+            "ok": true,
+            "content": {
+              "runId": "ns-1797470367926-1",
+              "reportPaths": [
+                "runs/ns-1797470367926-1/report.md",
+                "runs/ns-1797470367926-1/report.html",
+                "runs/ns-1797470367926-1/evidence.json"
+              ],
+              "outDir": "runs/ns-1797470367926-1",
+              "summary": "NightShift run ns-1797470367926-1: 0 issues found, 0 repairs attempted, 0 succeeded. SonarQube gate: NONE.",
+              "endedAt": "2026-12-17T01:19:57.685Z"
+            },
+            "metadata": {
+              "durationMs": 3
+            }
+          },
+          "output": {
+            "id": "tool_call_b6908135-9b59-4cad-98be-317e161e81a8",
+            "name": "publish_step",
+            "ok": true,
+            "content": {
+              "prLinks": [],
+              "skipped": true,
+              "reason": "NIGHTSHIFT_PUBLISH not set"
+            },
+            "metadata": {
+              "durationMs": 0
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_b6908135-9b59-4cad-98be-317e161e81a8",
+            "name": "publish_step",
+            "ok": true,
+            "content": {
+              "prLinks": [],
+              "skipped": true,
+              "reason": "NIGHTSHIFT_PUBLISH not set"
+            },
+            "metadata": {
+              "durationMs": 0
+            }
+          }
+        },
+        {
+          "nodeId": "done",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 10,
+          "startedAt": "2026-12-17T01:19:57.694Z",
+          "endedAt": "2026-12-17T01:19:57.694Z",
+          "input": {
+            "runId": "ns-1797470367926-1",
+            "reportPaths": [
+              "runs/ns-1797470367926-1/report.md",
+              "runs/ns-1797470367926-1/report.html",
+              "runs/ns-1797470367926-1/evidence.json"
+            ],
+            "outDir": "runs/ns-1797470367926-1",
+            "summary": "NightShift run ns-1797470367926-1: 0 issues found, 0 repairs attempted, 0 succeeded. SonarQube gate: NONE.",
+            "endedAt": "2026-12-17T01:19:57.685Z"
+          },
+          "output": {
+            "runId": "ns-1797470367926-1",
+            "reportPaths": [
+              "runs/ns-1797470367926-1/report.md",
+              "runs/ns-1797470367926-1/report.html",
+              "runs/ns-1797470367926-1/evidence.json"
+            ],
+            "outDir": "runs/ns-1797470367926-1",
+            "summary": "NightShift run ns-1797470367926-1: 0 issues found, 0 repairs attempted, 0 succeeded. SonarQube gate: NONE.",
+            "endedAt": "2026-12-17T01:19:57.685Z"
+          }
+        }
+      ]
+    },
+    "graphFingerprint": "5478765749eff930ca6df124a9f3611d14cd3e8eea99670e73271416030bc853"
+  }
+}
