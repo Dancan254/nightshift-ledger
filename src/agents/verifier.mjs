@@ -11,7 +11,7 @@
  */
 import { tool } from "@future-agi/omega-core";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, realpathSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { tmpdir } from "node:os";
 import { loadConfig } from "../config.mjs";
@@ -24,7 +24,7 @@ const MAX_DIFF_LINES = 500;
  * Check changed file paths against forbidden patterns and optional target-directory scope.
  * Exported for testability.
  * @param {string[]} changedFiles
- * @param {string|undefined} targetPath - e.g. "demo-target/src/app.mjs"
+ * @param {string|undefined} targetPath - e.g. "demo-target/src/main/java/dev/nightshift/demo/LedgerService.java"
  * @returns {string[]} files that are forbidden or out-of-scope
  */
 export function checkChangedFiles(changedFiles, targetPath) {
@@ -45,26 +45,91 @@ export function checkChangedFiles(changedFiles, targetPath) {
   );
 }
 
+function projectCommands(cwd, dir) {
+  const projectDir = join(cwd, dir);
+  const commands = [];
+  if (existsSync(join(projectDir, "pom.xml"))) {
+    const hasWrapper = existsSync(join(projectDir, "mvnw"));
+    commands.push({
+      command: hasWrapper ? join(projectDir, "mvnw") : resolveExecutable("mvn"),
+      args: hasWrapper
+        ? ["--batch-mode", "--no-transfer-progress", "test"]
+        : ["--batch-mode", "--no-transfer-progress", "-f", join(dir, "pom.xml"), "test"],
+      cwd: hasWrapper ? projectDir : cwd,
+      label: hasWrapper ? `${dir}/mvnw test` : `mvn -f ${join(dir, "pom.xml")} test`,
+      java: true,
+    });
+  }
+  if (existsSync(join(projectDir, "build.gradle")) || existsSync(join(projectDir, "build.gradle.kts"))) {
+    const hasWrapper = existsSync(join(projectDir, "gradlew"));
+    commands.push({
+      command: hasWrapper ? join(projectDir, "gradlew") : resolveExecutable("gradle"),
+      args: hasWrapper ? ["--no-daemon", "test"] : ["--no-daemon", "-p", dir, "test"],
+      cwd: hasWrapper ? projectDir : cwd,
+      label: hasWrapper ? `${dir}/gradlew test` : `gradle -p ${dir} test`,
+      java: true,
+    });
+  }
+  if (existsSync(join(projectDir, "package.json"))) {
+    commands.push({
+      command: resolveExecutable("npm"),
+      args: dir === "." ? ["test"] : ["--prefix", dir, "test"],
+      cwd,
+      label: dir === "." ? "npm test" : `npm --prefix ${dir} test`,
+      java: false,
+    });
+  }
+  return commands;
+}
+
+function discoverTestCommands(cwd, changedFiles) {
+  const commands = new Map();
+  const addCommands = (dir) => {
+    for (const command of projectCommands(cwd, dir)) {
+      commands.set(`${command.command}\0${command.args.join("\0")}\0${command.cwd}`, command);
+    }
+  };
+
+  addCommands(".");
+  for (const file of changedFiles) {
+    let dir = dirname(file);
+    while (true) {
+      if (projectCommands(cwd, dir).length > 0) {
+        addCommands(dir);
+        break;
+      }
+      if (dir === "." || dir === "/") break;
+      dir = dirname(dir);
+    }
+  }
+  return [...commands.values()];
+}
+
 /**
- * Run tests in a worktree directory. Returns test result summary.
+ * Run root tests and the nearest Maven, Gradle, or Node suite for every changed file.
  * @param {string} cwd - path to run tests in
- * @param {string[]} [changedFiles] - changed paths used to find nested package test suites
+ * @param {string[]} [changedFiles] - changed paths used to find affected build modules
  * @returns {{ passed: boolean, output: string, exitCode: number }}
  */
 export function runTestsInWorktree(cwd, changedFiles = []) {
-  // Isolate test artifacts: runs/ and worktrees/ are written to temp dirs outside the worktree
   let tempBase = null;
   try { tempBase = mkdtempSync(join(tmpdir(), "ns-verify-")); } catch { /* non-fatal */ }
-  const testEnv = childEnv({
-    NODE_ENV: "test",
-    ...(tempBase ? {
-      NIGHTSHIFT_RUNS_DIR:  join(tempBase, "runs"),
-      NIGHTSHIFT_WORKTREES: join(tempBase, "worktrees"),
-    } : {}),
-  });
 
   try {
-    // If package-lock.json exists but node_modules is absent, install dependencies first
+    let testCommands;
+    try {
+      testCommands = discoverTestCommands(cwd, changedFiles);
+    } catch (error) {
+      return { passed: false, output: String(error.message), exitCode: -1 };
+    }
+    if (testCommands.length === 0) {
+      return {
+        passed: false,
+        output: "No Maven, Gradle, or Node test project found for the changed files.",
+        exitCode: -1,
+      };
+    }
+
     if (existsSync(join(cwd, "package-lock.json")) && !existsSync(join(cwd, "node_modules"))) {
       const installResult = spawnSync(
         resolveExecutable("npm"), ["ci", "--ignore-scripts", "--no-audit", "--no-fund"],
@@ -80,31 +145,35 @@ export function runTestsInWorktree(cwd, changedFiles = []) {
       }
     }
 
-    const testCommands = [["test"]];
-    const nestedPackages = new Set();
-    for (const file of changedFiles) {
-      let dir = dirname(file);
-      while (dir !== "." && dir !== "/") {
-        if (existsSync(join(cwd, dir, "package.json"))) {
-          nestedPackages.add(dir);
-          break;
-        }
-        dir = dirname(dir);
+    let javaHome = process.env.JAVA_HOME ?? "";
+    if (!javaHome && testCommands.some((command) => command.java)) {
+      try {
+        javaHome = dirname(dirname(realpathSync(resolveExecutable("java"))));
+      } catch {
+        return { passed: false, output: "Java tests require JAVA_HOME or java on PATH.", exitCode: -1 };
       }
     }
-    for (const dir of nestedPackages) testCommands.push(["--prefix", dir, "test"]);
+    const testEnv = childEnv({
+      NODE_ENV: "test",
+      ...(javaHome ? { JAVA_HOME: javaHome } : {}),
+      ...(tempBase ? {
+        NIGHTSHIFT_RUNS_DIR: join(tempBase, "runs"),
+        NIGHTSHIFT_WORKTREES: join(tempBase, "worktrees"),
+      } : {}),
+    });
 
     let output = "";
-    for (const args of testCommands) {
-      const r = spawnSync(resolveExecutable("npm"), args, {
-        cwd,
+    for (const testCommand of testCommands) {
+      output += `\n$ ${testCommand.label}\n`;
+      const result = spawnSync(testCommand.command, testCommand.args, {
+        cwd: testCommand.cwd,
         encoding: "utf8",
-        timeout: 120_000,
+        timeout: 300_000,
         env: testEnv,
       });
-      output += `${r.stdout ?? ""}${r.stderr ?? ""}`;
-      if (r.status !== 0) {
-        return { passed: false, output: output.slice(-8192), exitCode: r.status ?? -1 };
+      output += `${result.stdout ?? ""}${result.stderr ?? ""}${result.error?.message ?? ""}`;
+      if (result.status !== 0) {
+        return { passed: false, output: output.slice(-8192), exitCode: result.status ?? -1 };
       }
     }
     return { passed: true, output: output.slice(-8192), exitCode: 0 };

@@ -21,7 +21,7 @@ function successSubagentDouble({ sessionId }) {
     cancelled: false,
     durationMs: 42,
     outcome: { status: "completed", summary: "Fixed." },
-    changedFiles: ["demo-target/src/app.mjs"],
+    changedFiles: ["demo-target/src/main/java/dev/nightshift/demo/LedgerService.java"],
     rawOutput: '{"outcome":{"status":"completed"}}',
     stderrPreview: "",
     evidence: {},
@@ -72,8 +72,8 @@ describe("runRepairs", () => {
 
   it("returns receipts for all issues", async () => {
     const issues = [
-      { key: "A1", rule: "javascript:S1481", severity: "MINOR", component: "app.mjs", line: 7, message: "unused" },
-      { key: "A2", rule: "javascript:S1854", severity: "MINOR", component: "utils.mjs", line: 12, message: "assign" },
+      { key: "A1", rule: "java:S1481", severity: "MINOR", component: "LedgerService.java", line: 7, message: "unused" },
+      { key: "A2", rule: "java:S1854", severity: "MINOR", component: "TextUtils.java", line: 12, message: "assign" },
     ];
     const result = await runRepairs({
       runId: "test-run-001",
@@ -85,12 +85,12 @@ describe("runRepairs", () => {
     assert.equal(result.receipts.length, 2, "one receipt per issue");
     assert.equal(result.receipts[0].status, "success");
     assert.equal(result.receipts[0].issueKey, "A1");
-    assert.deepEqual(result.receipts[0].changedFiles, ["demo-target/src/app.mjs"]);
+    assert.deepEqual(result.receipts[0].changedFiles, ["demo-target/src/main/java/dev/nightshift/demo/LedgerService.java"]);
   });
 
   it("records failed status when subagent returns failure", async () => {
     const issues = [
-      { key: "B1", rule: "javascript:S1481", severity: "MINOR", component: "app.mjs", line: 7, message: "unused" },
+      { key: "B1", rule: "java:S1481", severity: "MINOR", component: "LedgerService.java", line: 7, message: "unused" },
     ];
     const result = await runRepairs({
       runId: "test-run-002",
@@ -114,7 +114,7 @@ describe("runRepairs", () => {
 
   it("is idempotent: does not rerun completed repairs (journal dedup)", async () => {
     const issues = [
-      { key: "C1", rule: "javascript:S1481", severity: "MINOR", component: "app.mjs", line: 7, message: "unused" },
+      { key: "C1", rule: "java:S1481", severity: "MINOR", component: "LedgerService.java", line: 7, message: "unused" },
     ];
     let callCount = 0;
     const countingDouble = (opts) => {
@@ -134,7 +134,7 @@ describe("runRepairs", () => {
 
   it("captures evidence from subagent result", async () => {
     const issues = [
-      { key: "D1", rule: "javascript:S1854", severity: "MINOR", component: "utils.mjs", line: 1, message: "useless" },
+      { key: "D1", rule: "java:S1854", severity: "MINOR", component: "TextUtils.java", line: 1, message: "useless" },
     ];
     const result = await runRepairs({
       runId: "test-run-005",

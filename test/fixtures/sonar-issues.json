@@ -1,45 +1,45 @@
 {
-  "_note": "FIXTURE DATA — for demos and tests only. Not real SonarQube data.",
+  "_note": "FIXTURE DATA — Java demo findings for tests only. Not a live SonarQube response.",
   "issues": [
     {
       "key": "AYzzXXXX001",
-      "rule": "javascript:S1481",
+      "rule": "java:S1481",
       "severity": "MINOR",
-      "component": "Dancan254_nightshift-ledger:demo-target/src/app.mjs",
-      "line": 7,
-      "message": "Remove the declaration of the unused 'unusedVar' variable.",
+      "component": "Dancan254_nightshift-ledger:demo-target/src/main/java/dev/nightshift/demo/LedgerService.java",
+      "line": 14,
+      "message": "Remove the declaration of the unused 'unusedVar' local variable.",
       "status": "OPEN",
       "type": "CODE_SMELL"
     },
     {
       "key": "AYzzXXXX002",
-      "rule": "javascript:S1854",
+      "rule": "java:S1854",
       "severity": "MINOR",
-      "component": "Dancan254_nightshift-ledger:demo-target/src/app.mjs",
-      "line": 26,
-      "message": "Remove this useless assignment to variable 'result'.",
+      "component": "Dancan254_nightshift-ledger:demo-target/src/main/java/dev/nightshift/demo/LedgerService.java",
+      "line": 17,
+      "message": "Remove this useless assignment to local variable 'result'.",
       "status": "OPEN",
       "type": "CODE_SMELL"
     },
     {
       "key": "AYzzXXXX003",
-      "rule": "javascript:S3504",
+      "rule": "java:S1128",
       "severity": "MINOR",
-      "component": "Dancan254_nightshift-ledger:demo-target/src/utils.mjs",
-      "line": 5,
-      "message": "Make 'legacyVar' a 'let' or 'const' variable.",
+      "component": "Dancan254_nightshift-ledger:demo-target/src/main/java/dev/nightshift/demo/LedgerService.java",
+      "line": 3,
+      "message": "Remove this unused import 'java.util.ArrayList'.",
       "status": "OPEN",
       "type": "CODE_SMELL"
     },
     {
       "key": "AYzzXXXX004",
-      "rule": "javascript:S2201",
+      "rule": "java:S106",
       "severity": "MAJOR",
-      "component": "Dancan254_nightshift-ledger:demo-target/src/app.mjs",
-      "line": 20,
-      "message": "Return value of 'map' must be used.",
+      "component": "Dancan254_nightshift-ledger:demo-target/src/main/java/dev/nightshift/demo/LedgerService.java",
+      "line": 39,
+      "message": "Replace this use of System.out by a logger.",
       "status": "OPEN",
-      "type": "BUG",
+      "type": "CODE_SMELL",
       "_note": "This rule is NOT in the allowlist — should be SKIPPED"
     }
   ],

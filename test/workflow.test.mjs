@@ -52,8 +52,8 @@ describe("Workflow end-to-end (fixture provider, scripted model, four agent role
     // Write a minimal fixture with one allowed-rule issue
     writeFileSync(fixtureIssuesPath, JSON.stringify({
       issues: [
-        { key: "WF001", rule: "javascript:S1481", severity: "MINOR",
-          component: "app.mjs", line: 1, message: "unused var", status: "OPEN" },
+        { key: "WF001", rule: "java:S1481", severity: "MINOR",
+          component: "LedgerService.java", line: 1, message: "unused var", status: "OPEN" },
       ],
       qualityGate: { status: "OK" },
     }));
@@ -80,7 +80,7 @@ describe("Workflow end-to-end (fixture provider, scripted model, four agent role
     const model = scriptedModel({
       id: MODEL_ID,
       turns: [
-        "Scout agent: found 1 actionable issue (unused variable in app.mjs). Recommend repair.",
+        "Scout agent: found 1 actionable issue (unused variable in LedgerService.java). Recommend repair.",
         "Repair Lead: Tirion repair attempted for WF001; success reported.",
         "Verifier: verification passed — diff bounded, tests pass, gate OK.",
         "Reporter: NightShift run complete. 1 issue found, 1 repair succeeded. Gate OK. Day-shift, all yours. 🤝",
@@ -106,7 +106,7 @@ describe("Workflow end-to-end (fixture provider, scripted model, four agent role
             branchName: `nightshift/repair-${issue.key}`,
             worktreePath: join(tmpDir, `wt-${issue.key}`),
             status: "success",
-            changedFiles: ["app.mjs"],
+            changedFiles: ["LedgerService.java"],
             durationMs: 10,
             outcome: { status: "completed" },
             error: null,

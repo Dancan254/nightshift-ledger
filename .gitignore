@@ -3,8 +3,9 @@
 .env.local
 .env.*.local
 
-# Dependencies
+# Dependencies and build output
 node_modules/
+demo-target/target/
 
 # Isolated git worktrees (created at runtime)
 worktrees/

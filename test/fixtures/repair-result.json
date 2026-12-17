@@ -8,10 +8,10 @@
   "durationMs": 4321,
   "outcome": {
     "status": "completed",
-    "summary": "Removed unused variable 'unusedVar' from demo-target/src/app.mjs line 7."
+    "summary": "Removed unused variable 'unusedVar' from demo-target/src/main/java/dev/nightshift/demo/LedgerService.java line 14."
   },
-  "changedFiles": ["demo-target/src/app.mjs"],
-  "rawOutput": "{\"outcome\":{\"status\":\"completed\"},\"changed_files\":[\"demo-target/src/app.mjs\"]}",
+  "changedFiles": ["demo-target/src/main/java/dev/nightshift/demo/LedgerService.java"],
+  "rawOutput": "{\"outcome\":{\"status\":\"completed\"},\"changed_files\":[\"demo-target/src/main/java/dev/nightshift/demo/LedgerService.java\"]}",
   "stderrPreview": "",
   "evidence": {
     "commandLine": ["tirion", "--prompt", "-", "--format", "result-json"],

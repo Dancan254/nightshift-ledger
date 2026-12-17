@@ -20,16 +20,16 @@ const CANNED_EVIDENCE = {
   model: "ollama:gemma3:latest",
   publishEnabled: false,
   issues: [
-    { key: "A1", rule: "javascript:S1481", severity: "MINOR", component: "app.mjs", line: 7, message: "unused var", disposition: "ACTIONABLE" },
+    { key: "A1", rule: "java:S1481", severity: "MINOR", component: "LedgerService.java", line: 7, message: "unused var", disposition: "ACTIONABLE" },
   ],
   skipped: [
-    { key: "A4", rule: "javascript:S2201", severity: "MAJOR", component: "app.mjs", line: 20, message: "unused return", disposition: "SKIPPED" },
+    { key: "A4", rule: "java:S2201", severity: "MAJOR", component: "LedgerService.java", line: 20, message: "unused return", disposition: "SKIPPED" },
   ],
   receipts: [
     {
-      issueKey: "A1", rule: "javascript:S1481", sessionId: "sess-001",
+      issueKey: "A1", rule: "java:S1481", sessionId: "sess-001",
       branchName: "nightshift/repair-A1", worktreePath: "/tmp/wt-A1",
-      status: "success", changedFiles: ["app.mjs"], durationMs: 4321,
+      status: "success", changedFiles: ["LedgerService.java"], durationMs: 4321,
       outcome: { status: "completed" }, error: null, completedAt: "2026-12-17T02:30:00.000Z",
     },
   ],
@@ -212,6 +212,20 @@ describe("renderHtml", () => {
     assert.ok(html.includes('class="skip-link"'));
     assert.ok(html.includes('aria-label="Report sections"'));
     assert.ok(html.includes("@media (max-width: 720px)"));
+  });
+
+  it("summarizes Maven test results", () => {
+    const html = renderHtml({
+      ...CANNED_EVIDENCE,
+      verifierResult: {
+        ...CANNED_EVIDENCE.verifierResult,
+        verifications: [{
+          ...CANNED_EVIDENCE.verifierResult.verifications[0],
+          testOutput: "[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0",
+        }],
+      },
+    });
+    assert.ok(html.includes("11 tests · 0 failures"));
   });
 });
 

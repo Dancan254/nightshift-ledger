@@ -1,7 +1,7 @@
 # NightShift Ledger — AGENTS.md
 
 ## Repository Purpose
-Autonomous overnight maintenance agent. Four Omega model-backed agents (Scout, Repair Lead,
+Autonomous overnight maintenance agent for Java codebases. Four Omega model-backed agents (Scout, Repair Lead,
 Verifier, Reporter) reason over tool evidence and produce narration notes that appear in the
 morning report. Deterministic tool steps handle real fetching, repairs, tests, gates, file
 output and publication. No auto-merge.
@@ -30,7 +30,7 @@ of the morning report.
 
 `getChangedFilesFromWorktree` uses `trimEnd()` (not `trim()`) before splitting on newlines so that
 paths on the first line of `git status --porcelain` output are never truncated by stripping the
-leading status space (e.g. ` M demo-target/src/app.mjs` → `demo-target/src/app.mjs`).
+leading status space (e.g. ` M demo-target/src/main/java/dev/nightshift/demo/LedgerService.java` → the same complete path).
 
 ## Work-Order Conventions for Tirion
 
@@ -38,7 +38,7 @@ When NightShift dispatches a repair work order to Tirion (`tirion --prompt - --f
 
 1. **Minimal change**: fix only the specific SonarQube finding described. Do not change unrelated code.
 2. **Safety first**: if a fix requires structural change or business logic understanding, reply `{"status":"skipped","reason":"..."}`.
-3. **Test after fix**: always run `node --test` or the project's test script after making changes.
+3. **Test after fix**: run the affected module's Maven or Gradle test suite after making changes.
 4. **Evidence**: always report changed files in the result JSON.
 5. **No secrets**: never log tokens, passwords, or credentials. Never commit `.env`.
 6. **Result format**: output must be valid JSON on stdout: `{"outcome":{"status":"completed",...},"changed_files":[...]}`.
@@ -49,6 +49,15 @@ Before running tests in a worktree (verify step) or spawning Tirion (repair step
 directories are created and forwarded as `NIGHTSHIFT_RUNS_DIR` / `NIGHTSHIFT_WORKTREES`.
 This ensures that test-generated run artifacts never appear in `git status --porcelain` and
 do not pollute the verifier's diff check.
+
+## Java Build Verification
+
+The verifier runs root tests plus the nearest build module for every changed file. It supports
+`pom.xml` with `mvnw` or system Maven, and `build.gradle` / `build.gradle.kts` with `gradlew` or
+system Gradle. Maven runs in batch mode; Gradle uses `--no-daemon`. A standalone Java repository
+runs only its Java build; this repository also runs the Node orchestrator suite. `JAVA_HOME` is
+derived from the resolved Java runtime when it is not already set. Missing builds or failed target
+tests block publication.
 
 ## Verifier Path Guard
 
@@ -70,11 +79,11 @@ Before pushing, the publish step:
 ## Allowlist (Safe Rule IDs)
 
 Only these SonarQube rules are acted on:
-- `javascript:S1481` — Remove unused local variable
-- `javascript:S1854` — Remove useless assignment
-- `javascript:S3504` — Replace `var` with `let` or `const`
-- `javascript:S1128` — Remove unused import
-- `javascript:S6582` — Prefer optional chaining
+- `java:S1481` — Remove unused local variable
+- `java:S1854` — Remove useless assignment
+- `java:S1128` — Remove unused import
+- `java:S1068` — Remove unused private field
+- `java:S1155` — Use `isEmpty()` instead of size comparisons
 
 Any other rule → Tirion should refuse and return `{"status":"skipped","reason":"rule not in allowlist"}`.
 
@@ -82,8 +91,8 @@ Any other rule → Tirion should refuse and return `{"status":"skipped","reason"
 
 ```
 src/            Main agent code (Scout, Repair, Verifier, Reporter)
-demo-target/    Small sample app with intentional safe maintenance findings
-test/           Unit and crash/resume tests (node:test, no external frameworks)
+demo-target/    Java 17 / Maven service with JUnit tests and intentional safe findings
+test/           Orchestrator unit and crash/resume tests (node:test)
 runs/           Evidence, Markdown reports, journals (retained — do not delete; per-run HTML is untracked)
 dashboard.html  Canonical committed dashboard for the latest evidenced run
 worktrees/      Isolated git worktrees (created at runtime — do not commit)
@@ -92,9 +101,10 @@ worktrees/      Isolated git worktrees (created at runtime — do not commit)
 ## Key Commands
 
 ```bash
-npm test              # All unit tests (scripted model, no live network)
+npm test              # All orchestrator unit tests (scripted model, no live network)
 npm run test:crash    # Crash/resume test (SIGKILL + resume, saved-input regression)
-npm run demo          # Demo run (fixture SonarQube, no publish)
+npm run test:target   # Java demo-target tests (Maven + JUnit)
+npm run demo          # Java repair demo (fixture SonarQube, real Tirion, no publish)
 npm run shift         # Production: one maintenance cycle
 npm run shift -- --duration 6h  # Run for 6 real hours
 npm run shift -- --resume <runId>  # Resume a crashed/interrupted run

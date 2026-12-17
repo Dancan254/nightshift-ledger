@@ -4,7 +4,7 @@
 [![SonarQube quality gate](https://sonarcloud.io/api/project_badges/measure?project=Dancan254_nightshift-ledger&metric=alert_status)](https://sonarcloud.io/project/overview?id=Dancan254_nightshift-ledger)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-Autonomous overnight maintenance agent for JavaScript codebases.
+Autonomous overnight maintenance agent for **Java codebases**.
 Four Omega model-backed agents (Scout, Repair Lead, Verifier, Reporter) reason over
 SonarQube findings, hand repair work to Tirion in isolated Git worktrees, verify
 independently with real tests and quality gates, and generate a polished morning evidence
@@ -62,7 +62,7 @@ report. No auto-merge, ever.
 | **Scout agent** | agent | Narrates findings; note passed to Repair Lead as context |
 | **repair_step** | tool | For each issue: creates isolated git worktree (branch includes runId), writes work order, runs `tirion` via `CommandSubagentRunner`, journals for idempotency |
 | **Repair Lead agent** | agent | Narrates repair attempts; note passed to Verifier |
-| **verify_step** | tool | Derives changed files from `git status --porcelain`, reads bounded diff, runs root and changed nested-package tests, polls SonarQube quality gate (OK only passes; ERROR/WARN/NONE all block). Rejects no-change repairs. |
+| **verify_step** | tool | Derives changed files from `git status --porcelain`, reads bounded diff, runs root tests and each changed file's nearest Maven or Gradle module, then polls SonarQube quality gate (OK only passes; ERROR/WARN/NONE all block). Rejects no-change repairs. |
 | **Verifier agent** | agent | Assesses verification results; note passed to Reporter |
 | **Reporter agent** | agent | Drafts morning handover message for day-shift team |
 | **report_step** | tool | Generates HTML + Markdown morning report with all agent notes; writes to `runs/<runId>/` |
@@ -71,14 +71,22 @@ report. No auto-merge, ever.
 ### Scout allowlist (safe rule IDs only)
 
 ```
-javascript:S1481   # unused local variable
-javascript:S1854   # useless assignment
-javascript:S3504   # no var (use let/const)
-javascript:S1128   # unused import
-javascript:S6582   # prefer optional chaining
+java:S1481   # unused local variable
+java:S1854   # useless assignment
+java:S1128   # unused import
+java:S1068   # unused private field
+java:S1155   # use isEmpty() instead of size comparisons
 ```
 
 Any other rule → `SKIPPED`. Never acted on.
+
+### Java build verification
+
+- **Maven:** uses the nearest `pom.xml`; prefers the module's `mvnw` wrapper and otherwise runs system Maven in batch mode.
+- **Gradle:** supports `build.gradle` and `build.gradle.kts`; prefers `gradlew` and disables the daemon.
+- Every repair runs the affected Java module's tests. In this repository, the Omega orchestrator's Node test suite runs as well.
+- Standalone Java repositories run their own build directly. Missing builds, unavailable Java, or failing tests block publication.
+- The bundled `demo-target/` is a Java 17 Maven service with **11 JUnit tests** and three intentional safe findings.
 
 ### Trust boundaries
 
@@ -98,7 +106,9 @@ Any other rule → `SKIPPED`. Never acted on.
 
 ### Prerequisites
 
-- Node.js ≥ 22.18
+- Node.js ≥ 22.18 for the Omega orchestrator
+- Java ≥ 17 for target projects
+- Maven ≥ 3.9 or a project `mvnw`; Gradle projects can use `gradlew`
 - Tirion CLI on PATH (`tirion --version`)
 - **Kimi Code CLI** signed in (run `kimi` once to authenticate) for the default provider
 - Optional: Claude Code CLI ≥ 2.1.349 for `claude-code:sonnet`
@@ -151,7 +161,8 @@ OMEGA_LIVE_BASE_URL=http://localhost:11434/v1
 |---|---|
 | `npm test` | All unit tests — scripted model, fixture SonarQube, no network |
 | `npm run test:crash` | Crash/resume test — SIGKILL mid-flight, saved-input regression, no duplicates |
-| `npm run demo` | Demo run — fixture SonarQube, real Tirion worker, no publish |
+| `npm run test:target` | Java demo-target tests — Maven + JUnit |
+| `npm run demo` | Java repair demo — fixture SonarQube, real Tirion worker, no publish |
 | `npm run shift` | Single cycle, then exit |
 | `npm run shift -- --duration 6h` | Run for 6 real wall-clock hours |
 | `npm run shift -- --resume <runId>` | Resume a crashed/interrupted run |

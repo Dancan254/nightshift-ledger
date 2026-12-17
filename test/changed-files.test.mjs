@@ -8,7 +8,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import { getChangedFilesFromWorktree } from "../src/tirion/subagent.mjs";
@@ -27,29 +27,19 @@ function makeTempGitRepo() {
 }
 
 describe("getChangedFilesFromWorktree", () => {
-  it("returns intact path for unstaged modified file — demo-target/src/app.mjs", () => {
-    // This is the regression case: " M demo-target/src/app.mjs" in porcelain output.
-    // The leading space was previously stripped by trim() before slice(3), yielding
-    // "emo-target/src/app.mjs". The fix uses trimEnd() instead.
+  it("returns intact path for an unstaged modified Java file", () => {
+    const relativePath = "demo-target/src/main/java/dev/nightshift/demo/LedgerService.java";
     const dir = makeTempGitRepo();
     try {
-      mkdirSync(join(dir, "demo-target", "src"), { recursive: true });
-      writeFileSync(join(dir, "demo-target", "src", "app.mjs"), "initial content\n");
-      spawnSync("git", ["add", "demo-target/src/app.mjs"], { cwd: dir, encoding: "utf8" });
-      spawnSync("git", ["commit", "-m", "add app"], { cwd: dir, encoding: "utf8" });
-
-      // Modify (unstaged) → produces " M demo-target/src/app.mjs" in porcelain output
-      writeFileSync(join(dir, "demo-target", "src", "app.mjs"), "modified content\n");
+      mkdirSync(dirname(join(dir, relativePath)), { recursive: true });
+      writeFileSync(join(dir, relativePath), "initial content\n");
+      spawnSync("git", ["add", relativePath], { cwd: dir, encoding: "utf8" });
+      spawnSync("git", ["commit", "-m", "add Java service"], { cwd: dir, encoding: "utf8" });
+      writeFileSync(join(dir, relativePath), "modified content\n");
 
       const files = getChangedFilesFromWorktree(dir);
-      assert.ok(
-        files.includes("demo-target/src/app.mjs"),
-        `expected "demo-target/src/app.mjs" in [${files.join(", ")}]`
-      );
-      assert.ok(
-        !files.includes("emo-target/src/app.mjs"),
-        "must NOT return truncated path (regression: trim() removed leading space)"
-      );
+      assert.ok(files.includes(relativePath), `expected "${relativePath}" in [${files.join(", ")}]`);
+      assert.ok(!files.includes(relativePath.slice(1)), "leading-space status must not truncate the path");
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
@@ -58,15 +48,15 @@ describe("getChangedFilesFromWorktree", () => {
   it("returns intact path for staged modified file (M  prefix)", () => {
     const dir = makeTempGitRepo();
     try {
-      writeFileSync(join(dir, "app.mjs"), "initial\n");
-      spawnSync("git", ["add", "app.mjs"], { cwd: dir, encoding: "utf8" });
+      writeFileSync(join(dir, "LedgerService.java"), "initial\n");
+      spawnSync("git", ["add", "LedgerService.java"], { cwd: dir, encoding: "utf8" });
       spawnSync("git", ["commit", "-m", "add"], { cwd: dir, encoding: "utf8" });
-      writeFileSync(join(dir, "app.mjs"), "modified\n");
-      // Stage the change → "M  app.mjs" in porcelain output (staged)
-      spawnSync("git", ["add", "app.mjs"], { cwd: dir, encoding: "utf8" });
+      writeFileSync(join(dir, "LedgerService.java"), "modified\n");
+      // Stage the change → "M  LedgerService.java" in porcelain output (staged)
+      spawnSync("git", ["add", "LedgerService.java"], { cwd: dir, encoding: "utf8" });
 
       const files = getChangedFilesFromWorktree(dir);
-      assert.ok(files.includes("app.mjs"), `expected "app.mjs" in [${files.join(", ")}]`);
+      assert.ok(files.includes("LedgerService.java"), `expected "LedgerService.java" in [${files.join(", ")}]`);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

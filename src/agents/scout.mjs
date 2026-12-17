@@ -8,11 +8,11 @@ import { getSonarProvider } from "../sonar/provider.mjs";
 
 /** Only these rule IDs are acted on. All others are SKIPPED. */
 export const ALLOWED_RULE_IDS = new Set([
-  "javascript:S1481",  // unused local variable
-  "javascript:S1854",  // useless assignment
-  "javascript:S3504",  // no var
-  "javascript:S1128",  // unused import
-  "javascript:S6582",  // prefer optional chaining (non-breaking)
+  "java:S1481",  // unused local variable
+  "java:S1854",  // useless assignment
+  "java:S1128",  // unused import
+  "java:S1068",  // unused private field
+  "java:S1155",  // use isEmpty instead of size comparisons
 ]);
 
 /**

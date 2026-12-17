@@ -30,7 +30,7 @@ function buildWorkOrder(issue, scoutNote) {
     `Instructions:`,
     `1. Fix only this specific finding. Make the minimal code change required.`,
     `2. Do not alter logic, rename public symbols, or touch unrelated code.`,
-    `3. After fixing, run the existing test suite to confirm no regression.`,
+    `3. After fixing, run the module's Maven or Gradle test suite to confirm no regression.`,
     `4. Report the files changed and confirm tests pass.`,
     `5. If you cannot fix this safely, reply with status "skipped" and reason.`,
     ``,

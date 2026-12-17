@@ -66,6 +66,10 @@ function testSummary(output, testsPassed) {
   const passed = String(output ?? "").match(/^# pass (\d+)$/m)?.[1];
   const failed = String(output ?? "").match(/^# fail (\d+)$/m)?.[1];
   if (passed !== undefined && failed !== undefined) return `${passed} passed · ${failed} failed`;
+  const maven = [...String(output ?? "").matchAll(/Tests run: (\d+), Failures: (\d+), Errors: (\d+)/g)].at(-1);
+  if (maven) return `${maven[1]} tests · ${Number(maven[2]) + Number(maven[3])} failures`;
+  const gradle = String(output ?? "").match(/(\d+) tests? completed, (\d+) failed/);
+  if (gradle) return `${gradle[1]} tests · ${gradle[2]} failures`;
   return testsPassed ? "Passed" : "Failed";
 }
 

@@ -93,7 +93,7 @@ async function resumeFromDir(dir, savedRunId) {
         issueKey: issue.key, rule: issue.rule,
         sessionId: `resume-${issue.key}`, branchName: `nightshift/repair-${issue.key}`,
         worktreePath: join(dir, `wt-${issue.key}`),
-        status: "success", changedFiles: ["app.mjs"], durationMs: 10,
+        status: "success", changedFiles: ["LedgerService.java"], durationMs: 10,
         outcome: { status: "completed" }, error: null, completedAt: new Date().toISOString(),
       })),
     }),

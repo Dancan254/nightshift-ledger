@@ -9,7 +9,8 @@
     "demo":       "SONAR_FIXTURE_PATH=test/fixtures/sonar-issues.json node --env-file-if-exists=.env src/index.mjs --duration 1 --no-publish",
     "report":     "node --env-file-if-exists=.env src/report/cli.mjs",
     "test":       "node --test 'test/*.test.mjs'",
-    "test:crash": "node --test test/crash.test.mjs"
+    "test:crash": "node --test test/crash.test.mjs",
+    "test:target": "mvn --batch-mode --no-transfer-progress -f demo-target/pom.xml test"
   },
   "dependencies": {
     "@future-agi/omega-core":   "1.4.2",

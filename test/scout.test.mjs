@@ -19,10 +19,10 @@ const FIXTURE_PATH = join(HERE, "fixtures/sonar-issues.json");
 describe("filterIssues", () => {
   it("separates allowed rules as actionable and others as skipped", () => {
     const raw = [
-      { key: "A1", rule: "javascript:S1481", severity: "MINOR", component: "app.mjs", line: 7, message: "unused var", status: "OPEN" },
-      { key: "A2", rule: "javascript:S1854", severity: "MINOR", component: "utils.mjs", line: 12, message: "useless assign", status: "OPEN" },
-      { key: "A3", rule: "javascript:S2201", severity: "MAJOR", component: "app.mjs", line: 20, message: "unused return", status: "OPEN" },
-      { key: "A4", rule: "javascript:S9999", severity: "BLOCKER", component: "app.mjs", line: 30, message: "other", status: "OPEN" },
+      { key: "A1", rule: "java:S1481", severity: "MINOR", component: "LedgerService.java", line: 7, message: "unused var", status: "OPEN" },
+      { key: "A2", rule: "java:S1854", severity: "MINOR", component: "TextUtils.java", line: 12, message: "useless assign", status: "OPEN" },
+      { key: "A3", rule: "java:S2201", severity: "MAJOR", component: "LedgerService.java", line: 20, message: "unused return", status: "OPEN" },
+      { key: "A4", rule: "java:S9999", severity: "BLOCKER", component: "LedgerService.java", line: 30, message: "other", status: "OPEN" },
     ];
     const { actionable, skipped } = filterIssues(raw);
     assert.equal(actionable.length, 2, "2 allowed-rule issues");
@@ -33,8 +33,8 @@ describe("filterIssues", () => {
 
   it("sets disposition=ACTIONABLE for allowed, SKIPPED for others", () => {
     const raw = [
-      { key: "B1", rule: "javascript:S3504", severity: "MINOR", component: "x.mjs", line: 1, message: "var", status: "OPEN" },
-      { key: "B2", rule: "javascript:SUNKNOWN", severity: "MINOR", component: "x.mjs", line: 2, message: "other", status: "OPEN" },
+      { key: "B1", rule: "java:S1128", severity: "MINOR", component: "LedgerService.java", line: 3, message: "unused import", status: "OPEN" },
+      { key: "B2", rule: "java:SUNKNOWN", severity: "MINOR", component: "LedgerService.java", line: 2, message: "other", status: "OPEN" },
     ];
     const { actionable, skipped } = filterIssues(raw);
     assert.equal(actionable[0].disposition, "ACTIONABLE");
@@ -76,11 +76,11 @@ describe("FixtureSonarProvider", () => {
 describe("ALLOWED_RULE_IDS", () => {
   it("contains exactly the 5 expected rule IDs", () => {
     const expected = [
-      "javascript:S1481",
-      "javascript:S1854",
-      "javascript:S3504",
-      "javascript:S1128",
-      "javascript:S6582",
+      "java:S1481",
+      "java:S1854",
+      "java:S1128",
+      "java:S1068",
+      "java:S1155",
     ];
     for (const rule of expected) {
       assert.ok(ALLOWED_RULE_IDS.has(rule), `should include ${rule}`);

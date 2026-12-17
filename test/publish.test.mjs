@@ -51,8 +51,8 @@ describe("runPublish commit logic (real temp git repos)", () => {
 
   it("stages only the specified changed files and creates a conventional commit", async () => {
     // Add two files but only mark fileA as changed in the receipt
-    writeFileSync(join(gitRepo, "fileA.mjs"), "changed A\n");
-    writeFileSync(join(gitRepo, "fileB.mjs"), "new B — not in changedFiles\n");
+    writeFileSync(join(gitRepo, "LedgerService.java"), "changed A\n");
+    writeFileSync(join(gitRepo, "TextUtils.java"), "new B — not in changedFiles\n");
 
     const runId = "pub-test-commit-001";
     mkdirSync(join(tmpBase, runId), { recursive: true });
@@ -61,11 +61,11 @@ describe("runPublish commit logic (real temp git repos)", () => {
       runId,
       receipts: [{
         issueKey:    "PUB001",
-        rule:        "javascript:S1481",
+        rule:        "java:S1481",
         branchName:  "nightshift/repair-PUB001",
         worktreePath: gitRepo,
         status:      "success",
-        changedFiles: ["fileA.mjs"],
+        changedFiles: ["LedgerService.java"],
       }],
       verifierResult: { overallPassed: true, gateStatus: "OK", gatePass: true },
       reportPaths: [],
@@ -80,14 +80,14 @@ describe("runPublish commit logic (real temp git repos)", () => {
 
     // Commit message should be conventional, bounded to 72 chars
     assert.ok(
-      logOutput.includes("fix(nightshift): javascript:S1481"),
+      logOutput.includes("fix(nightshift): java:S1481"),
       `expected conventional commit message in: ${logOutput}`
     );
     assert.ok(logOutput.length <= 500, "log output reasonable length");
 
-    // Only fileA.mjs should be in the commit, not fileB.mjs
-    assert.ok(logOutput.includes("fileA.mjs"), "fileA.mjs must be in commit");
-    assert.ok(!logOutput.includes("fileB.mjs"), "fileB.mjs must NOT be in commit");
+    // Only LedgerService.java should be in the commit, not TextUtils.java
+    assert.ok(logOutput.includes("LedgerService.java"), "LedgerService.java must be in commit");
+    assert.ok(!logOutput.includes("TextUtils.java"), "TextUtils.java must NOT be in commit");
   });
 
   it("refuses publication when there is no staged diff (no-change)", async () => {
@@ -106,7 +106,7 @@ describe("runPublish commit logic (real temp git repos)", () => {
       runId,
       receipts: [{
         issueKey:    "PUB002",
-        rule:        "javascript:S1854",
+        rule:        "java:S1854",
         branchName:  "nightshift/repair-PUB002",
         worktreePath: gitRepo,
         status:      "success",
@@ -143,7 +143,7 @@ describe("runPublish commit logic (real temp git repos)", () => {
     const result = await runPublish({
       runId,
       receipts: [{
-        issueKey: "PUB003", rule: "javascript:S1481",
+        issueKey: "PUB003", rule: "java:S1481",
         branchName: "nightshift/repair-PUB003",
         worktreePath: gitRepo, status: "success", changedFiles: ["README.md"],
       }],
@@ -161,7 +161,7 @@ describe("runPublish commit logic (real temp git repos)", () => {
 
     const result = await runPublish({
       runId,
-      receipts: [{ issueKey: "PUB004", rule: "javascript:S1481", branchName: "b", worktreePath: gitRepo, status: "success", changedFiles: ["fileA.mjs"] }],
+      receipts: [{ issueKey: "PUB004", rule: "java:S1481", branchName: "b", worktreePath: gitRepo, status: "success", changedFiles: ["LedgerService.java"] }],
       verifierResult: { overallPassed: false, gateStatus: "ERROR", gatePass: false },
       reportPaths: [],
     });
