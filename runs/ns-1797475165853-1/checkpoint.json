@@ -1,0 +1,766 @@
+{
+  "workflowRunId": "workflow_run_4e4e6459-0fd7-4ff5-818b-a7f2d10a7ece",
+  "checkpoint": {
+    "id": "workflow_checkpoint_9b373167-8245-49d8-a373-9c387416a85d",
+    "phase": "finished",
+    "superstep": 11,
+    "createdAt": "2026-12-17T02:40:46.403Z",
+    "completedNodeIds": [
+      "input",
+      "scout",
+      "scout_agent",
+      "repair",
+      "repair_agent",
+      "verify",
+      "verifier_agent",
+      "reporter_agent",
+      "report",
+      "publish",
+      "done"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scout",
+      "scout_agent",
+      "repair",
+      "repair_agent",
+      "verify",
+      "verifier_agent",
+      "reporter_agent",
+      "report",
+      "publish",
+      "done"
+    ],
+    "matchedEdgeIds": [
+      "input-scout",
+      "scout-scout-agent",
+      "scout-agent-repair",
+      "repair-repair-agent",
+      "repair-agent-verify",
+      "verify-verifier-agent",
+      "verifier-agent-reporter-agent",
+      "reporter-agent-report",
+      "report-publish",
+      "publish-done"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "runId": "ns-1797475165853-1",
+        "startedAt": "2026-12-17T02:39:25.852Z",
+        "crashEvents": [
+          {
+            "kind": "crash_resume",
+            "at": "2026-12-17T02:40:25.579Z",
+            "detail": "resumed via --resume CLI"
+          }
+        ]
+      },
+      "nodes": {
+        "input": {
+          "runId": "ns-1797475165853-1",
+          "startedAt": "2026-12-17T02:39:25.852Z",
+          "crashEvents": []
+        },
+        "scout": {
+          "id": "tool_call_3407f6b5-7ca0-40e8-9732-98a77a6b6ed7",
+          "name": "scout_step",
+          "ok": true,
+          "content": {
+            "runId": "ns-1797475165853-1",
+            "issues": [],
+            "skipped": [],
+            "fetchedAt": "2026-12-17T02:39:27.132Z"
+          },
+          "metadata": {
+            "durationMs": 1263
+          }
+        },
+        "scout_agent": {
+          "id": "run_4aaf0df3-042e-4064-bb64-46736d31bb95",
+          "agentId": "nightshift-scout-agent",
+          "sessionId": "session_9c1a3b5d-554d-4da9-a796-4fd5d2e332ca",
+          "traceId": "trace_00a9b47a-c338-4af2-b1c7-7fbf571db743",
+          "content": "No actionable issues found.",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "repair": {
+          "id": "tool_call_7b13ba76-8438-4a93-9e28-03ef83ea8632",
+          "name": "repair_step",
+          "ok": true,
+          "content": {
+            "receipts": []
+          },
+          "metadata": {
+            "durationMs": 25
+          }
+        },
+        "repair_agent": {
+          "id": "run_e0e50274-cc06-4948-9875-ba63c34f1c66",
+          "agentId": "nightshift-repair-agent",
+          "sessionId": "session_cfa4904d-953f-418a-8e9f-ae81753bafd4",
+          "traceId": "trace_ae116eaa-1a2c-4d7c-abb6-2c485f17ab6c",
+          "content": "No repairs were attempted.",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "verify": {
+          "id": "tool_call_e50e0f8d-5c93-4891-8e0d-f0a77b37c381",
+          "name": "verify_step",
+          "ok": true,
+          "content": {
+            "runId": "ns-1797475165853-1",
+            "verifications": [],
+            "gateStatus": "OK",
+            "gateConditions": [
+              {
+                "status": "OK",
+                "metricKey": "new_reliability_rating",
+                "comparator": "GT",
+                "periodIndex": 1,
+                "errorThreshold": "1",
+                "actualValue": "1"
+              },
+              {
+                "status": "OK",
+                "metricKey": "new_security_rating",
+                "comparator": "GT",
+                "periodIndex": 1,
+                "errorThreshold": "1",
+                "actualValue": "1"
+              },
+              {
+                "status": "OK",
+                "metricKey": "new_maintainability_rating",
+                "comparator": "GT",
+                "periodIndex": 1,
+                "errorThreshold": "1",
+                "actualValue": "1"
+              },
+              {
+                "status": "OK",
+                "metricKey": "new_duplicated_lines_density",
+                "comparator": "GT",
+                "periodIndex": 1,
+                "errorThreshold": "3",
+                "actualValue": "0.9"
+              },
+              {
+                "status": "OK",
+                "metricKey": "new_security_hotspots_reviewed",
+                "comparator": "LT",
+                "periodIndex": 1,
+                "errorThreshold": "100",
+                "actualValue": "100.0"
+              }
+            ],
+            "gatePass": true,
+            "overallPassed": true,
+            "verifiedAt": "2026-12-17T02:39:41.854Z"
+          },
+          "metadata": {
+            "durationMs": 753
+          }
+        },
+        "verifier_agent": {
+          "id": "run_d6f01cbd-bc7d-442b-946f-d7e47b7798d3",
+          "agentId": "nightshift-verifier-agent",
+          "sessionId": "session_871d6744-2968-4b88-82a6-f4cfb70c1320",
+          "traceId": "trace_61c03146-1f38-40d9-a948-d21063af5f62",
+          "content": "No verifications were performed. gateStatus is OK. overallPassed is true.",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "reporter_agent": {
+          "id": "run_d89bb59b-b898-42a4-a317-026fe6ea2942",
+          "agentId": "nightshift-reporter-agent",
+          "sessionId": "session_2da0b358-2ff7-49ae-9581-9fb16d7f4493",
+          "traceId": "trace_ff85441a-9b8c-4c2d-a945-a9df27fcf638",
+          "content": "No verifications were performed during the overnight run. The reported gateStatus is OK, and overallPassed is true. Day-shift, the codebase is yours. 🤝",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "report": {
+          "id": "tool_call_c6fb7ac8-e422-4e73-98a8-ed38c997c642",
+          "name": "report_step",
+          "ok": true,
+          "content": {
+            "runId": "ns-1797475165853-1",
+            "reportPaths": [
+              "runs/ns-1797475165853-1/report.md",
+              "runs/ns-1797475165853-1/report.html",
+              "runs/ns-1797475165853-1/evidence.json"
+            ],
+            "outDir": "runs/ns-1797475165853-1",
+            "summary": "NightShift run ns-1797475165853-1: 0 issues found, 0 repairs attempted, 0 succeeded. SonarQube gate: OK.",
+            "endedAt": "2026-12-17T02:40:46.394Z"
+          },
+          "metadata": {
+            "durationMs": 1
+          }
+        },
+        "publish": {
+          "id": "tool_call_45993825-5651-4336-80a8-138bbcb8d9f7",
+          "name": "publish_step",
+          "ok": true,
+          "content": {
+            "prLinks": [],
+            "skipped": true,
+            "reason": "NIGHTSHIFT_PUBLISH not set"
+          },
+          "metadata": {
+            "durationMs": 0
+          }
+        },
+        "done": {
+          "runId": "ns-1797475165853-1",
+          "reportPaths": [
+            "runs/ns-1797475165853-1/report.md",
+            "runs/ns-1797475165853-1/report.html",
+            "runs/ns-1797475165853-1/evidence.json"
+          ],
+          "outDir": "runs/ns-1797475165853-1",
+          "summary": "NightShift run ns-1797475165853-1: 0 issues found, 0 repairs attempted, 0 succeeded. SonarQube gate: OK.",
+          "endedAt": "2026-12-17T02:40:46.394Z"
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-17T02:39:25.864Z",
+          "endedAt": "2026-12-17T02:39:25.866Z",
+          "input": {
+            "runId": "ns-1797475165853-1",
+            "startedAt": "2026-12-17T02:39:25.852Z",
+            "crashEvents": []
+          },
+          "output": {
+            "runId": "ns-1797475165853-1",
+            "startedAt": "2026-12-17T02:39:25.852Z",
+            "crashEvents": []
+          }
+        },
+        {
+          "nodeId": "scout",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-17T02:39:25.867Z",
+          "endedAt": "2026-12-17T02:39:27.132Z",
+          "input": {
+            "runId": "ns-1797475165853-1",
+            "startedAt": "2026-12-17T02:39:25.852Z",
+            "crashEvents": []
+          },
+          "output": {
+            "id": "tool_call_3407f6b5-7ca0-40e8-9732-98a77a6b6ed7",
+            "name": "scout_step",
+            "ok": true,
+            "content": {
+              "runId": "ns-1797475165853-1",
+              "issues": [],
+              "skipped": [],
+              "fetchedAt": "2026-12-17T02:39:27.132Z"
+            },
+            "metadata": {
+              "durationMs": 1263
+            }
+          }
+        },
+        {
+          "nodeId": "scout_agent",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-17T02:39:27.134Z",
+          "endedAt": "2026-12-17T02:39:34.344Z",
+          "input": {
+            "id": "tool_call_3407f6b5-7ca0-40e8-9732-98a77a6b6ed7",
+            "name": "scout_step",
+            "ok": true,
+            "content": {
+              "runId": "ns-1797475165853-1",
+              "issues": [],
+              "skipped": [],
+              "fetchedAt": "2026-12-17T02:39:27.132Z"
+            },
+            "metadata": {
+              "durationMs": 1263
+            }
+          },
+          "output": {
+            "id": "run_4aaf0df3-042e-4064-bb64-46736d31bb95",
+            "agentId": "nightshift-scout-agent",
+            "sessionId": "session_9c1a3b5d-554d-4da9-a796-4fd5d2e332ca",
+            "traceId": "trace_00a9b47a-c338-4af2-b1c7-7fbf571db743",
+            "content": "No actionable issues found.",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_4aaf0df3-042e-4064-bb64-46736d31bb95",
+          "runtimeTraceId": "trace_00a9b47a-c338-4af2-b1c7-7fbf571db743"
+        },
+        {
+          "nodeId": "repair",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-17T02:39:34.345Z",
+          "endedAt": "2026-12-17T02:39:34.371Z",
+          "input": {
+            "id": "run_4aaf0df3-042e-4064-bb64-46736d31bb95",
+            "agentId": "nightshift-scout-agent",
+            "sessionId": "session_9c1a3b5d-554d-4da9-a796-4fd5d2e332ca",
+            "traceId": "trace_00a9b47a-c338-4af2-b1c7-7fbf571db743",
+            "content": "No actionable issues found.",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "output": {
+            "id": "tool_call_7b13ba76-8438-4a93-9e28-03ef83ea8632",
+            "name": "repair_step",
+            "ok": true,
+            "content": {
+              "receipts": []
+            },
+            "metadata": {
+              "durationMs": 25
+            }
+          }
+        },
+        {
+          "nodeId": "repair_agent",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-17T02:39:34.372Z",
+          "endedAt": "2026-12-17T02:39:41.099Z",
+          "input": {
+            "id": "tool_call_7b13ba76-8438-4a93-9e28-03ef83ea8632",
+            "name": "repair_step",
+            "ok": true,
+            "content": {
+              "receipts": []
+            },
+            "metadata": {
+              "durationMs": 25
+            }
+          },
+          "output": {
+            "id": "run_e0e50274-cc06-4948-9875-ba63c34f1c66",
+            "agentId": "nightshift-repair-agent",
+            "sessionId": "session_cfa4904d-953f-418a-8e9f-ae81753bafd4",
+            "traceId": "trace_ae116eaa-1a2c-4d7c-abb6-2c485f17ab6c",
+            "content": "No repairs were attempted.",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_e0e50274-cc06-4948-9875-ba63c34f1c66",
+          "runtimeTraceId": "trace_ae116eaa-1a2c-4d7c-abb6-2c485f17ab6c"
+        },
+        {
+          "nodeId": "verify",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-17T02:39:41.100Z",
+          "endedAt": "2026-12-17T02:39:41.854Z",
+          "input": {
+            "id": "run_e0e50274-cc06-4948-9875-ba63c34f1c66",
+            "agentId": "nightshift-repair-agent",
+            "sessionId": "session_cfa4904d-953f-418a-8e9f-ae81753bafd4",
+            "traceId": "trace_ae116eaa-1a2c-4d7c-abb6-2c485f17ab6c",
+            "content": "No repairs were attempted.",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "output": {
+            "id": "tool_call_e50e0f8d-5c93-4891-8e0d-f0a77b37c381",
+            "name": "verify_step",
+            "ok": true,
+            "content": {
+              "runId": "ns-1797475165853-1",
+              "verifications": [],
+              "gateStatus": "OK",
+              "gateConditions": [
+                {
+                  "status": "OK",
+                  "metricKey": "new_reliability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_maintainability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_duplicated_lines_density",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "3",
+                  "actualValue": "0.9"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_hotspots_reviewed",
+                  "comparator": "LT",
+                  "periodIndex": 1,
+                  "errorThreshold": "100",
+                  "actualValue": "100.0"
+                }
+              ],
+              "gatePass": true,
+              "overallPassed": true,
+              "verifiedAt": "2026-12-17T02:39:41.854Z"
+            },
+            "metadata": {
+              "durationMs": 753
+            }
+          }
+        },
+        {
+          "nodeId": "verifier_agent",
+          "kind": "agent",
+          "status": "failed",
+          "superstep": 6,
+          "startedAt": "2026-12-17T02:39:41.856Z",
+          "endedAt": "2026-12-17T02:39:43.430Z",
+          "input": {
+            "id": "tool_call_e50e0f8d-5c93-4891-8e0d-f0a77b37c381",
+            "name": "verify_step",
+            "ok": true,
+            "content": {
+              "runId": "ns-1797475165853-1",
+              "verifications": [],
+              "gateStatus": "OK",
+              "gateConditions": [
+                {
+                  "status": "OK",
+                  "metricKey": "new_reliability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_maintainability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_duplicated_lines_density",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "3",
+                  "actualValue": "0.9"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_hotspots_reviewed",
+                  "comparator": "LT",
+                  "periodIndex": 1,
+                  "errorThreshold": "100",
+                  "actualValue": "100.0"
+                }
+              ],
+              "gatePass": true,
+              "overallPassed": true,
+              "verifiedAt": "2026-12-17T02:39:41.854Z"
+            },
+            "metadata": {
+              "durationMs": 753
+            }
+          },
+          "error": "KimiCodeProvider: CLI call failed (143); ensure Kimi Code is signed in"
+        },
+        {
+          "nodeId": "verifier_agent",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 7,
+          "startedAt": "2026-12-17T02:40:25.591Z",
+          "endedAt": "2026-12-17T02:40:35.656Z",
+          "input": {
+            "id": "tool_call_e50e0f8d-5c93-4891-8e0d-f0a77b37c381",
+            "name": "verify_step",
+            "ok": true,
+            "content": {
+              "runId": "ns-1797475165853-1",
+              "verifications": [],
+              "gateStatus": "OK",
+              "gateConditions": [
+                {
+                  "status": "OK",
+                  "metricKey": "new_reliability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_maintainability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_duplicated_lines_density",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "3",
+                  "actualValue": "0.9"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_hotspots_reviewed",
+                  "comparator": "LT",
+                  "periodIndex": 1,
+                  "errorThreshold": "100",
+                  "actualValue": "100.0"
+                }
+              ],
+              "gatePass": true,
+              "overallPassed": true,
+              "verifiedAt": "2026-12-17T02:39:41.854Z"
+            },
+            "metadata": {
+              "durationMs": 753
+            }
+          },
+          "output": {
+            "id": "run_d6f01cbd-bc7d-442b-946f-d7e47b7798d3",
+            "agentId": "nightshift-verifier-agent",
+            "sessionId": "session_871d6744-2968-4b88-82a6-f4cfb70c1320",
+            "traceId": "trace_61c03146-1f38-40d9-a948-d21063af5f62",
+            "content": "No verifications were performed. gateStatus is OK. overallPassed is true.",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_d6f01cbd-bc7d-442b-946f-d7e47b7798d3",
+          "runtimeTraceId": "trace_61c03146-1f38-40d9-a948-d21063af5f62"
+        },
+        {
+          "nodeId": "reporter_agent",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 8,
+          "startedAt": "2026-12-17T02:40:35.658Z",
+          "endedAt": "2026-12-17T02:40:46.389Z",
+          "input": {
+            "id": "run_d6f01cbd-bc7d-442b-946f-d7e47b7798d3",
+            "agentId": "nightshift-verifier-agent",
+            "sessionId": "session_871d6744-2968-4b88-82a6-f4cfb70c1320",
+            "traceId": "trace_61c03146-1f38-40d9-a948-d21063af5f62",
+            "content": "No verifications were performed. gateStatus is OK. overallPassed is true.",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "output": {
+            "id": "run_d89bb59b-b898-42a4-a317-026fe6ea2942",
+            "agentId": "nightshift-reporter-agent",
+            "sessionId": "session_2da0b358-2ff7-49ae-9581-9fb16d7f4493",
+            "traceId": "trace_ff85441a-9b8c-4c2d-a945-a9df27fcf638",
+            "content": "No verifications were performed during the overnight run. The reported gateStatus is OK, and overallPassed is true. Day-shift, the codebase is yours. 🤝",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_d89bb59b-b898-42a4-a317-026fe6ea2942",
+          "runtimeTraceId": "trace_ff85441a-9b8c-4c2d-a945-a9df27fcf638"
+        },
+        {
+          "nodeId": "report",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 9,
+          "startedAt": "2026-12-17T02:40:46.391Z",
+          "endedAt": "2026-12-17T02:40:46.395Z",
+          "input": {
+            "id": "run_d89bb59b-b898-42a4-a317-026fe6ea2942",
+            "agentId": "nightshift-reporter-agent",
+            "sessionId": "session_2da0b358-2ff7-49ae-9581-9fb16d7f4493",
+            "traceId": "trace_ff85441a-9b8c-4c2d-a945-a9df27fcf638",
+            "content": "No verifications were performed during the overnight run. The reported gateStatus is OK, and overallPassed is true. Day-shift, the codebase is yours. 🤝",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "output": {
+            "id": "tool_call_c6fb7ac8-e422-4e73-98a8-ed38c997c642",
+            "name": "report_step",
+            "ok": true,
+            "content": {
+              "runId": "ns-1797475165853-1",
+              "reportPaths": [
+                "runs/ns-1797475165853-1/report.md",
+                "runs/ns-1797475165853-1/report.html",
+                "runs/ns-1797475165853-1/evidence.json"
+              ],
+              "outDir": "runs/ns-1797475165853-1",
+              "summary": "NightShift run ns-1797475165853-1: 0 issues found, 0 repairs attempted, 0 succeeded. SonarQube gate: OK.",
+              "endedAt": "2026-12-17T02:40:46.394Z"
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_c6fb7ac8-e422-4e73-98a8-ed38c997c642",
+            "name": "report_step",
+            "ok": true,
+            "content": {
+              "runId": "ns-1797475165853-1",
+              "reportPaths": [
+                "runs/ns-1797475165853-1/report.md",
+                "runs/ns-1797475165853-1/report.html",
+                "runs/ns-1797475165853-1/evidence.json"
+              ],
+              "outDir": "runs/ns-1797475165853-1",
+              "summary": "NightShift run ns-1797475165853-1: 0 issues found, 0 repairs attempted, 0 succeeded. SonarQube gate: OK.",
+              "endedAt": "2026-12-17T02:40:46.394Z"
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          }
+        },
+        {
+          "nodeId": "publish",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 10,
+          "startedAt": "2026-12-17T02:40:46.399Z",
+          "endedAt": "2026-12-17T02:40:46.400Z",
+          "input": {
+            "id": "tool_call_c6fb7ac8-e422-4e73-98a8-ed38c997c642",
+            "name": "report_step",
+            "ok": true,
+            "content": {
+              "runId": "ns-1797475165853-1",
+              "reportPaths": [
+                "runs/ns-1797475165853-1/report.md",
+                "runs/ns-1797475165853-1/report.html",
+                "runs/ns-1797475165853-1/evidence.json"
+              ],
+              "outDir": "runs/ns-1797475165853-1",
+              "summary": "NightShift run ns-1797475165853-1: 0 issues found, 0 repairs attempted, 0 succeeded. SonarQube gate: OK.",
+              "endedAt": "2026-12-17T02:40:46.394Z"
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          },
+          "output": {
+            "id": "tool_call_45993825-5651-4336-80a8-138bbcb8d9f7",
+            "name": "publish_step",
+            "ok": true,
+            "content": {
+              "prLinks": [],
+              "skipped": true,
+              "reason": "NIGHTSHIFT_PUBLISH not set"
+            },
+            "metadata": {
+              "durationMs": 0
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_45993825-5651-4336-80a8-138bbcb8d9f7",
+            "name": "publish_step",
+            "ok": true,
+            "content": {
+              "prLinks": [],
+              "skipped": true,
+              "reason": "NIGHTSHIFT_PUBLISH not set"
+            },
+            "metadata": {
+              "durationMs": 0
+            }
+          }
+        },
+        {
+          "nodeId": "done",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 11,
+          "startedAt": "2026-12-17T02:40:46.401Z",
+          "endedAt": "2026-12-17T02:40:46.402Z",
+          "input": {
+            "runId": "ns-1797475165853-1",
+            "reportPaths": [
+              "runs/ns-1797475165853-1/report.md",
+              "runs/ns-1797475165853-1/report.html",
+              "runs/ns-1797475165853-1/evidence.json"
+            ],
+            "outDir": "runs/ns-1797475165853-1",
+            "summary": "NightShift run ns-1797475165853-1: 0 issues found, 0 repairs attempted, 0 succeeded. SonarQube gate: OK.",
+            "endedAt": "2026-12-17T02:40:46.394Z"
+          },
+          "output": {
+            "runId": "ns-1797475165853-1",
+            "reportPaths": [
+              "runs/ns-1797475165853-1/report.md",
+              "runs/ns-1797475165853-1/report.html",
+              "runs/ns-1797475165853-1/evidence.json"
+            ],
+            "outDir": "runs/ns-1797475165853-1",
+            "summary": "NightShift run ns-1797475165853-1: 0 issues found, 0 repairs attempted, 0 succeeded. SonarQube gate: OK.",
+            "endedAt": "2026-12-17T02:40:46.394Z"
+          }
+        }
+      ]
+    },
+    "graphFingerprint": "b14e747055a670faeeada86bba39869c0fbcdb1104012d103dbc9d936f75b355"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "runId": "ns-1797475165853-1",
+  "startedAt": "2026-12-17T02:39:25.852Z",
+  "issues": [],
+  "skipped": [],
+  "receipts": [],
+  "verifierResult": {
+    "runId": "ns-1797475165853-1",
+    "verifications": [],
+    "gateStatus": "OK",
+    "gateConditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "3",
+        "actualValue": "0.9"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ],
+    "gatePass": true,
+    "overallPassed": true,
+    "verifiedAt": "2026-12-17T02:39:41.854Z"
+  },
+  "crashEvents": [
+    {
+      "kind": "crash_resume",
+      "at": "2026-12-17T02:40:25.579Z",
+      "detail": "resumed via --resume CLI"
+    }
+  ],
+  "scoutNote": "No actionable issues found.",
+  "repairNote": "No repairs were attempted.",
+  "verifierNote": "No verifications were performed. gateStatus is OK. overallPassed is true.",
+  "reporterHandover": "No verifications were performed during the overnight run. The reported gateStatus is OK, and overallPassed is true. Day-shift, the codebase is yours. 🤝",
+  "callId": "tool_call_c6fb7ac8-e422-4e73-98a8-ed38c997c642",
+  "endedAt": "2026-12-17T02:40:46.394Z",
+  "model": "kimi-code:default",
+  "publishEnabled": false
+}

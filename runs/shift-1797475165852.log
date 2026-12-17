@@ -1,0 +1,7 @@
+2026-12-17T02:39:25.852Z [INFO] NightShift Ledger starting — model: kimi-code:default, publish: false
+2026-12-17T02:39:25.853Z [INFO] Single-cycle mode (no --duration): will run exactly one cycle.
+2026-12-17T02:39:25.853Z [INFO] Cycle 1 — run ns-1797475165853-1
+2026-12-17T02:39:43.357Z [INFO] SIGTERM received — completing current cycle then stopping.
+2026-12-17T02:39:43.357Z [INFO] SIGTERM received — completing current cycle then stopping.
+2026-12-17T02:39:43.432Z [WARN] Cycle 1 ended with status: failed
+2026-12-17T02:39:43.433Z [INFO] NightShift shift ended after 1 cycle(s). Duration: 17s

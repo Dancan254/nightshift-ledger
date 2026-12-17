@@ -219,8 +219,14 @@ Multi-cycle shifts also generate `runs/shift-<id>/` with an aggregate morning re
 
 ## Tools Used
 
-- **Tirion** — primary implementation tool (wrote all project code, tests, demo target, and configuration)
-- **Kimi Code** — orchestrated initial planning prompts and task decomposition
+- **Tirion** — primary implementation tool; planned and wrote the project and performed real supervised repairs
+- **Kimi Code** — orchestrated prompts, runtime verification and targeted hardening; Kimi CLI provides narration
 - **Omega SDK** (`@future-agi/omega-core` v1.4.2) — agent workflow runner, subagent supervision
 - **SonarCloud** — code quality gate
 - **GitHub Actions** — CI pipeline
+
+---
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE).
