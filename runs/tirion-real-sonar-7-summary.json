@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "session_id": "sess_76a6c5d0e4c99383",
+  "outcome": {
+    "status": "failed"
+  },
+  "exit_code": 1,
+  "exit_classification": "failure",
+  "final_text": "Now let me read the config and existing tests:",
+  "error": "quota exhausted; resets in 3h 31m (2026-12-17 08:30)",
+  "tools": {
+    "calls": 9,
+    "successes": 8,
+    "errors": 0,
+    "denials": 1
+  },
+  "permissions": {
+    "mode": "allow-and-record",
+    "auto_approved": 0,
+    "denied": 0
+  },
+  "usage": {
+    "provider": null,
+    "configured_model": null,
+    "model_steps": null
+  }
+}

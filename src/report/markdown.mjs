@@ -33,8 +33,9 @@ export function renderMarkdown(evidence) {
   const uptimeMs = end - start;
   const uptimeStr = formatDuration(uptimeMs);
 
-  const successRepairs = receipts.filter((r) => r.status === "success");
-  const failedRepairs  = receipts.filter((r) => r.status !== "success");
+  const successRepairs      = receipts.filter((r) => r.status === "success");
+  const failedRepairs       = receipts.filter((r) => r.status !== "success");
+  const failedVerifications = (verifierResult?.verifications ?? []).filter((v) => !v.passed);
   const gate = verifierResult?.gateStatus ?? "N/A";
 
   const lines = [
@@ -119,10 +120,13 @@ export function renderMarkdown(evidence) {
     ``,
     `## 7. Failures Needing Human Attention`,
     ``,
-    ...(failedRepairs.length > 0 || (verifierResult && !verifierResult.overallPassed)
+    ...(failedRepairs.length > 0 || failedVerifications.length > 0 || (verifierResult && !verifierResult.overallPassed)
       ? [
           ...(failedRepairs.map((r) =>
             `- ⚠️ Repair failed for \`${esc(r.issueKey)}\` (\`${esc(r.rule)}\`): ${esc(r.error ?? r.status)}`
+          )),
+          ...(failedVerifications.map((v) =>
+            `- ⚠️ Verification failed for \`${esc(v.issueKey)}\`: ${esc(v.reason)}`
           )),
           ...(!verifierResult?.gatePass
             ? [`- 🚨 SonarQube quality gate is **${esc(gate)}** — publication blocked until resolved.`]

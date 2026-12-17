@@ -15,8 +15,8 @@
       "key": "AYzzXXXX002",
       "rule": "javascript:S1854",
       "severity": "MINOR",
-      "component": "Dancan254_nightshift-ledger:demo-target/src/utils.mjs",
-      "line": 12,
+      "component": "Dancan254_nightshift-ledger:demo-target/src/app.mjs",
+      "line": 26,
       "message": "Remove this useless assignment to variable 'result'.",
       "status": "OPEN",
       "type": "CODE_SMELL"

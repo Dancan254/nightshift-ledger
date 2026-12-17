@@ -1,0 +1,1496 @@
+{
+  "workflowRunId": "workflow_run_70a8786a-5db0-49d4-9c9a-c56187fbdddd",
+  "checkpoint": {
+    "id": "workflow_checkpoint_35829ee6-af84-4719-9aea-11e5c903208b",
+    "phase": "finished",
+    "superstep": 10,
+    "createdAt": "2026-12-17T02:23:18.177Z",
+    "completedNodeIds": [
+      "input",
+      "scout",
+      "scout_agent",
+      "repair",
+      "repair_agent",
+      "verify",
+      "verifier_agent",
+      "reporter_agent",
+      "report",
+      "publish",
+      "done"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scout",
+      "scout_agent",
+      "repair",
+      "repair_agent",
+      "verify",
+      "verifier_agent",
+      "reporter_agent",
+      "report",
+      "publish",
+      "done"
+    ],
+    "matchedEdgeIds": [
+      "input-scout",
+      "scout-scout-agent",
+      "scout-agent-repair",
+      "repair-repair-agent",
+      "repair-agent-verify",
+      "verify-verifier-agent",
+      "verifier-agent-reporter-agent",
+      "reporter-agent-report",
+      "report-publish",
+      "publish-done"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "runId": "ns-1797474153444-1",
+        "startedAt": "2026-12-17T02:22:33.443Z",
+        "crashEvents": []
+      },
+      "nodes": {
+        "input": {
+          "runId": "ns-1797474153444-1",
+          "startedAt": "2026-12-17T02:22:33.443Z",
+          "crashEvents": []
+        },
+        "scout": {
+          "id": "tool_call_6a4a08b8-83de-4114-a0ff-0c78e46c16d1",
+          "name": "scout_step",
+          "ok": true,
+          "content": {
+            "runId": "ns-1797474153444-1",
+            "issues": [],
+            "skipped": [
+              {
+                "key": "AaKBm259jCIOs39p5plp",
+                "rule": "githubactions:S6505",
+                "severity": "MAJOR",
+                "component": "Dancan254_nightshift-ledger:.github/workflows/test.yml",
+                "line": 24,
+                "message": "Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation.",
+                "status": "OPEN",
+                "_fixture": false,
+                "disposition": "SKIPPED"
+              },
+              {
+                "key": "AaKBm25zjCIOs39p5plc",
+                "rule": "javascript:S4036",
+                "severity": "MINOR",
+                "component": "Dancan254_nightshift-ledger:src/agents/repair.mjs",
+                "line": 66,
+                "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+                "status": "OPEN",
+                "_fixture": false,
+                "disposition": "SKIPPED"
+              },
+              {
+                "key": "AaKBm24fjCIOs39p5plX",
+                "rule": "javascript:S4036",
+                "severity": "MINOR",
+                "component": "Dancan254_nightshift-ledger:src/agents/verifier.mjs",
+                "line": 25,
+                "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+                "status": "OPEN",
+                "_fixture": false,
+                "disposition": "SKIPPED"
+              },
+              {
+                "key": "AaKBm24fjCIOs39p5plY",
+                "rule": "javascript:S4036",
+                "severity": "MINOR",
+                "component": "Dancan254_nightshift-ledger:src/agents/verifier.mjs",
+                "line": 46,
+                "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+                "status": "OPEN",
+                "_fixture": false,
+                "disposition": "SKIPPED"
+              },
+              {
+                "key": "AaKBm24fjCIOs39p5plZ",
+                "rule": "javascript:S8786",
+                "severity": "MAJOR",
+                "component": "Dancan254_nightshift-ledger:src/agents/verifier.mjs",
+                "line": 53,
+                "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+                "status": "OPEN",
+                "_fixture": false,
+                "disposition": "SKIPPED"
+              },
+              {
+                "key": "AaKBm24fjCIOs39p5pla",
+                "rule": "javascript:S7773",
+                "severity": "MINOR",
+                "component": "Dancan254_nightshift-ledger:src/agents/verifier.mjs",
+                "line": 55,
+                "message": "Prefer `Number.parseInt` over `parseInt`.",
+                "status": "OPEN",
+                "_fixture": false,
+                "disposition": "SKIPPED"
+              },
+              {
+                "key": "AaKBm24fjCIOs39p5plb",
+                "rule": "javascript:S4036",
+                "severity": "MINOR",
+                "component": "Dancan254_nightshift-ledger:src/agents/verifier.mjs",
+                "line": 59,
+                "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+                "status": "OPEN",
+                "_fixture": false,
+                "disposition": "SKIPPED"
+              },
+              {
+                "key": "AaKBm255jCIOs39p5plm",
+                "rule": "jssecurity:S8707",
+                "severity": "MAJOR",
+                "component": "Dancan254_nightshift-ledger:src/checkpoint.mjs",
+                "line": 15,
+                "message": "Path Traversal via faulty LLM-supplied CLI arguments",
+                "status": "OPEN",
+                "_fixture": false,
+                "disposition": "SKIPPED"
+              },
+              {
+                "key": "AaKBm255jCIOs39p5pln",
+                "rule": "jssecurity:S8707",
+                "severity": "MAJOR",
+                "component": "Dancan254_nightshift-ledger:src/checkpoint.mjs",
+                "line": 17,
+                "message": "Path Traversal via faulty LLM-supplied CLI arguments",
+                "status": "OPEN",
+                "_fixture": false,
+                "disposition": "SKIPPED"
+              },
+              {
+                "key": "AaKBm255jCIOs39p5plk",
+                "rule": "jssecurity:S8707",
+                "severity": "MAJOR",
+                "component": "Dancan254_nightshift-ledger:src/checkpoint.mjs",
+                "line": 18,
+                "message": "Path Traversal via faulty LLM-supplied CLI arguments",
+                "status": "OPEN",
+                "_fixture": false,
+                "disposition": "SKIPPED"
+              },
+              {
+                "key": "AaKBm255jCIOs39p5pll",
+                "rule": "jssecurity:S8707",
+                "severity": "MAJOR",
+                "component": "Dancan254_nightshift-ledger:src/checkpoint.mjs",
+                "line": 29,
+                "message": "Path Traversal via faulty LLM-supplied CLI arguments",
+                "status": "OPEN",
+                "_fixture": false,
+                "disposition": "SKIPPED"
+              },
+              {
+                "key": "AaKBm258jCIOs39p5plo",
+                "rule": "javascript:S7773",
+                "severity": "MINOR",
+                "component": "Dancan254_nightshift-ledger:src/index.mjs",
+                "line": 44,
+                "message": "Prefer `Number.parseFloat` over `parseFloat`.",
+                "status": "OPEN",
+                "_fixture": false,
+                "disposition": "SKIPPED"
+              },
+              {
+                "key": "AaKBm251jCIOs39p5pld",
+                "rule": "javascript:S4036",
+                "severity": "MINOR",
+                "component": "Dancan254_nightshift-ledger:src/pr/publish.mjs",
+                "line": 57,
+                "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+                "status": "OPEN",
+                "_fixture": false,
+                "disposition": "SKIPPED"
+              },
+              {
+                "key": "AaKBm251jCIOs39p5ple",
+                "rule": "javascript:S4036",
+                "severity": "MINOR",
+                "component": "Dancan254_nightshift-ledger:src/pr/publish.mjs",
+                "line": 99,
+                "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+                "status": "OPEN",
+                "_fixture": false,
+                "disposition": "SKIPPED"
+              },
+              {
+                "key": "AaKBm251jCIOs39p5plf",
+                "rule": "javascript:S4036",
+                "severity": "MINOR",
+                "component": "Dancan254_nightshift-ledger:src/pr/publish.mjs",
+                "line": 126,
+                "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+                "status": "OPEN",
+                "_fixture": false,
+                "disposition": "SKIPPED"
+              },
+              {
+                "key": "AaKBm254jCIOs39p5plh",
+                "rule": "jssecurity:S8707",
+                "severity": "MAJOR",
+                "component": "Dancan254_nightshift-ledger:src/runner.mjs",
+                "line": 21,
+                "message": "Path Traversal via faulty LLM-supplied CLI arguments",
+                "status": "OPEN",
+                "_fixture": false,
+                "disposition": "SKIPPED"
+              },
+              {
+                "key": "AaKBm254jCIOs39p5pli",
+                "rule": "jssecurity:S8707",
+                "severity": "MAJOR",
+                "component": "Dancan254_nightshift-ledger:src/runner.mjs",
+                "line": 79,
+                "message": "Path Traversal via faulty LLM-supplied CLI arguments",
+                "status": "OPEN",
+                "_fixture": false,
+                "disposition": "SKIPPED"
+              },
+              {
+                "key": "AaKBm254jCIOs39p5plj",
+                "rule": "jssecurity:S8707",
+                "severity": "MAJOR",
+                "component": "Dancan254_nightshift-ledger:src/runner.mjs",
+                "line": 89,
+                "message": "Path Traversal via faulty LLM-supplied CLI arguments",
+                "status": "OPEN",
+                "_fixture": false,
+                "disposition": "SKIPPED"
+              },
+              {
+                "key": "AaKBm252jCIOs39p5plg",
+                "rule": "javascript:S4036",
+                "severity": "MINOR",
+                "component": "Dancan254_nightshift-ledger:src/tirion/subagent.mjs",
+                "line": 87,
+                "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+                "status": "OPEN",
+                "_fixture": false,
+                "disposition": "SKIPPED"
+              },
+              {
+                "key": "AaKBm26AjCIOs39p5plq",
+                "rule": "jssecurity:S8707",
+                "severity": "MAJOR",
+                "component": "Dancan254_nightshift-ledger:test/helpers/crash-child.mjs",
+                "line": 32,
+                "message": "Path Traversal via faulty LLM-supplied CLI arguments",
+                "status": "OPEN",
+                "_fixture": false,
+                "disposition": "SKIPPED"
+              }
+            ],
+            "fetchedAt": "2026-12-17T02:22:34.791Z"
+          },
+          "metadata": {
+            "durationMs": 1331
+          }
+        },
+        "scout_agent": {
+          "id": "run_e2ed8458-c733-4e18-8226-d079a3de9927",
+          "agentId": "nightshift-scout-agent",
+          "sessionId": "session_fd8149cb-4f68-45da-9798-7c19f6da4fe5",
+          "traceId": "trace_6ae5c552-c522-46f9-a4ee-53dc98d23836",
+          "content": "No actionable issues found. Twenty findings were skipped across nine files: `.github/workflows/test.yml`, `src/agents/repair.mjs`, `src/agents/verifier.mjs`, `src/checkpoint.mjs`, `src/index.mjs`, `src/pr/publish.mjs`, `src/runner.mjs`, `src/tirion/subagent.mjs`, and `test/helpers/crash-child.mjs`. The skipped findings comprise `githubactions:S6505` (1), `javascript:S4036` (8), `javascript:S8786` (1), `javascript:S7773` (2), and `jssecurity:S8707` (8). Results were fetched at `2026-12-17T02:22:34.791Z`.",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "repair": {
+          "id": "tool_call_670664da-3573-44d1-9904-d54ba41b4a79",
+          "name": "repair_step",
+          "ok": true,
+          "content": {
+            "receipts": []
+          },
+          "metadata": {
+            "durationMs": 20
+          }
+        },
+        "repair_agent": {
+          "id": "run_a471d526-7873-4012-8996-d828daabfd50",
+          "agentId": "nightshift-repair-agent",
+          "sessionId": "session_39785fa1-d40f-4e70-a2df-5ccd7cdc6853",
+          "traceId": "trace_fa1a79d2-db45-45fc-bf57-27552658f6ac",
+          "content": "No repairs were attempted.",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "verify": {
+          "id": "tool_call_c0240267-9b2f-4795-8030-05651fc5bbf4",
+          "name": "verify_step",
+          "ok": true,
+          "content": {
+            "runId": "ns-1797474153444-1",
+            "verifications": [],
+            "gateStatus": "NONE",
+            "gateConditions": [],
+            "gatePass": false,
+            "overallPassed": false,
+            "verifiedAt": "2026-12-17T02:22:59.029Z"
+          },
+          "metadata": {
+            "durationMs": 1157
+          }
+        },
+        "verifier_agent": {
+          "id": "run_c9e108a0-2c21-4c53-ac1c-2909559257fa",
+          "agentId": "nightshift-verifier-agent",
+          "sessionId": "session_0cb68925-b8b0-478c-93ee-96608322f1fa",
+          "traceId": "trace_6090fb9d-4938-4382-b2aa-fe98d6e12453",
+          "content": "No verifications were performed. gateStatus is NONE. overallPassed is false.",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "reporter_agent": {
+          "id": "run_7f90951b-7842-49a1-925b-1fd6a15211d0",
+          "agentId": "nightshift-reporter-agent",
+          "sessionId": "session_d09a9037-4227-4c3f-941b-5adc47168dc9",
+          "traceId": "trace_a0ae6672-b124-4f52-b167-1e3fafb402c3",
+          "content": "No verifications were performed during this run. `gateStatus` is `NONE`, and `overallPassed` is `false`. Day-shift, the codebase is yours. 🤝",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "report": {
+          "id": "tool_call_19102e8e-b5f6-4143-a1f1-371571355162",
+          "name": "report_step",
+          "ok": true,
+          "content": {
+            "runId": "ns-1797474153444-1",
+            "reportPaths": [
+              "runs/ns-1797474153444-1/report.md",
+              "runs/ns-1797474153444-1/report.html",
+              "runs/ns-1797474153444-1/evidence.json"
+            ],
+            "outDir": "runs/ns-1797474153444-1",
+            "summary": "NightShift run ns-1797474153444-1: 0 issues found, 0 repairs attempted, 0 succeeded. SonarQube gate: NONE.",
+            "endedAt": "2026-12-17T02:23:18.167Z"
+          },
+          "metadata": {
+            "durationMs": 1
+          }
+        },
+        "publish": {
+          "id": "tool_call_f01d4bf5-d53c-4e89-81a2-b2fee9cf2196",
+          "name": "publish_step",
+          "ok": true,
+          "content": {
+            "prLinks": [],
+            "skipped": true,
+            "reason": "NIGHTSHIFT_PUBLISH not set"
+          },
+          "metadata": {
+            "durationMs": 0
+          }
+        },
+        "done": {
+          "runId": "ns-1797474153444-1",
+          "reportPaths": [
+            "runs/ns-1797474153444-1/report.md",
+            "runs/ns-1797474153444-1/report.html",
+            "runs/ns-1797474153444-1/evidence.json"
+          ],
+          "outDir": "runs/ns-1797474153444-1",
+          "summary": "NightShift run ns-1797474153444-1: 0 issues found, 0 repairs attempted, 0 succeeded. SonarQube gate: NONE.",
+          "endedAt": "2026-12-17T02:23:18.167Z"
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-17T02:22:33.454Z",
+          "endedAt": "2026-12-17T02:22:33.456Z",
+          "input": {
+            "runId": "ns-1797474153444-1",
+            "startedAt": "2026-12-17T02:22:33.443Z",
+            "crashEvents": []
+          },
+          "output": {
+            "runId": "ns-1797474153444-1",
+            "startedAt": "2026-12-17T02:22:33.443Z",
+            "crashEvents": []
+          }
+        },
+        {
+          "nodeId": "scout",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-17T02:22:33.458Z",
+          "endedAt": "2026-12-17T02:22:34.791Z",
+          "input": {
+            "runId": "ns-1797474153444-1",
+            "startedAt": "2026-12-17T02:22:33.443Z",
+            "crashEvents": []
+          },
+          "output": {
+            "id": "tool_call_6a4a08b8-83de-4114-a0ff-0c78e46c16d1",
+            "name": "scout_step",
+            "ok": true,
+            "content": {
+              "runId": "ns-1797474153444-1",
+              "issues": [],
+              "skipped": [
+                {
+                  "key": "AaKBm259jCIOs39p5plp",
+                  "rule": "githubactions:S6505",
+                  "severity": "MAJOR",
+                  "component": "Dancan254_nightshift-ledger:.github/workflows/test.yml",
+                  "line": 24,
+                  "message": "Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation.",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm25zjCIOs39p5plc",
+                  "rule": "javascript:S4036",
+                  "severity": "MINOR",
+                  "component": "Dancan254_nightshift-ledger:src/agents/repair.mjs",
+                  "line": 66,
+                  "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm24fjCIOs39p5plX",
+                  "rule": "javascript:S4036",
+                  "severity": "MINOR",
+                  "component": "Dancan254_nightshift-ledger:src/agents/verifier.mjs",
+                  "line": 25,
+                  "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm24fjCIOs39p5plY",
+                  "rule": "javascript:S4036",
+                  "severity": "MINOR",
+                  "component": "Dancan254_nightshift-ledger:src/agents/verifier.mjs",
+                  "line": 46,
+                  "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm24fjCIOs39p5plZ",
+                  "rule": "javascript:S8786",
+                  "severity": "MAJOR",
+                  "component": "Dancan254_nightshift-ledger:src/agents/verifier.mjs",
+                  "line": 53,
+                  "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm24fjCIOs39p5pla",
+                  "rule": "javascript:S7773",
+                  "severity": "MINOR",
+                  "component": "Dancan254_nightshift-ledger:src/agents/verifier.mjs",
+                  "line": 55,
+                  "message": "Prefer `Number.parseInt` over `parseInt`.",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm24fjCIOs39p5plb",
+                  "rule": "javascript:S4036",
+                  "severity": "MINOR",
+                  "component": "Dancan254_nightshift-ledger:src/agents/verifier.mjs",
+                  "line": 59,
+                  "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm255jCIOs39p5plm",
+                  "rule": "jssecurity:S8707",
+                  "severity": "MAJOR",
+                  "component": "Dancan254_nightshift-ledger:src/checkpoint.mjs",
+                  "line": 15,
+                  "message": "Path Traversal via faulty LLM-supplied CLI arguments",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm255jCIOs39p5pln",
+                  "rule": "jssecurity:S8707",
+                  "severity": "MAJOR",
+                  "component": "Dancan254_nightshift-ledger:src/checkpoint.mjs",
+                  "line": 17,
+                  "message": "Path Traversal via faulty LLM-supplied CLI arguments",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm255jCIOs39p5plk",
+                  "rule": "jssecurity:S8707",
+                  "severity": "MAJOR",
+                  "component": "Dancan254_nightshift-ledger:src/checkpoint.mjs",
+                  "line": 18,
+                  "message": "Path Traversal via faulty LLM-supplied CLI arguments",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm255jCIOs39p5pll",
+                  "rule": "jssecurity:S8707",
+                  "severity": "MAJOR",
+                  "component": "Dancan254_nightshift-ledger:src/checkpoint.mjs",
+                  "line": 29,
+                  "message": "Path Traversal via faulty LLM-supplied CLI arguments",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm258jCIOs39p5plo",
+                  "rule": "javascript:S7773",
+                  "severity": "MINOR",
+                  "component": "Dancan254_nightshift-ledger:src/index.mjs",
+                  "line": 44,
+                  "message": "Prefer `Number.parseFloat` over `parseFloat`.",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm251jCIOs39p5pld",
+                  "rule": "javascript:S4036",
+                  "severity": "MINOR",
+                  "component": "Dancan254_nightshift-ledger:src/pr/publish.mjs",
+                  "line": 57,
+                  "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm251jCIOs39p5ple",
+                  "rule": "javascript:S4036",
+                  "severity": "MINOR",
+                  "component": "Dancan254_nightshift-ledger:src/pr/publish.mjs",
+                  "line": 99,
+                  "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm251jCIOs39p5plf",
+                  "rule": "javascript:S4036",
+                  "severity": "MINOR",
+                  "component": "Dancan254_nightshift-ledger:src/pr/publish.mjs",
+                  "line": 126,
+                  "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm254jCIOs39p5plh",
+                  "rule": "jssecurity:S8707",
+                  "severity": "MAJOR",
+                  "component": "Dancan254_nightshift-ledger:src/runner.mjs",
+                  "line": 21,
+                  "message": "Path Traversal via faulty LLM-supplied CLI arguments",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm254jCIOs39p5pli",
+                  "rule": "jssecurity:S8707",
+                  "severity": "MAJOR",
+                  "component": "Dancan254_nightshift-ledger:src/runner.mjs",
+                  "line": 79,
+                  "message": "Path Traversal via faulty LLM-supplied CLI arguments",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm254jCIOs39p5plj",
+                  "rule": "jssecurity:S8707",
+                  "severity": "MAJOR",
+                  "component": "Dancan254_nightshift-ledger:src/runner.mjs",
+                  "line": 89,
+                  "message": "Path Traversal via faulty LLM-supplied CLI arguments",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm252jCIOs39p5plg",
+                  "rule": "javascript:S4036",
+                  "severity": "MINOR",
+                  "component": "Dancan254_nightshift-ledger:src/tirion/subagent.mjs",
+                  "line": 87,
+                  "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm26AjCIOs39p5plq",
+                  "rule": "jssecurity:S8707",
+                  "severity": "MAJOR",
+                  "component": "Dancan254_nightshift-ledger:test/helpers/crash-child.mjs",
+                  "line": 32,
+                  "message": "Path Traversal via faulty LLM-supplied CLI arguments",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                }
+              ],
+              "fetchedAt": "2026-12-17T02:22:34.791Z"
+            },
+            "metadata": {
+              "durationMs": 1331
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_6a4a08b8-83de-4114-a0ff-0c78e46c16d1",
+            "name": "scout_step",
+            "ok": true,
+            "content": {
+              "runId": "ns-1797474153444-1",
+              "issues": [],
+              "skipped": [
+                {
+                  "key": "AaKBm259jCIOs39p5plp",
+                  "rule": "githubactions:S6505",
+                  "severity": "MAJOR",
+                  "component": "Dancan254_nightshift-ledger:.github/workflows/test.yml",
+                  "line": 24,
+                  "message": "Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation.",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm25zjCIOs39p5plc",
+                  "rule": "javascript:S4036",
+                  "severity": "MINOR",
+                  "component": "Dancan254_nightshift-ledger:src/agents/repair.mjs",
+                  "line": 66,
+                  "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm24fjCIOs39p5plX",
+                  "rule": "javascript:S4036",
+                  "severity": "MINOR",
+                  "component": "Dancan254_nightshift-ledger:src/agents/verifier.mjs",
+                  "line": 25,
+                  "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm24fjCIOs39p5plY",
+                  "rule": "javascript:S4036",
+                  "severity": "MINOR",
+                  "component": "Dancan254_nightshift-ledger:src/agents/verifier.mjs",
+                  "line": 46,
+                  "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm24fjCIOs39p5plZ",
+                  "rule": "javascript:S8786",
+                  "severity": "MAJOR",
+                  "component": "Dancan254_nightshift-ledger:src/agents/verifier.mjs",
+                  "line": 53,
+                  "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm24fjCIOs39p5pla",
+                  "rule": "javascript:S7773",
+                  "severity": "MINOR",
+                  "component": "Dancan254_nightshift-ledger:src/agents/verifier.mjs",
+                  "line": 55,
+                  "message": "Prefer `Number.parseInt` over `parseInt`.",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm24fjCIOs39p5plb",
+                  "rule": "javascript:S4036",
+                  "severity": "MINOR",
+                  "component": "Dancan254_nightshift-ledger:src/agents/verifier.mjs",
+                  "line": 59,
+                  "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm255jCIOs39p5plm",
+                  "rule": "jssecurity:S8707",
+                  "severity": "MAJOR",
+                  "component": "Dancan254_nightshift-ledger:src/checkpoint.mjs",
+                  "line": 15,
+                  "message": "Path Traversal via faulty LLM-supplied CLI arguments",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm255jCIOs39p5pln",
+                  "rule": "jssecurity:S8707",
+                  "severity": "MAJOR",
+                  "component": "Dancan254_nightshift-ledger:src/checkpoint.mjs",
+                  "line": 17,
+                  "message": "Path Traversal via faulty LLM-supplied CLI arguments",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm255jCIOs39p5plk",
+                  "rule": "jssecurity:S8707",
+                  "severity": "MAJOR",
+                  "component": "Dancan254_nightshift-ledger:src/checkpoint.mjs",
+                  "line": 18,
+                  "message": "Path Traversal via faulty LLM-supplied CLI arguments",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm255jCIOs39p5pll",
+                  "rule": "jssecurity:S8707",
+                  "severity": "MAJOR",
+                  "component": "Dancan254_nightshift-ledger:src/checkpoint.mjs",
+                  "line": 29,
+                  "message": "Path Traversal via faulty LLM-supplied CLI arguments",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm258jCIOs39p5plo",
+                  "rule": "javascript:S7773",
+                  "severity": "MINOR",
+                  "component": "Dancan254_nightshift-ledger:src/index.mjs",
+                  "line": 44,
+                  "message": "Prefer `Number.parseFloat` over `parseFloat`.",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm251jCIOs39p5pld",
+                  "rule": "javascript:S4036",
+                  "severity": "MINOR",
+                  "component": "Dancan254_nightshift-ledger:src/pr/publish.mjs",
+                  "line": 57,
+                  "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm251jCIOs39p5ple",
+                  "rule": "javascript:S4036",
+                  "severity": "MINOR",
+                  "component": "Dancan254_nightshift-ledger:src/pr/publish.mjs",
+                  "line": 99,
+                  "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm251jCIOs39p5plf",
+                  "rule": "javascript:S4036",
+                  "severity": "MINOR",
+                  "component": "Dancan254_nightshift-ledger:src/pr/publish.mjs",
+                  "line": 126,
+                  "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm254jCIOs39p5plh",
+                  "rule": "jssecurity:S8707",
+                  "severity": "MAJOR",
+                  "component": "Dancan254_nightshift-ledger:src/runner.mjs",
+                  "line": 21,
+                  "message": "Path Traversal via faulty LLM-supplied CLI arguments",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm254jCIOs39p5pli",
+                  "rule": "jssecurity:S8707",
+                  "severity": "MAJOR",
+                  "component": "Dancan254_nightshift-ledger:src/runner.mjs",
+                  "line": 79,
+                  "message": "Path Traversal via faulty LLM-supplied CLI arguments",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm254jCIOs39p5plj",
+                  "rule": "jssecurity:S8707",
+                  "severity": "MAJOR",
+                  "component": "Dancan254_nightshift-ledger:src/runner.mjs",
+                  "line": 89,
+                  "message": "Path Traversal via faulty LLM-supplied CLI arguments",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm252jCIOs39p5plg",
+                  "rule": "javascript:S4036",
+                  "severity": "MINOR",
+                  "component": "Dancan254_nightshift-ledger:src/tirion/subagent.mjs",
+                  "line": 87,
+                  "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm26AjCIOs39p5plq",
+                  "rule": "jssecurity:S8707",
+                  "severity": "MAJOR",
+                  "component": "Dancan254_nightshift-ledger:test/helpers/crash-child.mjs",
+                  "line": 32,
+                  "message": "Path Traversal via faulty LLM-supplied CLI arguments",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                }
+              ],
+              "fetchedAt": "2026-12-17T02:22:34.791Z"
+            },
+            "metadata": {
+              "durationMs": 1331
+            }
+          }
+        },
+        {
+          "nodeId": "scout_agent",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-17T02:22:34.794Z",
+          "endedAt": "2026-12-17T02:22:51.763Z",
+          "input": {
+            "id": "tool_call_6a4a08b8-83de-4114-a0ff-0c78e46c16d1",
+            "name": "scout_step",
+            "ok": true,
+            "content": {
+              "runId": "ns-1797474153444-1",
+              "issues": [],
+              "skipped": [
+                {
+                  "key": "AaKBm259jCIOs39p5plp",
+                  "rule": "githubactions:S6505",
+                  "severity": "MAJOR",
+                  "component": "Dancan254_nightshift-ledger:.github/workflows/test.yml",
+                  "line": 24,
+                  "message": "Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation.",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm25zjCIOs39p5plc",
+                  "rule": "javascript:S4036",
+                  "severity": "MINOR",
+                  "component": "Dancan254_nightshift-ledger:src/agents/repair.mjs",
+                  "line": 66,
+                  "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm24fjCIOs39p5plX",
+                  "rule": "javascript:S4036",
+                  "severity": "MINOR",
+                  "component": "Dancan254_nightshift-ledger:src/agents/verifier.mjs",
+                  "line": 25,
+                  "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm24fjCIOs39p5plY",
+                  "rule": "javascript:S4036",
+                  "severity": "MINOR",
+                  "component": "Dancan254_nightshift-ledger:src/agents/verifier.mjs",
+                  "line": 46,
+                  "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm24fjCIOs39p5plZ",
+                  "rule": "javascript:S8786",
+                  "severity": "MAJOR",
+                  "component": "Dancan254_nightshift-ledger:src/agents/verifier.mjs",
+                  "line": 53,
+                  "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm24fjCIOs39p5pla",
+                  "rule": "javascript:S7773",
+                  "severity": "MINOR",
+                  "component": "Dancan254_nightshift-ledger:src/agents/verifier.mjs",
+                  "line": 55,
+                  "message": "Prefer `Number.parseInt` over `parseInt`.",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm24fjCIOs39p5plb",
+                  "rule": "javascript:S4036",
+                  "severity": "MINOR",
+                  "component": "Dancan254_nightshift-ledger:src/agents/verifier.mjs",
+                  "line": 59,
+                  "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm255jCIOs39p5plm",
+                  "rule": "jssecurity:S8707",
+                  "severity": "MAJOR",
+                  "component": "Dancan254_nightshift-ledger:src/checkpoint.mjs",
+                  "line": 15,
+                  "message": "Path Traversal via faulty LLM-supplied CLI arguments",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm255jCIOs39p5pln",
+                  "rule": "jssecurity:S8707",
+                  "severity": "MAJOR",
+                  "component": "Dancan254_nightshift-ledger:src/checkpoint.mjs",
+                  "line": 17,
+                  "message": "Path Traversal via faulty LLM-supplied CLI arguments",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm255jCIOs39p5plk",
+                  "rule": "jssecurity:S8707",
+                  "severity": "MAJOR",
+                  "component": "Dancan254_nightshift-ledger:src/checkpoint.mjs",
+                  "line": 18,
+                  "message": "Path Traversal via faulty LLM-supplied CLI arguments",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm255jCIOs39p5pll",
+                  "rule": "jssecurity:S8707",
+                  "severity": "MAJOR",
+                  "component": "Dancan254_nightshift-ledger:src/checkpoint.mjs",
+                  "line": 29,
+                  "message": "Path Traversal via faulty LLM-supplied CLI arguments",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm258jCIOs39p5plo",
+                  "rule": "javascript:S7773",
+                  "severity": "MINOR",
+                  "component": "Dancan254_nightshift-ledger:src/index.mjs",
+                  "line": 44,
+                  "message": "Prefer `Number.parseFloat` over `parseFloat`.",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm251jCIOs39p5pld",
+                  "rule": "javascript:S4036",
+                  "severity": "MINOR",
+                  "component": "Dancan254_nightshift-ledger:src/pr/publish.mjs",
+                  "line": 57,
+                  "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm251jCIOs39p5ple",
+                  "rule": "javascript:S4036",
+                  "severity": "MINOR",
+                  "component": "Dancan254_nightshift-ledger:src/pr/publish.mjs",
+                  "line": 99,
+                  "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm251jCIOs39p5plf",
+                  "rule": "javascript:S4036",
+                  "severity": "MINOR",
+                  "component": "Dancan254_nightshift-ledger:src/pr/publish.mjs",
+                  "line": 126,
+                  "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm254jCIOs39p5plh",
+                  "rule": "jssecurity:S8707",
+                  "severity": "MAJOR",
+                  "component": "Dancan254_nightshift-ledger:src/runner.mjs",
+                  "line": 21,
+                  "message": "Path Traversal via faulty LLM-supplied CLI arguments",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm254jCIOs39p5pli",
+                  "rule": "jssecurity:S8707",
+                  "severity": "MAJOR",
+                  "component": "Dancan254_nightshift-ledger:src/runner.mjs",
+                  "line": 79,
+                  "message": "Path Traversal via faulty LLM-supplied CLI arguments",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm254jCIOs39p5plj",
+                  "rule": "jssecurity:S8707",
+                  "severity": "MAJOR",
+                  "component": "Dancan254_nightshift-ledger:src/runner.mjs",
+                  "line": 89,
+                  "message": "Path Traversal via faulty LLM-supplied CLI arguments",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm252jCIOs39p5plg",
+                  "rule": "javascript:S4036",
+                  "severity": "MINOR",
+                  "component": "Dancan254_nightshift-ledger:src/tirion/subagent.mjs",
+                  "line": 87,
+                  "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                },
+                {
+                  "key": "AaKBm26AjCIOs39p5plq",
+                  "rule": "jssecurity:S8707",
+                  "severity": "MAJOR",
+                  "component": "Dancan254_nightshift-ledger:test/helpers/crash-child.mjs",
+                  "line": 32,
+                  "message": "Path Traversal via faulty LLM-supplied CLI arguments",
+                  "status": "OPEN",
+                  "_fixture": false,
+                  "disposition": "SKIPPED"
+                }
+              ],
+              "fetchedAt": "2026-12-17T02:22:34.791Z"
+            },
+            "metadata": {
+              "durationMs": 1331
+            }
+          },
+          "output": {
+            "id": "run_e2ed8458-c733-4e18-8226-d079a3de9927",
+            "agentId": "nightshift-scout-agent",
+            "sessionId": "session_fd8149cb-4f68-45da-9798-7c19f6da4fe5",
+            "traceId": "trace_6ae5c552-c522-46f9-a4ee-53dc98d23836",
+            "content": "No actionable issues found. Twenty findings were skipped across nine files: `.github/workflows/test.yml`, `src/agents/repair.mjs`, `src/agents/verifier.mjs`, `src/checkpoint.mjs`, `src/index.mjs`, `src/pr/publish.mjs`, `src/runner.mjs`, `src/tirion/subagent.mjs`, and `test/helpers/crash-child.mjs`. The skipped findings comprise `githubactions:S6505` (1), `javascript:S4036` (8), `javascript:S8786` (1), `javascript:S7773` (2), and `jssecurity:S8707` (8). Results were fetched at `2026-12-17T02:22:34.791Z`.",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_e2ed8458-c733-4e18-8226-d079a3de9927",
+          "runtimeTraceId": "trace_6ae5c552-c522-46f9-a4ee-53dc98d23836"
+        },
+        {
+          "nodeId": "repair",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-17T02:22:51.764Z",
+          "endedAt": "2026-12-17T02:22:51.784Z",
+          "input": {
+            "id": "run_e2ed8458-c733-4e18-8226-d079a3de9927",
+            "agentId": "nightshift-scout-agent",
+            "sessionId": "session_fd8149cb-4f68-45da-9798-7c19f6da4fe5",
+            "traceId": "trace_6ae5c552-c522-46f9-a4ee-53dc98d23836",
+            "content": "No actionable issues found. Twenty findings were skipped across nine files: `.github/workflows/test.yml`, `src/agents/repair.mjs`, `src/agents/verifier.mjs`, `src/checkpoint.mjs`, `src/index.mjs`, `src/pr/publish.mjs`, `src/runner.mjs`, `src/tirion/subagent.mjs`, and `test/helpers/crash-child.mjs`. The skipped findings comprise `githubactions:S6505` (1), `javascript:S4036` (8), `javascript:S8786` (1), `javascript:S7773` (2), and `jssecurity:S8707` (8). Results were fetched at `2026-12-17T02:22:34.791Z`.",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "output": {
+            "id": "tool_call_670664da-3573-44d1-9904-d54ba41b4a79",
+            "name": "repair_step",
+            "ok": true,
+            "content": {
+              "receipts": []
+            },
+            "metadata": {
+              "durationMs": 20
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_670664da-3573-44d1-9904-d54ba41b4a79",
+            "name": "repair_step",
+            "ok": true,
+            "content": {
+              "receipts": []
+            },
+            "metadata": {
+              "durationMs": 20
+            }
+          }
+        },
+        {
+          "nodeId": "repair_agent",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-17T02:22:51.785Z",
+          "endedAt": "2026-12-17T02:22:57.870Z",
+          "input": {
+            "id": "tool_call_670664da-3573-44d1-9904-d54ba41b4a79",
+            "name": "repair_step",
+            "ok": true,
+            "content": {
+              "receipts": []
+            },
+            "metadata": {
+              "durationMs": 20
+            }
+          },
+          "output": {
+            "id": "run_a471d526-7873-4012-8996-d828daabfd50",
+            "agentId": "nightshift-repair-agent",
+            "sessionId": "session_39785fa1-d40f-4e70-a2df-5ccd7cdc6853",
+            "traceId": "trace_fa1a79d2-db45-45fc-bf57-27552658f6ac",
+            "content": "No repairs were attempted.",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_a471d526-7873-4012-8996-d828daabfd50",
+          "runtimeTraceId": "trace_fa1a79d2-db45-45fc-bf57-27552658f6ac"
+        },
+        {
+          "nodeId": "verify",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-17T02:22:57.871Z",
+          "endedAt": "2026-12-17T02:22:59.029Z",
+          "input": {
+            "id": "run_a471d526-7873-4012-8996-d828daabfd50",
+            "agentId": "nightshift-repair-agent",
+            "sessionId": "session_39785fa1-d40f-4e70-a2df-5ccd7cdc6853",
+            "traceId": "trace_fa1a79d2-db45-45fc-bf57-27552658f6ac",
+            "content": "No repairs were attempted.",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "output": {
+            "id": "tool_call_c0240267-9b2f-4795-8030-05651fc5bbf4",
+            "name": "verify_step",
+            "ok": true,
+            "content": {
+              "runId": "ns-1797474153444-1",
+              "verifications": [],
+              "gateStatus": "NONE",
+              "gateConditions": [],
+              "gatePass": false,
+              "overallPassed": false,
+              "verifiedAt": "2026-12-17T02:22:59.029Z"
+            },
+            "metadata": {
+              "durationMs": 1157
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_c0240267-9b2f-4795-8030-05651fc5bbf4",
+            "name": "verify_step",
+            "ok": true,
+            "content": {
+              "runId": "ns-1797474153444-1",
+              "verifications": [],
+              "gateStatus": "NONE",
+              "gateConditions": [],
+              "gatePass": false,
+              "overallPassed": false,
+              "verifiedAt": "2026-12-17T02:22:59.029Z"
+            },
+            "metadata": {
+              "durationMs": 1157
+            }
+          }
+        },
+        {
+          "nodeId": "verifier_agent",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 6,
+          "startedAt": "2026-12-17T02:22:59.033Z",
+          "endedAt": "2026-12-17T02:23:09.129Z",
+          "input": {
+            "id": "tool_call_c0240267-9b2f-4795-8030-05651fc5bbf4",
+            "name": "verify_step",
+            "ok": true,
+            "content": {
+              "runId": "ns-1797474153444-1",
+              "verifications": [],
+              "gateStatus": "NONE",
+              "gateConditions": [],
+              "gatePass": false,
+              "overallPassed": false,
+              "verifiedAt": "2026-12-17T02:22:59.029Z"
+            },
+            "metadata": {
+              "durationMs": 1157
+            }
+          },
+          "output": {
+            "id": "run_c9e108a0-2c21-4c53-ac1c-2909559257fa",
+            "agentId": "nightshift-verifier-agent",
+            "sessionId": "session_0cb68925-b8b0-478c-93ee-96608322f1fa",
+            "traceId": "trace_6090fb9d-4938-4382-b2aa-fe98d6e12453",
+            "content": "No verifications were performed. gateStatus is NONE. overallPassed is false.",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_c9e108a0-2c21-4c53-ac1c-2909559257fa",
+          "runtimeTraceId": "trace_6090fb9d-4938-4382-b2aa-fe98d6e12453"
+        },
+        {
+          "nodeId": "reporter_agent",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 7,
+          "startedAt": "2026-12-17T02:23:09.131Z",
+          "endedAt": "2026-12-17T02:23:18.165Z",
+          "input": {
+            "id": "run_c9e108a0-2c21-4c53-ac1c-2909559257fa",
+            "agentId": "nightshift-verifier-agent",
+            "sessionId": "session_0cb68925-b8b0-478c-93ee-96608322f1fa",
+            "traceId": "trace_6090fb9d-4938-4382-b2aa-fe98d6e12453",
+            "content": "No verifications were performed. gateStatus is NONE. overallPassed is false.",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "output": {
+            "id": "run_7f90951b-7842-49a1-925b-1fd6a15211d0",
+            "agentId": "nightshift-reporter-agent",
+            "sessionId": "session_d09a9037-4227-4c3f-941b-5adc47168dc9",
+            "traceId": "trace_a0ae6672-b124-4f52-b167-1e3fafb402c3",
+            "content": "No verifications were performed during this run. `gateStatus` is `NONE`, and `overallPassed` is `false`. Day-shift, the codebase is yours. 🤝",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_7f90951b-7842-49a1-925b-1fd6a15211d0",
+          "runtimeTraceId": "trace_a0ae6672-b124-4f52-b167-1e3fafb402c3"
+        },
+        {
+          "nodeId": "report",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 8,
+          "startedAt": "2026-12-17T02:23:18.166Z",
+          "endedAt": "2026-12-17T02:23:18.168Z",
+          "input": {
+            "id": "run_7f90951b-7842-49a1-925b-1fd6a15211d0",
+            "agentId": "nightshift-reporter-agent",
+            "sessionId": "session_d09a9037-4227-4c3f-941b-5adc47168dc9",
+            "traceId": "trace_a0ae6672-b124-4f52-b167-1e3fafb402c3",
+            "content": "No verifications were performed during this run. `gateStatus` is `NONE`, and `overallPassed` is `false`. Day-shift, the codebase is yours. 🤝",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "output": {
+            "id": "tool_call_19102e8e-b5f6-4143-a1f1-371571355162",
+            "name": "report_step",
+            "ok": true,
+            "content": {
+              "runId": "ns-1797474153444-1",
+              "reportPaths": [
+                "runs/ns-1797474153444-1/report.md",
+                "runs/ns-1797474153444-1/report.html",
+                "runs/ns-1797474153444-1/evidence.json"
+              ],
+              "outDir": "runs/ns-1797474153444-1",
+              "summary": "NightShift run ns-1797474153444-1: 0 issues found, 0 repairs attempted, 0 succeeded. SonarQube gate: NONE.",
+              "endedAt": "2026-12-17T02:23:18.167Z"
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_19102e8e-b5f6-4143-a1f1-371571355162",
+            "name": "report_step",
+            "ok": true,
+            "content": {
+              "runId": "ns-1797474153444-1",
+              "reportPaths": [
+                "runs/ns-1797474153444-1/report.md",
+                "runs/ns-1797474153444-1/report.html",
+                "runs/ns-1797474153444-1/evidence.json"
+              ],
+              "outDir": "runs/ns-1797474153444-1",
+              "summary": "NightShift run ns-1797474153444-1: 0 issues found, 0 repairs attempted, 0 succeeded. SonarQube gate: NONE.",
+              "endedAt": "2026-12-17T02:23:18.167Z"
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          }
+        },
+        {
+          "nodeId": "publish",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 9,
+          "startedAt": "2026-12-17T02:23:18.174Z",
+          "endedAt": "2026-12-17T02:23:18.175Z",
+          "input": {
+            "id": "tool_call_19102e8e-b5f6-4143-a1f1-371571355162",
+            "name": "report_step",
+            "ok": true,
+            "content": {
+              "runId": "ns-1797474153444-1",
+              "reportPaths": [
+                "runs/ns-1797474153444-1/report.md",
+                "runs/ns-1797474153444-1/report.html",
+                "runs/ns-1797474153444-1/evidence.json"
+              ],
+              "outDir": "runs/ns-1797474153444-1",
+              "summary": "NightShift run ns-1797474153444-1: 0 issues found, 0 repairs attempted, 0 succeeded. SonarQube gate: NONE.",
+              "endedAt": "2026-12-17T02:23:18.167Z"
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          },
+          "output": {
+            "id": "tool_call_f01d4bf5-d53c-4e89-81a2-b2fee9cf2196",
+            "name": "publish_step",
+            "ok": true,
+            "content": {
+              "prLinks": [],
+              "skipped": true,
+              "reason": "NIGHTSHIFT_PUBLISH not set"
+            },
+            "metadata": {
+              "durationMs": 0
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_f01d4bf5-d53c-4e89-81a2-b2fee9cf2196",
+            "name": "publish_step",
+            "ok": true,
+            "content": {
+              "prLinks": [],
+              "skipped": true,
+              "reason": "NIGHTSHIFT_PUBLISH not set"
+            },
+            "metadata": {
+              "durationMs": 0
+            }
+          }
+        },
+        {
+          "nodeId": "done",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 10,
+          "startedAt": "2026-12-17T02:23:18.176Z",
+          "endedAt": "2026-12-17T02:23:18.176Z",
+          "input": {
+            "runId": "ns-1797474153444-1",
+            "reportPaths": [
+              "runs/ns-1797474153444-1/report.md",
+              "runs/ns-1797474153444-1/report.html",
+              "runs/ns-1797474153444-1/evidence.json"
+            ],
+            "outDir": "runs/ns-1797474153444-1",
+            "summary": "NightShift run ns-1797474153444-1: 0 issues found, 0 repairs attempted, 0 succeeded. SonarQube gate: NONE.",
+            "endedAt": "2026-12-17T02:23:18.167Z"
+          },
+          "output": {
+            "runId": "ns-1797474153444-1",
+            "reportPaths": [
+              "runs/ns-1797474153444-1/report.md",
+              "runs/ns-1797474153444-1/report.html",
+              "runs/ns-1797474153444-1/evidence.json"
+            ],
+            "outDir": "runs/ns-1797474153444-1",
+            "summary": "NightShift run ns-1797474153444-1: 0 issues found, 0 repairs attempted, 0 succeeded. SonarQube gate: NONE.",
+            "endedAt": "2026-12-17T02:23:18.167Z"
+          }
+        }
+      ]
+    },
+    "graphFingerprint": "b14e747055a670faeeada86bba39869c0fbcdb1104012d103dbc9d936f75b355"
+  }
+}

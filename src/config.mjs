@@ -2,17 +2,17 @@
  * src/config.mjs — environment-based configuration loader.
  * Never logs token values; callers should treat returned config as opaque.
  *
- * Default model: claude-code:sonnet — uses the machine's signed-in `claude` CLI.
+ * Default model: kimi-code:default — uses the machine's signed-in `kimi` CLI.
  * This model is for agent narration only (no tool calls).
  * Local alternative: ollama:gemma3:latest via Ollama (set OMEGA_LIVE_BASE_URL=http://localhost:11434/v1).
  * Override with NIGHTSHIFT_MODEL env var.
  */
 export function loadConfig() {
   return {
-    // Model: "claude-code:sonnet" uses the machine's signed-in `claude` CLI (narration only, no tools)
+    // Model: Kimi Code by default; Claude Code and Ollama are supported alternatives.
     // Override with NIGHTSHIFT_MODEL env var.
     // Local alternative: NIGHTSHIFT_MODEL=ollama:gemma3:latest with OMEGA_LIVE_BASE_URL=http://localhost:11434/v1
-    model:          process.env.NIGHTSHIFT_MODEL         ?? "claude-code:sonnet",
+    model:          process.env.NIGHTSHIFT_MODEL         ?? "kimi-code:default",
     publish:        process.env.NIGHTSHIFT_PUBLISH       === "true",
     pollIntervalMs: Number(process.env.NIGHTSHIFT_POLL_INTERVAL ?? 300) * 1000,
 

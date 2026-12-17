@@ -8,6 +8,7 @@ import { tool } from "@future-agi/omega-core";
 import { loadConfig } from "../config.mjs";
 import { journalAppend, journalHas, journalGet } from "../journal.mjs";
 import { join } from "node:path";
+import { childEnv, resolveExecutable } from "../process.mjs";
 
 /**
  * Omega tool definition for the Publish step.
@@ -53,12 +54,70 @@ export async function runPublish({ runId, receipts, verifierResult, reportPaths 
       if (cached) { prLinks.push(cached); continue; }
     }
 
+    // Stage only the verified changed files (argument-array — never shell string interpolation)
+    const addResult = spawnSync(resolveExecutable("git"), ["add", "--", ...receipt.changedFiles], {
+      cwd: receipt.worktreePath,
+      encoding: "utf8",
+      timeout: 10_000,
+    });
+    if (addResult.status !== 0) {
+      journalAppend(journalPath, {
+        idempotencyKey: ikey,
+        kind: "pr_add_failed",
+        issueKey: receipt.issueKey,
+        stderr: addResult.stderr?.slice(0, 1024),
+        reason: "git add failed",
+      });
+      continue;
+    }
+
+    // Refuse if no staged diff (nothing to commit — no-change publication rejected)
+    const stagedStat = spawnSync(resolveExecutable("git"), ["diff", "--cached", "--stat"], {
+      cwd: receipt.worktreePath,
+      encoding: "utf8",
+      timeout: 10_000,
+    });
+    if (!stagedStat.stdout?.trim()) {
+      journalAppend(journalPath, {
+        idempotencyKey: ikey,
+        kind: "pr_no_staged_diff",
+        issueKey: receipt.issueKey,
+        reason: "no staged diff after git add — nothing to push",
+      });
+      continue;
+    }
+
+    // Bounded conventional commit in the isolated worktree
+    const commitTitle = `fix(nightshift): ${receipt.rule}`.slice(0, 72);
+    const commitResult = spawnSync(resolveExecutable("git"), ["commit", "-m", commitTitle], {
+      cwd: receipt.worktreePath,
+      encoding: "utf8",
+      timeout: 30_000,
+      env: {
+        ...childEnv(),
+        GIT_AUTHOR_NAME:     process.env.GIT_AUTHOR_NAME     ?? "NightShift Ledger",
+        GIT_AUTHOR_EMAIL:    process.env.GIT_AUTHOR_EMAIL    ?? "nightshift@automated.local",
+        GIT_COMMITTER_NAME:  process.env.GIT_COMMITTER_NAME  ?? "NightShift Ledger",
+        GIT_COMMITTER_EMAIL: process.env.GIT_COMMITTER_EMAIL ?? "nightshift@automated.local",
+      },
+    });
+    if (commitResult.status !== 0) {
+      journalAppend(journalPath, {
+        idempotencyKey: ikey,
+        kind: "pr_commit_failed",
+        issueKey: receipt.issueKey,
+        stderr: commitResult.stderr?.slice(0, 1024),
+        reason: "git commit failed",
+      });
+      continue;
+    }
+
     // Push the branch
-    const pushResult = spawnSync("git", ["push", "origin", receipt.branchName], {
+    const pushResult = spawnSync(resolveExecutable("git"), ["push", "origin", receipt.branchName], {
       cwd: receipt.worktreePath,
       encoding: "utf8",
       timeout: 60_000,
-      env: { ...process.env },
+      env: childEnv(),
     });
 
     if (pushResult.status !== 0) {
@@ -96,10 +155,10 @@ export async function runPublish({ runId, receipts, verifierResult, reportPaths 
 
 /** Use `gh` to look up an existing PR by branch name. Returns URL or null. */
 function findExistingPr(branchName) {
-  const r = spawnSync("gh", ["pr", "view", branchName, "--json", "url", "--jq", ".url"], {
+  const r = spawnSync(resolveExecutable("gh"), ["pr", "view", branchName, "--json", "url", "--jq", ".url"], {
     encoding: "utf8",
     timeout: 30_000,
-    env: { ...process.env },
+    env: childEnv(),
   });
   const url = r.stdout?.trim();
   return url && url.startsWith("http") ? url : null;
@@ -123,7 +182,7 @@ function createPr(receipt) {
     `> Quality gate and tests verified before publication.`,
   ].join("\n");
 
-  const r = spawnSync("gh", ["pr", "create",
+  const r = spawnSync(resolveExecutable("gh"), ["pr", "create",
     "--title", title,
     "--body", body,
     "--head", receipt.branchName,
@@ -132,7 +191,7 @@ function createPr(receipt) {
     cwd: receipt.worktreePath,
     encoding: "utf8",
     timeout: 60_000,
-    env: { ...process.env },
+    env: childEnv(),
   });
 
   const url = r.stdout?.trim();

@@ -1,0 +1,167 @@
+{
+  "capturedAt": "2026-12-17T01:51:37Z",
+  "project": "Dancan254_nightshift-ledger",
+  "total": 20,
+  "issues": [
+    {
+      "key": "AaKBm259jCIOs39p5plp",
+      "rule": "githubactions:S6505",
+      "severity": "MAJOR",
+      "component": "Dancan254_nightshift-ledger:.github/workflows/test.yml",
+      "line": 24,
+      "message": "Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation."
+    },
+    {
+      "key": "AaKBm25zjCIOs39p5plc",
+      "rule": "javascript:S4036",
+      "severity": "MINOR",
+      "component": "Dancan254_nightshift-ledger:src/agents/repair.mjs",
+      "line": 66,
+      "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories."
+    },
+    {
+      "key": "AaKBm24fjCIOs39p5plX",
+      "rule": "javascript:S4036",
+      "severity": "MINOR",
+      "component": "Dancan254_nightshift-ledger:src/agents/verifier.mjs",
+      "line": 25,
+      "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories."
+    },
+    {
+      "key": "AaKBm24fjCIOs39p5plY",
+      "rule": "javascript:S4036",
+      "severity": "MINOR",
+      "component": "Dancan254_nightshift-ledger:src/agents/verifier.mjs",
+      "line": 46,
+      "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories."
+    },
+    {
+      "key": "AaKBm24fjCIOs39p5plZ",
+      "rule": "javascript:S8786",
+      "severity": "MAJOR",
+      "component": "Dancan254_nightshift-ledger:src/agents/verifier.mjs",
+      "line": 53,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking."
+    },
+    {
+      "key": "AaKBm24fjCIOs39p5pla",
+      "rule": "javascript:S7773",
+      "severity": "MINOR",
+      "component": "Dancan254_nightshift-ledger:src/agents/verifier.mjs",
+      "line": 55,
+      "message": "Prefer `Number.parseInt` over `parseInt`."
+    },
+    {
+      "key": "AaKBm24fjCIOs39p5plb",
+      "rule": "javascript:S4036",
+      "severity": "MINOR",
+      "component": "Dancan254_nightshift-ledger:src/agents/verifier.mjs",
+      "line": 59,
+      "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories."
+    },
+    {
+      "key": "AaKBm255jCIOs39p5plm",
+      "rule": "jssecurity:S8707",
+      "severity": "MAJOR",
+      "component": "Dancan254_nightshift-ledger:src/checkpoint.mjs",
+      "line": 15,
+      "message": "Path Traversal via faulty LLM-supplied CLI arguments"
+    },
+    {
+      "key": "AaKBm255jCIOs39p5pln",
+      "rule": "jssecurity:S8707",
+      "severity": "MAJOR",
+      "component": "Dancan254_nightshift-ledger:src/checkpoint.mjs",
+      "line": 17,
+      "message": "Path Traversal via faulty LLM-supplied CLI arguments"
+    },
+    {
+      "key": "AaKBm255jCIOs39p5plk",
+      "rule": "jssecurity:S8707",
+      "severity": "MAJOR",
+      "component": "Dancan254_nightshift-ledger:src/checkpoint.mjs",
+      "line": 18,
+      "message": "Path Traversal via faulty LLM-supplied CLI arguments"
+    },
+    {
+      "key": "AaKBm255jCIOs39p5pll",
+      "rule": "jssecurity:S8707",
+      "severity": "MAJOR",
+      "component": "Dancan254_nightshift-ledger:src/checkpoint.mjs",
+      "line": 29,
+      "message": "Path Traversal via faulty LLM-supplied CLI arguments"
+    },
+    {
+      "key": "AaKBm258jCIOs39p5plo",
+      "rule": "javascript:S7773",
+      "severity": "MINOR",
+      "component": "Dancan254_nightshift-ledger:src/index.mjs",
+      "line": 44,
+      "message": "Prefer `Number.parseFloat` over `parseFloat`."
+    },
+    {
+      "key": "AaKBm251jCIOs39p5pld",
+      "rule": "javascript:S4036",
+      "severity": "MINOR",
+      "component": "Dancan254_nightshift-ledger:src/pr/publish.mjs",
+      "line": 57,
+      "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories."
+    },
+    {
+      "key": "AaKBm251jCIOs39p5ple",
+      "rule": "javascript:S4036",
+      "severity": "MINOR",
+      "component": "Dancan254_nightshift-ledger:src/pr/publish.mjs",
+      "line": 99,
+      "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories."
+    },
+    {
+      "key": "AaKBm251jCIOs39p5plf",
+      "rule": "javascript:S4036",
+      "severity": "MINOR",
+      "component": "Dancan254_nightshift-ledger:src/pr/publish.mjs",
+      "line": 126,
+      "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories."
+    },
+    {
+      "key": "AaKBm254jCIOs39p5plh",
+      "rule": "jssecurity:S8707",
+      "severity": "MAJOR",
+      "component": "Dancan254_nightshift-ledger:src/runner.mjs",
+      "line": 21,
+      "message": "Path Traversal via faulty LLM-supplied CLI arguments"
+    },
+    {
+      "key": "AaKBm254jCIOs39p5pli",
+      "rule": "jssecurity:S8707",
+      "severity": "MAJOR",
+      "component": "Dancan254_nightshift-ledger:src/runner.mjs",
+      "line": 79,
+      "message": "Path Traversal via faulty LLM-supplied CLI arguments"
+    },
+    {
+      "key": "AaKBm254jCIOs39p5plj",
+      "rule": "jssecurity:S8707",
+      "severity": "MAJOR",
+      "component": "Dancan254_nightshift-ledger:src/runner.mjs",
+      "line": 89,
+      "message": "Path Traversal via faulty LLM-supplied CLI arguments"
+    },
+    {
+      "key": "AaKBm252jCIOs39p5plg",
+      "rule": "javascript:S4036",
+      "severity": "MINOR",
+      "component": "Dancan254_nightshift-ledger:src/tirion/subagent.mjs",
+      "line": 87,
+      "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories."
+    },
+    {
+      "key": "AaKBm26AjCIOs39p5plq",
+      "rule": "jssecurity:S8707",
+      "severity": "MAJOR",
+      "component": "Dancan254_nightshift-ledger:test/helpers/crash-child.mjs",
+      "line": 32,
+      "message": "Path Traversal via faulty LLM-supplied CLI arguments"
+    }
+  ]
+}

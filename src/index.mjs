@@ -25,6 +25,7 @@ import { createNarrationModel } from "./models/claude-code.mjs";
 import { buildRuntime } from "./workflow.mjs";
 import { createRunner, runOrResume, validateResumeTarget } from "./runner.mjs";
 import { generateReport } from "./agents/reporter.mjs";
+import { resolveRunDirectory } from "./run-paths.mjs";
 
 // ── CLI argument parsing ──────────────────────────────────────────────────────
 
@@ -41,7 +42,7 @@ function hasFlag(name) {
 
 function parseDuration(str) {
   if (!str) return 0;
-  const num = parseFloat(str);
+  const num = Number.parseFloat(str);
   if (str.endsWith("h")) return num * 3_600_000;
   if (str.endsWith("m")) return num * 60_000;
   return num * 1_000;
@@ -74,7 +75,7 @@ function shiftLog_write(level, msg) {
 // ── --resume mode ─────────────────────────────────────────────────────────────
 
 if (resumeArg) {
-  const runDir = join(runsDir, resumeArg);
+  const runDir = resolveRunDirectory(runsDir, resumeArg);
 
   let savedInput, checkpoint;
   try {
@@ -146,7 +147,7 @@ const cycleRunIds = [];
 while (Date.now() < deadline && !stopping) {
   cycleNumber++;
   const runId  = `ns-${Date.now()}-${cycleNumber}`;
-  const runDir = join(runsDir, runId);
+  const runDir = resolveRunDirectory(runsDir, runId);
   cycleRunIds.push(runId);
   mkdirSync(runDir, { recursive: true });
 

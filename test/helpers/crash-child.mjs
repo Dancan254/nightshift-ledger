@@ -6,7 +6,6 @@
  * This is a TEST DOUBLE ONLY. Never used in production.
  */
 import { mkdirSync } from "node:fs";
-import { join } from "node:path";
 import {
   OmegaRuntime,
   ProviderRegistry,
@@ -19,16 +18,13 @@ import { reportTool } from "../../src/agents/reporter.mjs";
 import { publishTool } from "../../src/pr/publish.mjs";
 import { createRunner, runOrResume } from "../../src/runner.mjs";
 import { buildWorkflow } from "../../src/workflow.mjs";
+import { resolveRunDirectory, resolveTestDirectory } from "../../src/run-paths.mjs";
 
-const dir = process.argv[2];
-if (!dir) {
-  console.error("crash-child: missing dir argument");
-  process.exit(1);
-}
+const dir = resolveTestDirectory(process.argv[2]);
 
 // Create a run dir
 const runId = `ns-${Date.now()}-crash`;
-const runDir = join(dir, runId);
+const runDir = resolveRunDirectory(dir, runId);
 mkdirSync(runDir, { recursive: true });
 
 // Echo scout double (using fixture)

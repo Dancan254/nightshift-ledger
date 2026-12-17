@@ -6,7 +6,7 @@
  */
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { readWorktreeDiff, runTestsInWorktree } from "../src/agents/verifier.mjs";
+import { readWorktreeDiff, runTestsInWorktree, checkChangedFiles } from "../src/agents/verifier.mjs";
 
 // ── Gate logic unit tests (no fs/process needed) ─────────────────────────────
 
@@ -36,6 +36,67 @@ describe("diff boundedness check", () => {
   it("rejects diff exceeding 500 lines", () => {
     const lines = 600;
     assert.ok(lines > 500, "large diff exceeds bound");
+  });
+});
+
+// ── Path guard: checkChangedFiles ───────────────────────────────────────────
+
+describe("checkChangedFiles path guard", () => {
+  it("returns empty array for safe path within target directory", () => {
+    const bad = checkChangedFiles(["demo-target/src/app.mjs"], "demo-target/src/app.mjs");
+    assert.deepEqual(bad, [], "valid target file must not be flagged");
+  });
+
+  it("allows related test files in the same target directory", () => {
+    const bad = checkChangedFiles(
+      ["demo-target/src/app.mjs", "demo-target/test/app.test.mjs"],
+      "demo-target/src/app.mjs"
+    );
+    assert.deepEqual(bad, [], "test file in same target dir must not be flagged");
+  });
+
+  it("flags runs/ path as forbidden", () => {
+    const bad = checkChangedFiles(["runs/my-run/evidence.json"], undefined);
+    assert.equal(bad.length, 1, "runs/ path must be forbidden");
+  });
+
+  it("flags worktrees/ path as forbidden", () => {
+    const bad = checkChangedFiles(["worktrees/wt-123/app.mjs"], undefined);
+    assert.equal(bad.length, 1);
+  });
+
+  it("flags node_modules/ path as forbidden", () => {
+    const bad = checkChangedFiles(["node_modules/pkg/index.mjs"], undefined);
+    assert.equal(bad.length, 1);
+  });
+
+  it("flags .env files as forbidden", () => {
+    const bad = checkChangedFiles([".env", ".env.local"], undefined);
+    assert.equal(bad.length, 2);
+  });
+
+  it("flags .git/ paths as forbidden", () => {
+    const bad = checkChangedFiles([".git/hooks/pre-commit"], undefined);
+    assert.equal(bad.length, 1);
+  });
+
+  it("flags out-of-scope path when targetPath has a directory component", () => {
+    const bad = checkChangedFiles(
+      ["demo-target/src/app.mjs", "src/agents/repair.mjs"],
+      "demo-target/src/app.mjs"
+    );
+    assert.equal(bad.length, 1, "file outside target dir must be flagged");
+    assert.equal(bad[0], "src/agents/repair.mjs");
+  });
+
+  it("skips scope check when targetPath has no directory component", () => {
+    const bad = checkChangedFiles(["app.mjs", "utils.mjs"], "app.mjs");
+    assert.deepEqual(bad, [], "no scope check when targetPath has no slash");
+  });
+
+  it("returns empty when changedFiles is empty", () => {
+    const bad = checkChangedFiles([], "demo-target/src/app.mjs");
+    assert.deepEqual(bad, []);
   });
 });
 

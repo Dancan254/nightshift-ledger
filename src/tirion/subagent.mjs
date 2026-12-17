@@ -13,7 +13,11 @@
  */
 import { CommandSubagentRunner, LocalSandbox, createShellSubagentProfile } from "@future-agi/omega-core";
 import { spawnSync } from "node:child_process";
+import { mkdtempSync, rmSync } from "node:fs";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
 import { tirionBin } from "../config.mjs";
+import { childEnv, resolveExecutable, SAFE_PROCESS_PATH } from "../process.mjs";
 
 /** Default timeout for a single Tirion repair run (10 minutes). */
 const DEFAULT_TIMEOUT_MS = 10 * 60 * 1000;
@@ -35,8 +39,16 @@ export async function runTirionSubagent({ workOrder, worktreePath, sessionId, ti
   const bin = tirionBin();
   const timeout = timeoutMs ?? DEFAULT_TIMEOUT_MS;
 
-  // Build explicit env: only named Tirion config vars, no inherited secrets
-  const tirionEnv = { TIRION_NO_CONFIRM: "1" };
+  // Create isolated temp dirs so Tirion test runs do not create runs/ or worktrees/ inside the worktree
+  let tempBase = null;
+  try { tempBase = mkdtempSync(join(tmpdir(), "ns-tirion-")); } catch { /* non-fatal */ }
+
+  // Build explicit env: named Tirion config vars + test-artifact isolation dirs; no inherited secrets
+  const tirionEnv = { TIRION_NO_CONFIRM: "1", PATH: SAFE_PROCESS_PATH };
+  if (tempBase) {
+    tirionEnv.NIGHTSHIFT_RUNS_DIR  = join(tempBase, "runs");
+    tirionEnv.NIGHTSHIFT_WORKTREES = join(tempBase, "worktrees");
+  }
   for (const v of ["TIRION_SETTINGS_PATH", "TIRION_BUILD_PROVIDER_PROFILE", "TIRION_BUILD_BASE_MODEL"]) {
     if (process.env[v]) tirionEnv[v] = process.env[v];
   }
@@ -44,7 +56,7 @@ export async function runTirionSubagent({ workOrder, worktreePath, sessionId, ti
   const profile = createShellSubagentProfile({
     id: `tirion-repair-${sessionId}`,
     name: "Tirion repair worker",
-    command: bin,
+    command: resolveExecutable(bin),
     args: [
       "--prompt", "-",
       "--format", "result-json",
@@ -63,12 +75,20 @@ export async function runTirionSubagent({ workOrder, worktreePath, sessionId, ti
 
   const runner = new CommandSubagentRunner({ defaultTimeoutMs: timeout });
 
-  const result = await runner.run({
-    task: workOrder,
-    profile,
-    sandbox,
-    stdin: workOrder,
-  });
+  let result;
+  try {
+    result = await runner.run({
+      task: workOrder,
+      profile,
+      sandbox,
+      stdin: workOrder,
+    });
+  } finally {
+    // Clean up isolated temp dirs after Tirion exits
+    if (tempBase) {
+      try { rmSync(tempBase, { recursive: true, force: true }); } catch { /* non-fatal */ }
+    }
+  }
 
   // Derive changed files from git status --porcelain (authoritative, not from Tirion JSON)
   const changedFiles = getChangedFilesFromWorktree(worktreePath);
@@ -84,16 +104,17 @@ export async function runTirionSubagent({ workOrder, worktreePath, sessionId, ti
  */
 export function getChangedFilesFromWorktree(worktreePath) {
   try {
-    const r = spawnSync("git", ["status", "--porcelain"], {
+    const r = spawnSync(resolveExecutable("git"), ["status", "--porcelain"], {
       cwd: worktreePath,
       encoding: "utf8",
       timeout: 10_000,
+      env: childEnv(),
     });
-    if (r.status !== 0 || !r.stdout?.trim()) return [];
-    return r.stdout.trim()
+    if (r.status !== 0 || !r.stdout?.trimEnd()) return [];
+    return r.stdout.trimEnd()
       .split("\n")
       .filter(Boolean)
-      .map((line) => line.slice(3).trim())   // Remove XY status prefix
+      .map((line) => line.slice(3))   // Remove exactly the 3-char "XY " prefix; preserve path without trimming
       .filter(Boolean)
       .slice(0, MAX_CHANGED_FILES);
   } catch {

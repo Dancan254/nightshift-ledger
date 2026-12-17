@@ -27,6 +27,7 @@
 
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
+import { childEnv, resolveExecutable } from "../process.mjs";
 
 const execFileAsync = promisify(execFile);
 
@@ -41,18 +42,7 @@ const VENDOR_PREFIX = "claude-code:";
 
 /** Minimal safe environment for the Claude CLI subprocess. */
 function minimalEnv() {
-  const env = {};
-  // PATH and HOME are required for the CLI to find itself and its config.
-  if (process.env.PATH)  env.PATH  = process.env.PATH;
-  if (process.env.HOME)  env.HOME  = process.env.HOME;
-  // Locale variables (safe, non-secret).
-  for (const k of ["LANG", "LC_ALL", "LC_CTYPE", "TERM"]) {
-    if (process.env[k]) env[k] = process.env[k];
-  }
-  // XDG dirs so the CLI can find its config.
-  if (process.env.XDG_CONFIG_HOME) env.XDG_CONFIG_HOME = process.env.XDG_CONFIG_HOME;
-  if (process.env.XDG_DATA_HOME)   env.XDG_DATA_HOME   = process.env.XDG_DATA_HOME;
-  return env;
+  return childEnv();
 }
 
 /**
@@ -212,7 +202,7 @@ export function createClaudeCodeProvider({ modelSpec, claudeBin = "claude", time
 
       let stdout;
       try {
-        const result = await execFileAsync(claudeBin, args, {
+        const result = await execFileAsync(resolveExecutable(claudeBin), args, {
           env,
           maxBuffer: MAX_STDOUT_BYTES,
           timeout: timeoutMs,
@@ -260,6 +250,11 @@ export function createClaudeCodeProvider({ modelSpec, claudeBin = "claude", time
  */
 export async function createNarrationModel(config) {
   const spec = config.model ?? "claude-code:sonnet";
+
+  if (spec.startsWith("kimi-code:")) {
+    const { createKimiCodeProvider } = await import("./kimi-code.mjs");
+    return createKimiCodeProvider({ modelSpec: spec, kimiBin: process.env.KIMI_BIN ?? "kimi" });
+  }
 
   if (spec.startsWith("claude-code:")) {
     const claudeBin = process.env.CLAUDE_BIN ?? "claude";

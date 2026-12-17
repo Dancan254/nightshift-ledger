@@ -1,0 +1,5 @@
+2026-12-17T02:22:33.443Z [INFO] NightShift Ledger starting — model: kimi-code:default, publish: false
+2026-12-17T02:22:33.444Z [INFO] Single-cycle mode (no --duration): will run exactly one cycle.
+2026-12-17T02:22:33.444Z [INFO] Cycle 1 — run ns-1797474153444-1
+2026-12-17T02:23:18.178Z [INFO] Cycle 1 done: NightShift run ns-1797474153444-1: 0 issues found, 0 repairs attempted, 0 succeeded. SonarQube gate: NONE.
+2026-12-17T02:23:18.179Z [INFO] NightShift shift ended after 1 cycle(s). Duration: 44s

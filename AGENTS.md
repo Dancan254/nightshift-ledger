@@ -26,6 +26,12 @@ Each agent step makes exactly one model call per workflow run. Tool output is au
 Agent notes are advisory and appear in Section 8 (Agent Notes) and Section 9 (Handover)
 of the morning report.
 
+## Changed-File Derivation
+
+`getChangedFilesFromWorktree` uses `trimEnd()` (not `trim()`) before splitting on newlines so that
+paths on the first line of `git status --porcelain` output are never truncated by stripping the
+leading status space (e.g. ` M demo-target/src/app.mjs` → `demo-target/src/app.mjs`).
+
 ## Work-Order Conventions for Tirion
 
 When NightShift dispatches a repair work order to Tirion (`tirion --prompt - --format result-json --cd <worktree>`):
@@ -36,6 +42,30 @@ When NightShift dispatches a repair work order to Tirion (`tirion --prompt - --f
 4. **Evidence**: always report changed files in the result JSON.
 5. **No secrets**: never log tokens, passwords, or credentials. Never commit `.env`.
 6. **Result format**: output must be valid JSON on stdout: `{"outcome":{"status":"completed",...},"changed_files":[...]}`.
+
+## Test-Artifact Isolation
+
+Before running tests in a worktree (verify step) or spawning Tirion (repair step), dedicated temp
+directories are created and forwarded as `NIGHTSHIFT_RUNS_DIR` / `NIGHTSHIFT_WORKTREES`.
+This ensures that test-generated run artifacts never appear in `git status --porcelain` and
+do not pollute the verifier's diff check.
+
+## Verifier Path Guard
+
+After the `no_changes_made` check the Verifier rejects any changed file that:
+- starts with `runs/`, `worktrees/`, `node_modules/`, `.env`, or `.git/`
+- lies outside the first path component of `receipt.targetPath` (e.g. must be under `demo-target/`)
+
+The `targetPath` is derived from `issue.component` with the Sonar project prefix removed and stored
+in every repair receipt.
+
+## Publication Flow
+
+Before pushing, the publish step:
+1. Runs `git add -- <changedFiles>` with an argument array (never shell string interpolation).
+2. Checks for a staged diff; refuses (`pr_no_staged_diff`) if the index is empty.
+3. Creates a bounded conventional commit (`fix(nightshift): <rule>`, max 72 chars).
+4. Then pushes and performs the existing idempotent PR lookup/create.
 
 ## Allowlist (Safe Rule IDs)
 
@@ -100,17 +130,16 @@ npm run shift -- --resume <runId>
 
 ## Model Configuration
 
-Default model: `claude-code:sonnet` via the machine's signed-in `claude` CLI.
+Default model: `kimi-code:default` via the machine's signed-in `kimi` CLI.
 
-**Requirement:** Claude Code CLI >= 2.1.349 must be installed and signed in.
-Run `claude` interactively once to authenticate. The CLI reads its own saved credentials;
-no `ANTHROPIC_API_KEY` is passed or required by NightShift.
+**Requirement:** Kimi Code CLI must be installed and signed in. The CLI reads its own saved credentials.
+Alternative: `claude-code:sonnet` via a signed-in `claude` CLI. No provider API key is passed by NightShift.
 
 This model is for no-tool agent narration only. It does NOT make tool calls.
 Tool calls or non-text content in agent requests are rejected with a clear error.
 
 Local alternative: `NIGHTSHIFT_MODEL=ollama:gemma3:latest` with `OMEGA_LIVE_BASE_URL=http://localhost:11434/v1`.
-Override the CLI binary path: `CLAUDE_BIN=<path>` (default: `claude` on PATH).
+Override CLI binary paths: `KIMI_BIN=<path>` or `CLAUDE_BIN=<path>` (defaults on PATH).
 Override model: `NIGHTSHIFT_MODEL=<model-id>` (see `.env.example`).
 
 ## SonarQube / Vortex Note

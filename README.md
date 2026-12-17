@@ -87,7 +87,8 @@ Any other rule → `SKIPPED`. Never acted on.
 
 - Node.js ≥ 22.18
 - Tirion CLI on PATH (`tirion --version`)
-- **Claude Code CLI ≥ 2.1.349** signed in (run `claude` once to authenticate)
+- **Kimi Code CLI** signed in (run `kimi` once to authenticate) for the default provider
+- Optional: Claude Code CLI ≥ 2.1.349 for `claude-code:sonnet`
 - `gh` CLI authenticated (`gh auth status`)
 - SonarCloud project `Dancan254_nightshift-ledger` (org `dancan254`)
 - Ollama (optional, local model alternative): `ollama pull gemma3:latest`
@@ -104,13 +105,14 @@ cp .env.example .env
 
 ### Model setup
 
-Default model: `claude-code:sonnet` via the machine's signed-in `claude` CLI.
+Default model: `kimi-code:default` via the machine's signed-in `kimi` CLI.
+Alternative: `claude-code:sonnet` via the signed-in `claude` CLI.
 This model is for **no-tool agent narration only**. It does not make tool calls.
 
 ```bash
-# Authenticate Claude Code CLI once (saves credentials locally):
-claude
-# Then run NightShift — no ANTHROPIC_API_KEY needed:
+# Authenticate Kimi Code CLI once (saves credentials locally):
+kimi
+# Then run NightShift — no provider API key is passed by the project:
 npm run shift
 ```
 
@@ -124,10 +126,9 @@ NIGHTSHIFT_MODEL=ollama:gemma3:latest
 OMEGA_LIVE_BASE_URL=http://localhost:11434/v1
 ```
 
-> **Evidence quality note:** The Claude Code adapter uses `--tools ''`, `--permission-mode plan`,
-> `--no-session-persistence`, `--restricted`, and `--strict-mcp-config` flags. Each agent call is
-> stateless and receives only the evidence for that step. Agent notes in Section 8 of the report
-> are labelled **model-generated** and are advisory; deterministic tables in Sections 1–7 are authoritative.
+> **Evidence quality note:** CLI narration providers run with no agent tools and a minimal environment.
+> Each call receives only the evidence for that step. Agent notes in Section 8 of the report are
+> labelled **model-generated** and are advisory; deterministic tables in Sections 1–7 are authoritative.
 
 ---
 

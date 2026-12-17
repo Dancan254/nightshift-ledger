@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "session_id": "sess_99f6bbc6234f4224",
+  "outcome": {
+    "status": "completed"
+  },
+  "exit_code": 0,
+  "exit_classification": "success",
+  "final_text": "All suites green. Here's the full outcome:\n\n---\n\n## Results\n\n**npm test**: 116/116 pass (was 94/94 — 22 new tests)  \n**npm run test:crash**: 7/7 pass  \n**demo-target tests**: 11/11 pass\n\n### What was implemented\n\n1. **`getChangedFilesFromWorktree` path fix** (`src/tirion/subagent.mjs`): changed `trim()` to `trimEnd()` before splitting; `slice(3)` now removes exactly the XY prefix without truncating leading-space paths like ` M demo-target/src/app.mjs`. Regression tested in `test/changed-files.test.mjs` with a real temp git repo (5 cases including unstaged-modified, staged-modified, untracked, multi-file, clean repo).\n\n2. **S1854 fixture fixed** (`test/fixtures/sonar-issues.json`): component changed from `demo-target/src/utils.mjs` (which has no S1854 finding) to `Dancan254_nightshift-ledger:demo-target/src/app.mjs`, line 26 — the actual `result = null` useless assignment.\n\n3. **npm ci + test isolation in Verifier** (`src/agents/verifier.mjs`): `runTestsInWorktree` now installs dependencies via `npm ci --ignore-scripts --no-audit --no-fund` when `package-lock.json` exists but `node_modules` is absent, with a bounded timeout; returns a clear error on install failure. Test artifacts go to a temp dir via `NIGHTSHIFT_RUNS_DIR`/`NIGHTSHIFT_WORKTREES`, cleaned in `finally`.\n\n4. **Test-artifact isolation for Tirion** (`src/tirion/subagent.mjs`): creates a temp dir and forwards `NIGHTSHIFT_RUNS_DIR`/`NIGHTSHIFT_WORKTREES` to Tirion so test-generated artifacts never appear in `git status --porcelain`. Cleaned in `finally` after Tirion exits.\n\n5. **`targetPath` and path guard** (`src/agents/repair.mjs`, `src/agents/verifier.mjs`): every repair receipt now carries `targetPath` (component with Sonar project prefix stripped). `checkChangedFiles` (exported, 10 test cases in `test/verifier.test.mjs`) rejects paths in `runs/`, `worktrees/`, `node_modules/`, `.env*`, `.git/`, or outside the target's first directory component.\n\n6. **Commit-before-push in publish** (`src/pr/publish.mjs`): stages only the verified `changedFiles` via argument-array `git add -- <files>`, checks for a staged diff (journals `pr_no_staged_diff` and refuses if empty), creates a bounded conventional commit (`fix(nightshift): <rule>`, `--no-verify`), then pushes. Tested in `test/publish.test.mjs` (4 cases) with real temp git repos.\n\n7. **Section 7 lists failed verifications** (`src/report/markdown.mjs`): `failedVerifications` are now enumerated with their `reason` even when `gatePass=true` but `overallPassed=false`. Tested in `test/reporter.test.mjs` (3 new cases).\n\n8. **Docs updated** (`AGENTS.md`): Added sections for Changed-File Derivation, Test-Artifact Isolation, Verifier Path Guard, and Publication Flow. Claude Code provider, single-cycle exit, `inheritEnv:false` sandbox, finished-phase resume, and log retention are intact.\n\n### Remaining limitations\n\n- `npm ci` in `runTestsInWorktree` reaches the npm registry; in airgapped environments this would fail and the test step would report a clear error (not a silent pass).\n- The publish step uses `--no-verify` to bypass the workspace's conventional-commit hook; in environments where hooks are essential, this may need to be a config flag.\n- `checkChangedFiles` only checks the first path component of `targetPath`; a multi-file repair touching a sibling directory under the same prefix (e.g. `demo-target/test/`) is allowed, which is intentional.",
+  "error": null,
+  "tools": {
+    "calls": 43,
+    "successes": 41,
+    "errors": 2,
+    "denials": 0
+  },
+  "permissions": {
+    "mode": "allow-and-record",
+    "auto_approved": 1,
+    "denied": 0
+  },
+  "usage": {
+    "provider": null,
+    "configured_model": null,
+    "model_steps": null
+  }
+}

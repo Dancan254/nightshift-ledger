@@ -9,9 +9,10 @@
  * - On resume, only the same run's worktree is reused (branch name includes runId)
  */
 import { tool } from "@future-agi/omega-core";
-import { execSync, spawnSync } from "node:child_process";
+import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { childEnv, resolveExecutable } from "../process.mjs";
 import { loadConfig } from "../config.mjs";
 import { journalAppend, journalGet, journalHas } from "../journal.mjs";
 
@@ -63,9 +64,10 @@ function ensureWorktree(worktreesDir, branchName, runId) {
   mkdirSync(worktreesDir, { recursive: true });
 
   // Create a new branch from HEAD and add the worktree
-  const r = spawnSync("git", ["worktree", "add", "-b", branchName, worktreePath, "HEAD"], {
+  const r = spawnSync(resolveExecutable("git"), ["worktree", "add", "-b", branchName, worktreePath, "HEAD"], {
     encoding: "utf8",
     timeout: 30_000,
+    env: childEnv(),
   });
 
   if (r.status !== 0) {
@@ -86,8 +88,9 @@ function ensureWorktree(worktreesDir, branchName, runId) {
  */
 export function removeWorktree(worktreePath, branchName) {
   try {
-    execSync(`git worktree remove --force ${JSON.stringify(worktreePath)}`, { stdio: "ignore" });
-    execSync(`git branch -D ${JSON.stringify(branchName)}`, { stdio: "ignore" });
+    const git = resolveExecutable("git");
+    spawnSync(git, ["worktree", "remove", "--force", worktreePath], { stdio: "ignore", env: childEnv() });
+    spawnSync(git, ["branch", "-D", branchName], { stdio: "ignore", env: childEnv() });
   } catch { /* best-effort cleanup */ }
 }
 
@@ -119,10 +122,14 @@ export const repairTool = tool({
 export async function runRepairs({ runId, issues, scoutNote, runTirionSubagent, _ensureWorktree }) {
   const config = loadConfig();
   const journalPath = join(config.runsDir, runId, "journal.jsonl");
+  const sonarPrefix = `${config.sonarProjectKey}:`;
   const receipts = [];
 
   for (const issue of (issues ?? [])) {
     const ikey = `repair:${runId}:${issue.key}`;
+    // Derive targetPath: strip the SonarQube project prefix from component (e.g. "org:path" → "path")
+    const rawComp = issue.component ?? "";
+    const targetPath = rawComp.startsWith(sonarPrefix) ? rawComp.slice(sonarPrefix.length) : rawComp;
 
     // Idempotency: skip if already completed (done entry has the receipt)
     const idoneKey = `${ikey}:done`;
@@ -146,6 +153,7 @@ export async function runRepairs({ runId, issues, scoutNote, runTirionSubagent, 
         sessionId:   `ns-${runId}-${issue.key}`.slice(0, 64),
         branchName,
         worktreePath: null,
+        targetPath,
         status:      "failed",
         changedFiles: [],
         durationMs:  0,
@@ -198,6 +206,7 @@ export async function runRepairs({ runId, issues, scoutNote, runTirionSubagent, 
       sessionId,
       branchName,
       worktreePath,
+      targetPath,
       status:      tirionResult.status,
       changedFiles: tirionResult.changedFiles,
       durationMs:  tirionResult.durationMs,
@@ -226,6 +235,7 @@ export async function runRepairs({ runId, issues, scoutNote, runTirionSubagent, 
  * @property {string} sessionId
  * @property {string} branchName
  * @property {string|null} worktreePath
+ * @property {string} [targetPath] - component path with Sonar project prefix removed
  * @property {"success"|"failed"|"timed_out"} status
  * @property {string[]} changedFiles
  * @property {number} durationMs

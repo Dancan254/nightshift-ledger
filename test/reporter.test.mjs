@@ -219,6 +219,51 @@ describe("sanitizeEvidence", () => {
   });
 });
 
+describe("renderMarkdown Section 7 failure listing", () => {
+  it("lists failed verifications in Section 7 when overallPassed=false even if gate=OK", () => {
+    const evidence = {
+      ...CANNED_EVIDENCE,
+      verifierResult: {
+        runId: "ns-test-run-999",
+        verifications: [{
+          issueKey: "A1", passed: false, diffLines: 10, diffBounded: true,
+          testsPassed: false, testOutput: "0 pass", diffStat: "1 file", reason: "tests_failed",
+        }],
+        gateStatus: "OK",
+        gateConditions: [],
+        gatePass: true,
+        overallPassed: false,
+        verifiedAt: "2026-12-17T02:35:00.000Z",
+      },
+    };
+    const md = renderMarkdown(evidence);
+    assert.ok(md.includes("## 7. Failures Needing Human Attention"), "Section 7 heading present");
+    assert.ok(md.includes("Verification failed for"), "must list the failed verification");
+    assert.ok(md.includes("tests_failed"), "must include the failure reason");
+    assert.ok(!md.includes("No failures requiring attention"), "must NOT show no-failures text");
+  });
+
+  it("shows no-failures text when all verifications pass and overallPassed=true", () => {
+    const md = renderMarkdown(CANNED_EVIDENCE); // has overallPassed: true
+    assert.ok(md.includes("No failures requiring attention"), "must show no-failures text");
+  });
+
+  it("lists gate failure in Section 7 when gate is not OK", () => {
+    const evidence = {
+      ...CANNED_EVIDENCE,
+      verifierResult: {
+        ...CANNED_EVIDENCE.verifierResult,
+        gateStatus: "ERROR",
+        gatePass: false,
+        overallPassed: false,
+      },
+    };
+    const md = renderMarkdown(evidence);
+    assert.ok(md.includes("SonarQube quality gate is"), "must mention gate failure");
+    assert.ok(md.includes("ERROR"), "must include gate status");
+  });
+});
+
 describe("generateReport", () => {
   it("writes report files to runs/<runId>/ directory", async () => {
     const tmpDir = join(tmpdir(), `ns-reporter-test-${randomBytes(4).toString("hex")}`);

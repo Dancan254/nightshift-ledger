@@ -11,10 +11,39 @@
  */
 import { tool } from "@future-agi/omega-core";
 import { spawnSync } from "node:child_process";
+import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
 import { loadConfig } from "../config.mjs";
 import { getSonarProvider } from "../sonar/provider.mjs";
+import { childEnv, resolveExecutable } from "../process.mjs";
 
 const MAX_DIFF_LINES = 500;
+
+/**
+ * Check changed file paths against forbidden patterns and optional target-directory scope.
+ * Exported for testability.
+ * @param {string[]} changedFiles
+ * @param {string|undefined} targetPath - e.g. "demo-target/src/app.mjs"
+ * @returns {string[]} files that are forbidden or out-of-scope
+ */
+export function checkChangedFiles(changedFiles, targetPath) {
+  const forbiddenPatterns = [
+    /^\.git\//,
+    /^\.env(?:$|\.)/,
+    /^node_modules\//,
+    /^runs\//,
+    /^worktrees\//,
+  ];
+  const isForbidden = (p) => forbiddenPatterns.some((re) => re.test(p));
+  // Reject paths outside the intended target directory (first path component of targetPath)
+  const targetDir = (targetPath && targetPath.includes("/"))
+    ? targetPath.split("/")[0]
+    : null;
+  return (changedFiles ?? []).filter(
+    (f) => isForbidden(f) || (targetDir && !f.startsWith(targetDir + "/") && f !== targetDir)
+  );
+}
 
 /**
  * Run tests in a worktree directory. Returns test result summary.
@@ -22,18 +51,51 @@ const MAX_DIFF_LINES = 500;
  * @returns {{ passed: boolean, output: string, exitCode: number }}
  */
 export function runTestsInWorktree(cwd) {
-  const r = spawnSync("node", ["--test"], {
-    cwd,
-    encoding: "utf8",
-    timeout: 120_000,
-    env: { ...process.env, NODE_ENV: "test" },
+  // Isolate test artifacts: runs/ and worktrees/ are written to temp dirs outside the worktree
+  let tempBase = null;
+  try { tempBase = mkdtempSync(join(tmpdir(), "ns-verify-")); } catch { /* non-fatal */ }
+  const testEnv = childEnv({
+    NODE_ENV: "test",
+    ...(tempBase ? {
+      NIGHTSHIFT_RUNS_DIR:  join(tempBase, "runs"),
+      NIGHTSHIFT_WORKTREES: join(tempBase, "worktrees"),
+    } : {}),
   });
-  const output = `${r.stdout}${r.stderr}`.slice(0, 8192);
-  return {
-    passed: r.status === 0,
-    output,
-    exitCode: r.status ?? -1,
-  };
+
+  try {
+    // If package-lock.json exists but node_modules is absent, install dependencies first
+    if (existsSync(join(cwd, "package-lock.json")) && !existsSync(join(cwd, "node_modules"))) {
+      const installResult = spawnSync(
+        resolveExecutable("npm"), ["ci", "--ignore-scripts", "--no-audit", "--no-fund"],
+        { cwd, encoding: "utf8", timeout: 300_000, env: childEnv() }
+      );
+      if (installResult.status !== 0) {
+        const installOutput = `${installResult.stdout ?? ""}${installResult.stderr ?? ""}`.slice(0, 4096);
+        return {
+          passed: false,
+          output: `npm ci failed (exit ${installResult.status ?? -1}):\n${installOutput}`,
+          exitCode: installResult.status ?? -1,
+        };
+      }
+    }
+
+    const r = spawnSync(resolveExecutable("npm"), ["test"], {
+      cwd,
+      encoding: "utf8",
+      timeout: 120_000,
+      env: testEnv,
+    });
+    const output = `${r.stdout ?? ""}${r.stderr ?? ""}`.slice(0, 8192);
+    return {
+      passed: r.status === 0,
+      output,
+      exitCode: r.status ?? -1,
+    };
+  } finally {
+    if (tempBase) {
+      try { rmSync(tempBase, { recursive: true, force: true }); } catch { /* non-fatal cleanup */ }
+    }
+  }
 }
 
 /**
@@ -43,24 +105,26 @@ export function runTestsInWorktree(cwd) {
  * @returns {{ lines: number, diff: string, bounded: boolean }}
  */
 export function readWorktreeDiff(worktreePath, base = "HEAD") {
-  const r = spawnSync("git", ["diff", base, "--stat", "--diff-filter=ACDMR"], {
+  const r = spawnSync(resolveExecutable("git"), ["diff", base, "--stat", "--diff-filter=ACDMR"], {
     cwd: worktreePath,
     encoding: "utf8",
     timeout: 10_000,
+    env: childEnv(),
   });
   const stat = r.stdout?.trim() ?? "";
   // Count changed lines from the stat summary line (e.g. "3 files changed, 12 insertions(+), 4 deletions(-)")
-  const match = stat.match(/(\d+) insertion|(\d+) deletion/g);
+  const match = stat.match(/\b\d+ (?:insertions?|deletions?)\b/g);
   const lines = match
-    ? match.reduce((sum, m) => sum + parseInt(m.match(/\d+/)[0], 10), 0)
+    ? match.reduce((sum, m) => sum + Number.parseInt(m, 10), 0)
     : 0;
 
   // Also get the actual diff (bounded)
-  const diffR = spawnSync("git", ["diff", base, "--unified=3"], {
+  const diffR = spawnSync(resolveExecutable("git"), ["diff", base, "--unified=3"], {
     cwd: worktreePath,
     encoding: "utf8",
     timeout: 10_000,
     maxBuffer: 256 * 1024,
+    env: childEnv(),
   });
 
   return {
@@ -109,6 +173,23 @@ export const verifyTool = tool({
           testOutput: "",
           diffStat: "",
           reason: "no_changes_made",
+        });
+        allTestsPassed = false;
+        continue;
+      }
+
+      // Reject changes to forbidden paths or outside the intended target scope
+      const badPaths = checkChangedFiles(receipt.changedFiles, receipt.targetPath);
+      if (badPaths.length > 0) {
+        verifications.push({
+          issueKey:    receipt.issueKey,
+          passed:      false,
+          diffLines:   0,
+          diffBounded: true,
+          testsPassed: false,
+          testOutput:  "",
+          diffStat:    "",
+          reason:      `out_of_scope_paths: ${badPaths.join(", ")}`,
         });
         allTestsPassed = false;
         continue;

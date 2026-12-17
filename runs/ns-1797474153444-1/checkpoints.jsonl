@@ -1,0 +1,12 @@
+{"at":"2026-12-17T02:22:33.457Z","phase":"after_superstep","superstep":0,"completedNodeIds":["input"],"nextNodeIds":["scout"]}
+{"at":"2026-12-17T02:22:34.794Z","phase":"after_superstep","superstep":1,"completedNodeIds":["input","scout"],"nextNodeIds":["scout_agent"]}
+{"at":"2026-12-17T02:22:51.764Z","phase":"after_superstep","superstep":2,"completedNodeIds":["input","scout","scout_agent"],"nextNodeIds":["repair"]}
+{"at":"2026-12-17T02:22:51.785Z","phase":"after_superstep","superstep":3,"completedNodeIds":["input","scout","scout_agent","repair"],"nextNodeIds":["repair_agent"]}
+{"at":"2026-12-17T02:22:57.871Z","phase":"after_superstep","superstep":4,"completedNodeIds":["input","scout","scout_agent","repair","repair_agent"],"nextNodeIds":["verify"]}
+{"at":"2026-12-17T02:22:59.033Z","phase":"after_superstep","superstep":5,"completedNodeIds":["input","scout","scout_agent","repair","repair_agent","verify"],"nextNodeIds":["verifier_agent"]}
+{"at":"2026-12-17T02:23:09.131Z","phase":"after_superstep","superstep":6,"completedNodeIds":["input","scout","scout_agent","repair","repair_agent","verify","verifier_agent"],"nextNodeIds":["reporter_agent"]}
+{"at":"2026-12-17T02:23:18.166Z","phase":"after_superstep","superstep":7,"completedNodeIds":["input","scout","scout_agent","repair","repair_agent","verify","verifier_agent","reporter_agent"],"nextNodeIds":["report"]}
+{"at":"2026-12-17T02:23:18.174Z","phase":"after_superstep","superstep":8,"completedNodeIds":["input","scout","scout_agent","repair","repair_agent","verify","verifier_agent","reporter_agent","report"],"nextNodeIds":["publish"]}
+{"at":"2026-12-17T02:23:18.176Z","phase":"after_superstep","superstep":9,"completedNodeIds":["input","scout","scout_agent","repair","repair_agent","verify","verifier_agent","reporter_agent","report","publish"],"nextNodeIds":["done"]}
+{"at":"2026-12-17T02:23:18.177Z","phase":"after_superstep","superstep":10,"completedNodeIds":["input","scout","scout_agent","repair","repair_agent","verify","verifier_agent","reporter_agent","report","publish","done"],"nextNodeIds":[]}
+{"at":"2026-12-17T02:23:18.178Z","phase":"finished","superstep":10,"completedNodeIds":["input","scout","scout_agent","repair","repair_agent","verify","verifier_agent","reporter_agent","report","publish","done"],"nextNodeIds":[]}
