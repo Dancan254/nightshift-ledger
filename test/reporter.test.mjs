@@ -177,6 +177,42 @@ describe("renderHtml", () => {
     assert.ok(html.includes("Scout found 1 actionable issue"), "scoutNote in HTML");
     assert.ok(html.includes("NightShift run complete"), "reporterHandover in HTML");
   });
+
+  it("shows finding decisions and expandable repair evidence", () => {
+    const html = renderHtml(CANNED_EVIDENCE);
+    assert.ok(html.includes("unused return"), "skipped finding is visible");
+    assert.ok(html.includes("Skipped · outside allowlist"), "skip decision is explained");
+    assert.ok(html.includes("1 file"), "diff summary is visible");
+    assert.ok(html.includes("Test evidence"), "test output is expandable");
+  });
+
+  it("does not claim empty verification suites passed", () => {
+    const html = renderHtml({
+      ...CANNED_EVIDENCE,
+      verifierResult: { ...CANNED_EVIDENCE.verifierResult, verifications: [] },
+    });
+    assert.ok(html.includes("Not run"), "empty checks are labelled not run");
+  });
+
+  it("lists failures requiring human attention", () => {
+    const html = renderHtml({
+      ...CANNED_EVIDENCE,
+      verifierResult: {
+        ...CANNED_EVIDENCE.verifierResult,
+        overallPassed: false,
+        verifications: [{ ...CANNED_EVIDENCE.verifierResult.verifications[0], passed: false, testsPassed: false, reason: "tests_failed" }],
+      },
+    });
+    assert.ok(html.includes("Failures Needing Human Attention"));
+    assert.ok(html.includes("Verification failed for A1: tests_failed"));
+  });
+
+  it("provides accessible navigation and responsive layouts", () => {
+    const html = renderHtml(CANNED_EVIDENCE);
+    assert.ok(html.includes('class="skip-link"'));
+    assert.ok(html.includes('aria-label="Report sections"'));
+    assert.ok(html.includes("@media (max-width: 720px)"));
+  });
 });
 
 describe("sanitizeEvidence", () => {

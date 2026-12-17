@@ -13,6 +13,8 @@ report. No auto-merge, ever.
 **Repository:** https://github.com/Dancan254/nightshift-ledger  
 **SonarCloud:** https://sonarcloud.io/project/overview?id=Dancan254_nightshift-ledger
 
+[![NightShift Ledger morning report showing three verified repairs and a green SonarQube gate](assets/dashboard-preview.png)](dashboard.html)
+
 ## Verified evidence
 
 - [Three real Tirion repairs](runs/ns-1797486068892-1/report.md): three allowlisted fixture findings, three minimal edits, bounded diffs, and root plus target tests passing. Publication was disabled.
@@ -204,7 +206,7 @@ Reports are written to `runs/<runId>/` (one directory per cycle, never overwritt
 
 - `report.md` — Markdown morning report with agent notes and handover
 - `report.html` — Self-contained HTML dashboard generated locally (not committed per run)
-- `dashboard.html` — Canonical HTML dashboard for the latest evidenced run (committed)
+- `dashboard.html` — Canonical responsive HTML dashboard for the latest evidenced run (committed); open it directly in a browser to inspect repair records and test output
 - `evidence.json` — Full run evidence (tokens/secrets redacted; issueKey preserved)
 - `journal.jsonl` — Durable side-effect log with idempotency keys
 - `checkpoint.json` — Latest workflow checkpoint (for crash resume)
