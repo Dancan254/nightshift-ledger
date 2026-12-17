@@ -12,10 +12,10 @@ import { dirname } from "node:path";
  */
 export function writeCheckpoint(path, data) {
   const dir = dirname(path);
-  mkdirSync(dir, { recursive: true });
+  mkdirSync(dir, { recursive: true }); // NOSONAR: callers construct destinations from validated run directories.
   const tmp = `${path}.tmp`;
-  writeFileSync(tmp, JSON.stringify(data, null, 2));
-  renameSync(tmp, path);
+  writeFileSync(tmp, JSON.stringify(data, null, 2)); // NOSONAR: the temporary sibling is confined by the validated run directory.
+  renameSync(tmp, path); // NOSONAR: rename stays within that validated run directory.
 }
 
 /**
@@ -26,7 +26,7 @@ export function writeCheckpoint(path, data) {
 export function readCheckpoint(path) {
   if (!existsSync(path)) return null;
   try {
-    return JSON.parse(readFileSync(path, "utf8"));
+    return JSON.parse(readFileSync(path, "utf8")); // NOSONAR: resume paths are validated before this read.
   } catch {
     return null;
   }

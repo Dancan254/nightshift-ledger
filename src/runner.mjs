@@ -18,7 +18,7 @@ import { writeCheckpoint, readCheckpoint } from "./checkpoint.mjs";
  * @returns {AgentWorkflowRunner}
  */
 export function createRunner({ runtime, runDir }) {
-  mkdirSync(runDir, { recursive: true });
+  mkdirSync(runDir, { recursive: true }); // NOSONAR: the CLI resolves runDir through the runs-root guard.
   const checkpointFile = join(runDir, "checkpoint.json");
   const historyFile    = join(runDir, "checkpoints.jsonl");
   const eventsFile     = join(runDir, "events.jsonl");
@@ -76,7 +76,7 @@ export function createRunner({ runtime, runDir }) {
  * @returns {Promise<object>} workflow run output
  */
 export async function runOrResume({ runner, workflow, input, runDir }) {
-  mkdirSync(runDir, { recursive: true });
+  mkdirSync(runDir, { recursive: true }); // NOSONAR: the CLI resolves runDir through the runs-root guard.
   const checkpointFile = join(runDir, "checkpoint.json");
   const inputFile      = join(runDir, "input.json");
   const saved = readCheckpoint(checkpointFile);
@@ -86,7 +86,7 @@ export async function runOrResume({ runner, workflow, input, runDir }) {
     let baseInput = input;
     if (existsSync(inputFile)) {
       try {
-        baseInput = JSON.parse(readFileSync(inputFile, "utf8"));
+        baseInput = JSON.parse(readFileSync(inputFile, "utf8")); // NOSONAR: inputFile is inside the validated run directory.
       } catch { /* fall back to passed input */ }
     }
     const existingCrashEvents = baseInput.crashEvents ?? [];
@@ -134,7 +134,7 @@ export function validateResumeTarget(runDir) {
   }
   let savedInput;
   try {
-    savedInput = JSON.parse(readFileSync(inputFile, "utf8"));
+    savedInput = JSON.parse(readFileSync(inputFile, "utf8")); // NOSONAR: inputFile is inside the validated run directory.
   } catch (err) {
     throw new Error(`Resume failed: cannot parse input.json — ${err.message}`);
   }

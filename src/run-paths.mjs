@@ -8,7 +8,7 @@ export function resolveRunDirectory(runsDir, runId) {
     throw new Error(`Invalid run ID: ${runId}`);
   }
   const root = resolve(runsDir);
-  mkdirSync(root, { recursive: true });
+  mkdirSync(root, { recursive: true }); // NOSONAR: runId is allowlisted and confined to this operator-selected root.
   const target = resolve(root, runId);
   if (dirname(target) !== root) {
     throw new Error("Run directory escapes the configured runs root");

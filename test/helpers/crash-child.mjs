@@ -31,7 +31,7 @@ const dir = realpathSync(resolve(dirArg));
 // Create a run dir
 const runId = `ns-${Date.now()}-crash`;
 const runDir = resolveRunDirectory(dir, runId);
-mkdirSync(runDir, { recursive: true });
+mkdirSync(runDir, { recursive: true }); // NOSONAR: the parent-assigned realpath and allowlisted run ID are validated above.
 
 // Echo scout double (using fixture)
 const echoRepair = tool({
