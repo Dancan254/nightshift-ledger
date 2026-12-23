@@ -1,0 +1,46 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#a9b0b6; color:#12161b; }
+    .repair-title { position:absolute; left:120px; top:55px; font:900 72px 'Archivo Black',sans-serif; letter-spacing:-2px; }
+    .repair-order { position:absolute; right:120px; top:65px; width:660px; padding:22px 28px; background:#f4f5f2; border:3px solid #12161b; font:700 28px/1.4 'JetBrains Mono',monospace; }
+    .repair-panel { position:absolute; left:120px; right:120px; top:225px; height:735px; background:#f4f5f2; border:3px solid #12161b; box-shadow:0 16px 40px rgba(0,0,0,.24); }
+    .repair-bar { height:70px; padding:22px 30px; background:#12161b; color:#f4f5f2; font:400 28px 'JetBrains Mono',monospace; }
+    .repair-code { padding:38px 45px; font:400 31px/1.65 'JetBrains Mono',monospace; }
+    .repair-line { display:block; white-space:pre-wrap; }
+    .repair-minus { color:#b42318; background:rgba(180,35,24,.08); }
+    .repair-plus { color:#18794e; background:rgba(24,121,78,.09); }
+    .repair-comment { color:#60676e; }
+    .repair-proof { position:absolute; right:35px; bottom:30px; padding:18px 25px; background:#18794e; color:#fff; font:900 28px 'Archivo Black',sans-serif; }
+  </style>
+  <div data-hf-id="hf-jrti" id="root" data-composition-id="repair" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-assp" id="repair-title-clip" class="clip" data-start="0" data-duration="12"><div data-hf-id="hf-5veo" class="repair-title">Tirion writes.<br data-hf-id="hf-x5px">Tests answer.</div></div>
+    <div data-hf-id="hf-ynee" id="repair-order-clip" class="clip" data-start="0.2" data-duration="11.8"><div data-hf-id="hf-q108" class="repair-order">WORK ORDER / java:S1854<br data-hf-id="hf-rsrt">Minimal edit. Run the tests.<br data-hf-id="hf-szow">Report the changed files.</div></div>
+    <div data-hf-id="hf-kbfi" id="repair-panel-clip" class="clip" data-start="0.4" data-duration="11.6">
+      <div data-hf-id="hf-25wi" class="repair-panel">
+        <div data-hf-id="hf-6wxq" class="repair-bar">LedgerService.java · isolated Git worktree</div>
+        <div data-hf-id="hf-4w6n" class="repair-code">
+          <span data-hf-id="hf-jdrx" class="repair-line repair-comment">// Before</span>
+          <span data-hf-id="hf-26k9" id="repair-old" class="repair-line repair-minus">- Summary result = null;</span>
+          <span data-hf-id="hf-jav1" class="repair-line repair-minus">- result = new Summary(count, TextUtils.greet("NightShift"));</span>
+          <span data-hf-id="hf-jav2" class="repair-line repair-minus">- return result;</span>
+          <span data-hf-id="hf-9ha0" class="repair-line repair-comment">// After</span>
+          <span data-hf-id="hf-3jyc" id="repair-new" class="repair-line repair-plus">+ return new Summary(count, TextUtils.greet("NightShift"));</span>
+          <span data-hf-id="hf-k3f5" class="repair-line"> </span>
+          <span data-hf-id="hf-0yox" class="repair-line repair-comment">// Run ns-1797532718017-1 · 3/3 repairs verified</span>
+          <span data-hf-id="hf-mx3g" class="repair-line">137 orchestrator tests · 7 recovery tests · 11 JUnit tests</span>
+          <span data-hf-id="hf-7urc" class="repair-line">Maven BUILD SUCCESS after every bounded repair</span>
+        </div>
+        <div data-hf-id="hf-a7bh" class="repair-proof">TESTS PASSED</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('.repair-order', { x:600 }, { x:0, duration:0.55, ease:'expo.out' }, 0.2);
+    tl.fromTo('.repair-panel', { clipPath:'inset(0 100% 0 0)' }, { clipPath:'inset(0 0% 0 0)', duration:0.65, ease:'power2.inOut' }, 0.45);
+    tl.fromTo('#repair-old', { opacity:1 }, { opacity:0.45, duration:0.2 }, 5.2);
+    tl.fromTo('#repair-new', { opacity:0, filter:'blur(6px)' }, { opacity:1, filter:'blur(0px)', duration:0.25 }, 5.45);
+    tl.fromTo('.repair-proof', { opacity:0, filter:'blur(8px)' }, { opacity:1, filter:'blur(0px)', duration:0.2, ease:'power4.out' }, 7.0);
+    window.__timelines['repair'] = tl;
+  </script>
+</template>

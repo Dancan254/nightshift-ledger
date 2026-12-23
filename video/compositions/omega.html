@@ -1,0 +1,23 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#a9b0b6; color:#12161b; }
+    .omega-title { position:absolute; left:100px; top:50px; z-index:2; font:900 62px/1.1 'Archivo Black',sans-serif; letter-spacing:-2px; }
+    .omega-title .accent { color:#a03d18; }
+    .omega-note { position:absolute; left:105px; top:190px; z-index:2; width:650px; font:400 28px/1.4 Inter,sans-serif; }
+    .omega-terminal { position:absolute; inset:175px 0 0; }
+    .omega-evidence { position:absolute; right:100px; top:70px; z-index:3; padding:18px 24px; background:#12161b; color:#f4f5f2; font:700 28px 'JetBrains Mono',monospace; }
+  </style>
+  <div data-hf-id="hf-rtmq" id="root" data-composition-id="omega" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-assp" id="omega-title-clip" class="clip" data-start="0" data-duration="12"><div data-hf-id="hf-abbu" class="omega-title">Every handover<br data-hf-id="hf-x5px"><span data-hf-id="hf-3mug" class="accent">leaves a checkpoint.</span></div></div>
+    <div data-hf-id="hf-veom" id="omega-note-clip" class="clip" data-start="0.3" data-duration="11.7"><div data-hf-id="hf-j2bd" class="omega-note">Real run log · cycles 1–4 completed · SonarQube gate OK · heartbeat persists between cycles.</div></div>
+    <div data-hf-id="hf-jwxa" id="omega-evidence-clip" class="clip" data-start="0.6" data-duration="11.4"><div data-hf-id="hf-qdqr" class="omega-evidence">RECORDED QUALIFICATION RUN</div></div>
+    <div data-hf-id="hf-k5wh" id="omega-terminal" class="omega-terminal" data-composition-id="terminal-sixhour" data-composition-src="compositions/components/terminal-sixhour.html" data-start="0.4" data-duration="11.6" data-width="1920" data-height="1080" data-variable-values="{&quot;cadence&quot;:&quot;uniform&quot;,&quot;cues&quot;:&quot;4,6,8,10&quot;,&quot;accent&quot;:&quot;green&quot;,&quot;exit&quot;:&quot;none&quot;}"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('.omega-title', { opacity:0, filter:'blur(8px)' }, { opacity:1, filter:'blur(0px)', duration:0.22 }, 0);
+    tl.fromTo('.omega-note', { opacity:0, filter:'blur(6px)' }, { opacity:1, filter:'blur(0px)', duration:0.2 }, 0.3);
+    tl.fromTo('.omega-evidence', { x:400 }, { x:0, duration:0.45, ease:'expo.out' }, 0.5);
+    window.__timelines['omega'] = tl;
+  </script>
+</template>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, height=1080">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --steel: #a9b0b6;
+        --ink: #12161b;
+        --ticket: #f4f5f2;
+        --orange: #f45d25;
+        --green: #18794e;
+        --red: #b42318;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--steel); }
+      #root { width: 100%; height: 100%; font-family: Inter, sans-serif; }
+      .scene-host { position: absolute; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-ep7v" id="root" data-composition-id="main" data-start="0" data-duration="96" data-width="1920" data-height="1080">
+      <div data-hf-id="hf-x0hx" id="hook" class="scene-host" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="8" data-width="1920" data-height="1080" data-track-index="1" data-track-kind="graphics" data-hold=""></div>
+      <div data-hf-id="hf-9c8n" id="crew" class="scene-host" data-composition-id="crew" data-composition-src="compositions/crew.html" data-start="8" data-duration="12" data-width="1920" data-height="1080" data-track-index="2" data-track-kind="graphics" data-hold=""></div>
+      <div data-hf-id="hf-5f78" id="repair" class="scene-host" data-composition-id="repair" data-composition-src="compositions/repair.html" data-start="20" data-duration="12" data-width="1920" data-height="1080" data-track-index="3" data-track-kind="graphics" data-hold=""></div>
+      <div data-hf-id="hf-pkds" id="omega" class="scene-host" data-composition-id="omega" data-composition-src="compositions/omega.html" data-start="32" data-duration="12" data-width="1920" data-height="1080" data-track-index="4" data-track-kind="graphics" data-hold=""></div>
+      <div data-hf-id="hf-9aai" id="interrupt" class="scene-host" data-composition-id="interrupt" data-composition-src="compositions/interrupt.html" data-start="44" data-duration="14" data-width="1920" data-height="1080" data-track-index="5" data-track-kind="graphics" data-hold=""></div>
+      <div data-hf-id="hf-fq7o" id="resume" class="scene-host" data-composition-id="resume" data-composition-src="compositions/resume.html" data-start="58" data-duration="12" data-width="1920" data-height="1080" data-track-index="6" data-track-kind="graphics" data-hold=""></div>
+      <div data-hf-id="hf-6dr2" id="morning" class="scene-host" data-composition-id="morning" data-composition-src="compositions/morning.html" data-start="70" data-duration="14" data-width="1920" data-height="1080" data-track-index="7" data-track-kind="graphics" data-hold=""></div>
+      <div data-hf-id="hf-j4ea" id="proof" class="scene-host" data-composition-id="proof" data-composition-src="compositions/proof.html" data-start="84" data-duration="12" data-width="1920" data-height="1080" data-track-index="8" data-track-kind="graphics" data-hold=""></div>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

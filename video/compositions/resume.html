@@ -1,0 +1,46 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#a9b0b6; color:#12161b; }
+    .resume-title { position:absolute; left:100px; top:55px; font:900 80px 'Archivo Black',sans-serif; letter-spacing:-3px; }
+    .resume-title .accent { color:#a03d18; }
+    .resume-before, .resume-after { position:absolute; top:215px; height:580px; padding:30px 35px; background:#f4f5f2; border:3px solid #12161b; box-shadow:0 16px 40px rgba(0,0,0,.24); }
+    .resume-before { left:100px; width:650px; }
+    .resume-after { left:800px; width:1020px; border-left:20px solid #18794e; }
+    .resume-heading { margin-bottom:22px; font:900 32px 'Archivo Black',sans-serif; }
+    .checkpoint-row { position:relative; height:65px; border-top:1px solid #b7bdc2; }
+    .row-motion { padding:17px 0; font:400 28px 'JetBrains Mono',monospace; white-space:nowrap; }
+    .row-motion strong { font-weight:700; }
+    .failed { color:#b42318; }
+    .passed { color:#18794e; }
+    .resume-command { position:absolute; left:100px; right:100px; bottom:75px; padding:25px 30px; background:#12161b; color:#f4f5f2; font:400 28px 'JetBrains Mono',monospace; }
+    .resume-command strong { color:#75d69b; }
+  </style>
+  <div data-hf-id="hf-vew4" id="root" data-composition-id="resume" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-assp" id="resume-title-clip" class="clip" data-start="0" data-duration="12"><div data-hf-id="hf-guwr" class="resume-title">RESUME.<br data-hf-id="hf-x5px"><span data-hf-id="hf-ugru" class="accent">Never restart.</span></div></div>
+    <div data-hf-id="hf-ynee" id="resume-before-clip" class="clip" data-start="0.2" data-duration="11.8"><div data-hf-id="hf-qsnr" class="resume-before"><div data-hf-id="hf-59or" class="resume-heading">BEFORE / progress on disk</div>
+      <div data-hf-id="hf-mcfp" class="checkpoint-row"><div data-hf-id="hf-qzwj" class="row-motion"><strong data-hf-id="hf-c73h">01</strong> scout · 02:39:27</div></div>
+      <div data-hf-id="hf-khpl" class="checkpoint-row"><div data-hf-id="hf-mwz9" class="row-motion"><strong data-hf-id="hf-de0k">02</strong> scout_agent · 02:39:34</div></div>
+      <div data-hf-id="hf-lomo" class="checkpoint-row"><div data-hf-id="hf-kpac" class="row-motion"><strong data-hf-id="hf-czpj">03</strong> repair · 02:39:34</div></div>
+      <div data-hf-id="hf-labn" class="checkpoint-row"><div data-hf-id="hf-lys6" class="row-motion"><strong data-hf-id="hf-e6mm">04</strong> repair_agent · 02:39:41</div></div>
+      <div data-hf-id="hf-jasi" class="checkpoint-row"><div data-hf-id="hf-hxlk" class="row-motion"><strong data-hf-id="hf-dsbl">05</strong> verify · 02:39:41</div></div>
+      <div data-hf-id="hf-iwhh" class="checkpoint-row"><div data-hf-id="hf-yl2i" class="row-motion failed"><strong data-hf-id="hf-ez8o">06</strong> failed · verifier_agent</div></div>
+    </div></div>
+    <div data-hf-id="hf-d6ny" id="resume-after-clip" class="clip" data-start="0.5" data-duration="11.5"><div data-hf-id="hf-dfo0" class="resume-after"><div data-hf-id="hf-4gmf" class="resume-heading">AFTER / same run ID</div>
+      <div data-hf-id="hf-k3ek" class="checkpoint-row"><div data-hf-id="hf-3q6w" class="row-motion"><strong data-hf-id="hf-ekxn">07</strong> verifier_agent · 02:40:35</div></div>
+      <div data-hf-id="hf-jp3j" class="checkpoint-row"><div data-hf-id="hf-ozzv" class="row-motion"><strong data-hf-id="hf-fruq">08</strong> reporter_agent · 02:40:46</div></div>
+      <div data-hf-id="hf-hpke" class="checkpoint-row"><div data-hf-id="hf-4400" class="row-motion"><strong data-hf-id="hf-fdjp">09</strong> report · 02:40:46</div></div>
+      <div data-hf-id="hf-hb9d" class="checkpoint-row"><div data-hf-id="hf-wckd" class="row-motion"><strong data-hf-id="hf-q2v7">10</strong> publish · 02:40:46</div></div>
+      <div data-hf-id="hf-fpi3" class="checkpoint-row"><div data-hf-id="hf-cc1x" class="row-motion passed"><strong data-hf-id="hf-qh68">11</strong> done · no completed phase repeated</div></div>
+      <div data-hf-id="hf-g3t4" class="checkpoint-row"><div data-hf-id="hf-iget" class="row-motion passed"><strong data-hf-id="hf-md0b">✓</strong> Resume succeeded · gate OK</div></div>
+    </div></div>
+    <div data-hf-id="hf-kgja" id="resume-command-clip" class="clip" data-start="0.8" data-duration="11.2"><div data-hf-id="hf-6ilu" class="resume-command">npm run shift -- --resume ns-1797475165853-1<br data-hf-id="hf-rsrt"><strong data-hf-id="hf-23hw">Resume ns-1797475165853-1 succeeded · SonarQube gate: OK</strong></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('.resume-before', { x:-700 }, { x:0, duration:0.55, ease:'expo.out' }, 0.2);
+    tl.fromTo('.resume-after', { x:1100 }, { x:0, duration:0.6, ease:'expo.out' }, 0.45);
+    tl.fromTo('.resume-after .row-motion', { opacity:0, filter:'blur(6px)' }, { opacity:1, filter:'blur(0px)', duration:0.2, stagger:0.38 }, 4.2);
+    tl.fromTo('.resume-command', { opacity:0, filter:'blur(6px)' }, { opacity:1, filter:'blur(0px)', duration:0.25 }, 6.8);
+    window.__timelines['resume'] = tl;
+  </script>
+</template>

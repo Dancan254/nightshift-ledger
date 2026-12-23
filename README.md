@@ -18,6 +18,7 @@ report. No auto-merge, ever.
 ## Verified evidence
 
 - [Three real Java repairs](runs/ns-1797532718017-1/report.md): Tirion removed an unused local, simplified a useless assignment, and removed an unused import in `LedgerService.java`. Each bounded diff passed all 11 JUnit tests and the orchestrator suite. Publication was disabled.
+- [Longest unattended shift](runs/shift-1797475062850.log): 57 cycles ran continuously for **5h17m41s** before SIGTERM. This is retained as honest evidence but does **not** satisfy the event's consecutive six-hour qualification requirement.
 - [Real stop-and-resume run](runs/ns-1797475165853-1/checkpoints.jsonl): the process stopped after `verify`; the same run resumed at `verifier_agent` and completed without repeating finished phases.
 - [Live SonarQube gate](https://sonarcloud.io/project/overview?id=Dancan254_nightshift-ledger): **OK** on the real project, with zero open issues.
 - [CI history](https://github.com/Dancan254/nightshift-ledger/actions): unit, crash/recovery, and demo-target tests.

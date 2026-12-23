@@ -1,0 +1,40 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#a9b0b6; color:#12161b; }
+    .proof-ticket { position:absolute; left:140px; top:55px; width:1640px; height:950px; background:#f4f5f2; border:3px solid #12161b; box-shadow:0 16px 40px rgba(0,0,0,.24); }
+    .proof-kicker { position:absolute; left:75px; top:50px; font:700 28px 'JetBrains Mono',monospace; }
+    .proof-gate { position:absolute; right:75px; top:45px; width:390px; padding:35px; border:3px solid #12161b; background:#e7eee8; }
+    .proof-gate img { display:block; width:258px; height:208px; margin:auto; }
+    .proof-title { position:absolute; left:75px; top:155px; font:900 78px/1.05 'Archivo Black',sans-serif; letter-spacing:-3px; }
+    .proof-title .accent { color:#18794e; }
+    .proof-evidence { position:absolute; left:75px; top:440px; font:400 31px/1.7 'JetBrains Mono',monospace; }
+    .proof-evidence strong { font-weight:700; }
+    .proof-runtime { color:#d94712; }
+    .proof-claim { position:absolute; left:75px; bottom:135px; font:900 55px 'Archivo Black',sans-serif; }
+    .proof-link { position:absolute; left:75px; bottom:55px; font:400 28px 'JetBrains Mono',monospace; }
+  </style>
+  <div data-hf-id="hf-s4mz" id="root" data-composition-id="proof" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-b267" id="proof-ticket-clip" class="clip" data-start="0" data-duration="12"><div data-hf-id="hf-2re3" class="proof-ticket">
+      <div data-hf-id="hf-3jof" class="proof-kicker">NIGHTSHIFT LEDGER / FINAL EVIDENCE</div>
+      <div data-hf-id="hf-b5yb" class="proof-title">Quality gate:<br data-hf-id="hf-x5px"><span data-hf-id="hf-241r" class="accent">PASSED.</span></div>
+      <div data-hf-id="hf-jgbe" class="proof-gate"><img data-hf-id="hf-77ax" src="assets/sonar-gate.png" alt="Real SonarQube quality gate: Passed, all conditions passed"></div>
+      <div data-hf-id="hf-tjgr" class="proof-evidence">
+        <strong data-hf-id="hf-f0b2">0</strong> open SonarQube issues<br data-hf-id="hf-rsrt">
+        <strong data-hf-id="hf-blj7">137</strong> orchestrator · <strong data-hf-id="hf-dtdz">7</strong> recovery · <strong data-hf-id="hf-qh68">11</strong> JUnit tests<br data-hf-id="hf-szow">
+        GitHub Actions <strong data-hf-id="hf-k28t">success</strong><br data-hf-id="hf-sldv">
+        <span data-hf-id="hf-jb5j" id="proof-runtime" class="proof-runtime">5H17 LOGGED / 6H REQUIRED</span>
+      </div>
+      <div data-hf-id="hf-0ij0" class="proof-claim">Clock out. Keep the evidence.</div>
+      <div data-hf-id="hf-jfat" class="proof-link">github.com/Dancan254/nightshift-ledger</div>
+    </div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('.proof-ticket', { clipPath:'inset(0 0 100% 0)' }, { clipPath:'inset(0 0 0% 0)', duration:0.65, ease:'power2.inOut' }, 0);
+    tl.fromTo('.proof-gate', { scale:1.8, opacity:0 }, { scale:1, opacity:1, duration:0.28, ease:'power3.in' }, 1.1);
+    tl.fromTo('.proof-evidence', { opacity:0, filter:'blur(8px)' }, { opacity:1, filter:'blur(0px)', duration:0.25 }, 1.6);
+    tl.fromTo('.proof-claim', { opacity:0, filter:'blur(8px)' }, { opacity:1, filter:'blur(0px)', duration:0.25 }, 2.0);
+    tl.fromTo('.proof-link', { opacity:0 }, { opacity:1, duration:0.2 }, 2.2);
+    window.__timelines['proof'] = tl;
+  </script>
+</template>

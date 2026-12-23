@@ -1,0 +1,42 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#a9b0b6; color:#12161b; }
+    .hook-stage { position:absolute; inset:0; background:repeating-linear-gradient(0deg,rgba(18,22,27,.035) 0 2px,transparent 2px 12px); }
+    .hook-slot { position:absolute; left:0; top:405px; width:100%; height:70px; background:#12161b; box-shadow:0 12px 0 rgba(18,22,27,.18); }
+    .hook-ticket { position:absolute; left:190px; top:185px; width:1540px; height:570px; background:#f4f5f2; border:3px solid #12161b; box-shadow:0 16px 40px rgba(0,0,0,.24); }
+    .hook-ticket-inner { position:absolute; inset:42px 54px; border-left:24px solid #f45d25; padding-left:42px; }
+    .hook-label { font:700 30px 'JetBrains Mono',monospace; letter-spacing:2px; }
+    .hook-rule { margin-top:28px; font:700 44px 'JetBrains Mono',monospace; }
+    .hook-message { margin-top:26px; max-width:1160px; font:400 34px/1.35 Inter,sans-serif; }
+    .hook-path { margin-top:28px; font:400 28px 'JetBrains Mono',monospace; }
+    .hook-count { position:absolute; right:54px; top:35px; font:900 150px/1 'Archivo Black',sans-serif; color:#d94712; }
+    .hook-title { position:absolute; left:190px; bottom:120px; width:1540px; font:900 84px/1.05 'Archivo Black',sans-serif; letter-spacing:-3px; }
+    .hook-title .accent { color:#a03d18; }
+  </style>
+  <div data-hf-id="hf-ktv8" id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-94b5" class="hook-stage" data-layout-ignore=""></div>
+    <div data-hf-id="hf-190b" class="hook-slot" data-layout-ignore=""></div>
+    <div data-hf-id="hf-4w45" id="hook-ticket-clip" class="clip" data-start="0" data-duration="8">
+      <div data-hf-id="hf-xy9a" class="hook-ticket">
+        <div data-hf-id="hf-2s4t" class="hook-ticket-inner">
+          <div data-hf-id="hf-n1vq" class="hook-label">SONARQUBE / OPEN FINDING</div>
+          <div data-hf-id="hf-bfc8" class="hook-rule">java:S1854</div>
+          <div data-hf-id="hf-yve1" class="hook-message">Remove this useless assignment to local variable 'result'.</div>
+          <div data-hf-id="hf-fln7" class="hook-path">LedgerService.java · line 17</div>
+        </div>
+        <div data-hf-id="hf-kgak" id="hook-count" class="hook-count">3</div>
+      </div>
+    </div>
+    <div data-hf-id="hf-qhma" id="hook-title-clip" class="clip" data-start="0.8" data-duration="7.2">
+      <div data-hf-id="hf-fkja" class="hook-title">3 findings.<br data-hf-id="hf-x5px"><span data-hf-id="hf-bxoy" class="accent">One night crew.</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#hook-ticket-clip .hook-ticket', { x: -650 }, { x: 0, duration: 0.65, ease: 'expo.out' }, 0);
+    tl.fromTo('#hook-count', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.25, ease: 'power4.out' }, 0.55);
+    tl.fromTo('#hook-title-clip .hook-title', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.25, ease: 'power4.out' }, 0.85);
+    tl.to('#hook-ticket-clip .hook-ticket', { x: 85, duration: 0.4, ease: 'power2.inOut' }, 7.5);
+    window.__timelines['hook'] = tl;
+  </script>
+</template>

@@ -1,0 +1,24 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#a9b0b6; color:#12161b; }
+    .interrupt-title { position:absolute; left:100px; top:55px; z-index:3; font:900 100px/1 'Archivo Black',sans-serif; letter-spacing:-5px; }
+    .interrupt-title .accent { color:#a03d18; }
+    .interrupt-run { position:absolute; right:100px; top:75px; z-index:3; width:650px; padding:20px 25px; background:#f4f5f2; border:3px solid #12161b; font:700 28px 'JetBrains Mono',monospace; }
+    .interrupt-terminal { position:absolute; inset:205px 0 0; }
+    .interrupt-stamp { position:absolute; right:150px; bottom:90px; z-index:4; padding:24px 36px; background:#f45d25; color:#fff; border:4px solid #12161b; font:900 42px 'Archivo Black',sans-serif; }
+  </style>
+  <div data-hf-id="hf-da0q" id="root" data-composition-id="interrupt" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-kko3" id="interrupt-title-clip" class="clip" data-start="0" data-duration="14"><div data-hf-id="hf-ge12" class="interrupt-title">PULL THE PLUG.<br data-hf-id="hf-x5px"><span data-hf-id="hf-t5yu" class="accent">Keep the progress.</span></div></div>
+    <div data-hf-id="hf-cl1o" id="interrupt-run-clip" class="clip" data-start="0.2" data-duration="13.8"><div data-hf-id="hf-wbtc" class="interrupt-run">RUN / ns-1797475165853-1<br data-hf-id="hf-rsrt">Last completed: verify_step<br data-hf-id="hf-szow">Interrupted: verifier_agent</div></div>
+    <div data-hf-id="hf-0vhl" id="interrupt-terminal" class="interrupt-terminal" data-composition-id="terminal-interrupt" data-composition-src="compositions/components/terminal-interrupt.html" data-start="0.4" data-duration="13.6" data-width="1920" data-height="1080" data-variable-values="{&quot;cadence&quot;:&quot;uniform&quot;,&quot;cues&quot;:&quot;5,7,9&quot;,&quot;accent&quot;:&quot;green&quot;,&quot;exit&quot;:&quot;none&quot;}"></div>
+    <div data-hf-id="hf-ujkc" id="interrupt-stamp-clip" class="clip" data-start="5" data-duration="9"><div data-hf-id="hf-ctmk" class="interrupt-stamp">STOPPED MID-JOB</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('.interrupt-title', { opacity:0, filter:'blur(10px)' }, { opacity:1, filter:'blur(0px)', duration:0.22 }, 0);
+    tl.fromTo('.interrupt-run', { x:600 }, { x:0, duration:0.5, ease:'expo.out' }, 0.2);
+    tl.fromTo('.interrupt-stamp', { scale:2.4, opacity:0 }, { scale:1, opacity:1, duration:0.23, ease:'power3.in' }, 5.0);
+    tl.to('.interrupt-terminal', { x:45, duration:0.3, ease:'power2.inOut' }, 13.5);
+    window.__timelines['interrupt'] = tl;
+  </script>
+</template>

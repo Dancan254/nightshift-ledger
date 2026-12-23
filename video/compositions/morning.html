@@ -1,0 +1,25 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#a9b0b6; color:#12161b; }
+    .morning-title { position:absolute; left:110px; top:55px; font:900 70px 'Archivo Black',sans-serif; letter-spacing:-2px; }
+    .morning-title .accent { color:#f45d25; }
+    .morning-meta { position:absolute; right:110px; top:75px; z-index:2; width:610px; padding:18px 24px; background:#f4f5f2; border:3px solid #12161b; font:700 28px 'JetBrains Mono',monospace; }
+    .morning-shot { position:absolute; left:110px; top:225px; width:1700px; height:735px; overflow:hidden; background:#f4f5f2; border:3px solid #12161b; box-shadow:0 16px 40px rgba(0,0,0,.24); }
+    .morning-shot img { position:absolute; left:0; top:0; width:100%; height:auto; display:block; }
+    .morning-note { position:absolute; left:150px; bottom:65px; z-index:2; width:1620px; padding:20px 28px; background:#f4f5f2; border-left:16px solid #18794e; font:400 28px/1.4 Inter,sans-serif; }
+  </style>
+  <div data-hf-id="hf-0ghl" id="root" data-composition-id="morning" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-kko3" id="morning-title-clip" class="clip" data-start="0" data-duration="14"><div data-hf-id="hf-ax9i" class="morning-title">A morning report<br data-hf-id="hf-x5px"><span data-hf-id="hf-cwhe" class="accent">with receipts.</span></div></div>
+    <div data-hf-id="hf-cl1o" id="morning-meta-clip" class="clip" data-start="0.2" data-duration="13.8"><div data-hf-id="hf-7zn5" class="morning-meta">RUN / ns-1797532718017-1<br data-hf-id="hf-rsrt">3 Java repairs verified<br data-hf-id="hf-szow">11 JUnit tests passed after each change</div></div>
+    <div data-hf-id="hf-o4gu" id="morning-shot-clip" class="clip" data-start="0.4" data-duration="13.6"><div data-hf-id="hf-yzx1" class="morning-shot"><img data-hf-id="hf-1iwp" src="assets/morning-report.png" alt="Actual NightShift Ledger Java morning report showing three verified repairs and a green SonarQube gate" data-layout-allow-overflow></div></div>
+    <div data-hf-id="hf-pp8b" id="morning-note-clip" class="clip" data-start="4" data-duration="10"><div data-hf-id="hf-idno" class="morning-note">What was done, what failed, what needs a human — generated from the run evidence, with model narration marked advisory.</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('.morning-meta', { x:650 }, { x:0, duration:0.55, ease:'expo.out' }, 0.2);
+    tl.fromTo('.morning-shot', { clipPath:'inset(0 0 100% 0)' }, { clipPath:'inset(0 0 0% 0)', duration:0.65, ease:'power2.inOut' }, 0.4);
+    tl.fromTo('.morning-shot img', { scale:1.08, y:25 }, { scale:1, y:0, duration:1.2, ease:'power2.inOut' }, 0.5);
+    tl.fromTo('.morning-note', { opacity:0, filter:'blur(8px)' }, { opacity:1, filter:'blur(0px)', duration:0.25 }, 4.0);
+    window.__timelines['morning'] = tl;
+  </script>
+</template>
