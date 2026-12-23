@@ -11,7 +11,8 @@ independently with real tests and quality gates, and generate a polished morning
 report. No auto-merge, ever.
 
 **Repository:** https://github.com/Dancan254/nightshift-ledger  
-**SonarCloud:** https://sonarcloud.io/project/overview?id=Dancan254_nightshift-ledger
+**SonarCloud:** https://sonarcloud.io/project/overview?id=Dancan254_nightshift-ledger  
+**Demo video:** https://youtu.be/mM0W5LLm1P8
 
 [![NightShift Ledger morning report showing three verified repairs and a green SonarQube gate](assets/dashboard-preview.png)](dashboard.html)
 
